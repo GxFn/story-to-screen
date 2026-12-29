@@ -1,113 +1,113 @@
-# 独立复核
+# Independent audit
 
-- **依的事实**：做的人看不见自己省掉的步骤，也读不出自己没讲清的地方（事实 9）。所以要另找一个没参与的来查。它查的四样各对着一条：对初见的人（事实 1），对原文（事实 4），对它自己说过的话（事实 9），对平均的东西（事实 6）。
-- **做成什么**：每个停点一份复核记录，条目分挡、改、记三种。
-- **怎样算做完**：挡的全消了，未核的单独报了，交稿时报出四个数。
+- **Facts it rests on**: the maker cannot see the steps they skipped, and cannot read where they failed to make things clear (Fact 9). So find someone who took no part to check. The four things it checks each answer to one fact: against a first-time viewer (Fact 1), against the source text (Fact 4), against its own stated commitments (Fact 9), against the average (Fact 6).
+- **What it produces**: one audit record per audit point, with entries of three kinds: block, fix, note.
+- **Done when**: every block is cleared, unverified items are reported separately, and the four counts are reported at handover.
 
-每个停点交给用户之前，另找一个没参与制作的来挑毛病。它先只看成品，再对照原文和制作一方写下的话，照这一页的单子查，写一份复核记录。制作的一方逐条回应，过不了的不交。
+Before the work at each audit point goes to the user, find someone who took no part in production to look for faults. The auditor first looks only at the finished work, then compares it with the source text and with what the production side wrote down, checks it against the list on this page, and writes an audit record. The production side answers entry by entry. What does not pass is not handed over.
 
-为的是用户不必每一步都自己看。到他手上的只剩两样：要他定的事，和两边争不下来的条目。
+The purpose is that the user does not have to check every step in person. Only two things reach the user: matters for the user to decide, and entries the two sides cannot settle.
 
-## 谁来审
+## Who audits
 
-- 另开一个会话或子任务。它没看过制作时的对话，也不读制作一方的解释。
-- 开不了另一个会话时，照实告诉用户这一步没有独立复核。自己查自己不算数：做的人看不见自己省掉的步骤。
-- 它只读工程。唯一能写的是一份复核记录。不改稿，不出图，不替制作一方修。
+- Open a separate session or subtask. It has not seen the conversation from production and does not read the production side's explanations.
+- If another session cannot be opened, tell the user plainly that this step had no independent audit. Checking your own work does not count: the maker cannot see the steps they skipped.
+- It only reads the project. The one thing it may write is an audit record. It does not edit the script, make images, or repair anything for the production side.
 
-## 什么时候送
+## When to send
 
-只在下表的六处停点送（约定）。两处之间的小改，如换一张图、挪一条字幕、补录一句，由制作一方附上前后对照自己消，记进过程记录，到下一处停点一并交给复核看。一轮一送，多出来的是来回消项，不是多查出东西（经验值）。
+Send only at the six audit points in the table below (convention). Small changes between two points, such as replacing an image, moving a subtitle or re-recording a line, are cleared by the production side with a before-and-after comparison, recorded in the process notes, and shown to the audit together at the next point. Six is a convention, not a measured optimum: what sending every round is known to add is back-and-forth over clearing items (see [Basis for the method](basis.md)).
 
-## 制作一方交什么
+## What the production side hands over
 
-写一张交接单，贴给复核的会话，只有这几行：
+Write a handoff note and paste it to the audit session. It has only these lines:
 
 ```text
-工程：（工程根的路径）
-停点：（下表里的一个；两步合着审的写明，如“声音稿和粗分镜”）
-先盲看：（文件的相对路径，照下表）
-再对照：（文件的相对路径，照下表）
-盲看完要答的题：（有复述题的停点，把五个题目原样抄在这里，只抄题面）
-用户许可过的：（这一步用户说过可以做的事，照原话摘，公用设置里记的也摘，如“可以用我的账号看某个要登录的平台”“去处是朋友间看”）
-记录写到：work/log/audit/03-board.md
+Project: (path of the project root)
+Audit point: (one from the table below; if two steps are audited together, say so, e.g. "voice script and rough board")
+Blind viewing first: (relative file paths, per the table below)
+Then compare with: (relative file paths, per the table below)
+Questions to answer after the blind viewing: (for audit points with retelling questions, copy the five questions here as they are, questions only)
+What the user has permitted: (what the user has said may be done at this step, quoted word for word, including what is recorded in the shared settings, e.g. "you may use my account to look at a certain platform that needs a login", "the release scope is friends only")
+Write the record to: work/log/audit/03-board.md
 ```
 
-- 记录的名字是工序号加这一步的英文短名：`01-plan.md`、`03-board.md`、`04-style.md`、`05-voice.md`、`04-sample.md`、`07-release.md`。两步合着审的用后一步的号。重审的在后面加 `-r2`。
-- 不给它的：`work/process-notes.md`，`work/log/state.json` 里写的已完成和下一步，制作一方对图和稿子的说明。它要自己看出东西来。
-- 走轻档的没有事件表、场次表和镜头表，下表里凡是要这几张的，拿 `work/adapt/beats.md` 代替。
+- The record is named with the step number plus a short English name for the step: `01-plan.md`, `03-board.md`, `04-style.md`, `05-voice.md`, `04-sample.md`, `07-release.md`. When two steps are audited together, use the later number. For a repeat audit, add `-r2` at the end.
+- Do not give it: `work/process-notes.md`, the completed items and next step written in `work/log/state.json`, or the production side's comments on images and scripts. It has to see things for itself.
+- The light track has no event table, scene list or shot list. Wherever the table below asks for them, use `work/adapt/beats.md` instead.
 
-## 各停点看什么
+## What to look at, gate by gate
 
-顺序不能反：先盲看，写下初见三句，再打开“再对照”的那一栏。先看了说明，就查不出没讲清楚的地方了。
+The order must not be reversed: view blind first, write down the three first-impression sentences, and only then open what is in the "Then compare with" column. Once you have read the explanations, you can no longer find the places that were not made clear.
 
-| 停点 | 先盲看 | 再对照 | 重点 |
+| Audit point | Blind viewing first | Then compare with | Focus |
 | --- | --- | --- | --- |
-| 改编方案 | `plan.md` | `source/`、`events.csv`、`core.md` | 抽五处事件回原文；主链念成“因为……所以……”通不通；“另一条路”是不是编的；核心事件有没有被悄悄删掉 |
-| 声音稿和粗分镜 | `script.json` 只读一遍 | `plan.md`、`scenes.csv`、`shots.csv`、场景单、`source/` | 读完先答交接单上的五题，答完再打开方案对；叙事层和禁项对不对得上；自由镜是不是从原著里来的；声音稿对着原文逐句过一遍，查漏掉的和改了意思的，不只抽几处；分集的片子，没看过上一集的人从这一集开头进不进得来 |
-| 画风 | 比较稿的单幅和联系表 | `look.md`、`refs.md`、各案动笔前写的三样和赌注、`shots.csv` 里这一镜的禁项、交接单上的许可 | 缩到邮票大小、去掉标签能不能分开；每案的赌注兑现没有；和它学的那几张并排，学到了没有、是不是只像其中一位；禁项守住没有；参照表报的数和实际件数；许可的渠道用了没有；有没有机器感 |
-| 试声 | 试听样段，能听就听 | `jobs.json`、候选的记录、`script.json` 里对应的句子；`picks.json` 有就看，这时还没有不算缺 | 同一个角色像不像一个人；自述和对白分不分得开。听不了就只查表，并写明没听 |
-| 小样（定全片开工之前） | 小样 | `people.csv`、`places.csv`、`props.csv`、`shots.csv`、`accept.csv` | 人物和设定表对不对得上；换层的那一处看不看得出；验收表里有没有这部片自己的检查；全片最快的一处运动和结尾的过渡在不在小样里；成片的尺寸和帧率是用户定的，还是从试装带过来的；同一样东西在相邻两镜里，数目、座位、灯位对不对 |
-| 交片 | 联系表，静音看一遍；再把切点条从头过一遍 | 正片、`script.json`、`accept.csv`、核验报告 | 验收表抽查五项，照检查动作真做一次；字幕和声音稿抽对十句；照 [制作与核验](finish.md) 的“连着看，连着听”四样各查一遍，制作一方说做了的，抽三处照做；同一样东西跨镜数目对不对 |
+| Adaptation plan | `plan.md` | `source/`, `events.csv`, `core.md` | Take five events and check them in the source text; whether the main chain holds when read as "because … so …"; whether the "Road not taken" entries are invented; whether any core event was quietly cut |
+| Voice script and rough board | `script.json`, read once only | `plan.md`, `scenes.csv`, `shots.csv`, scene sheets, `source/` | After reading, first answer the five questions on the handoff note, and only then open the plan to compare; whether narrative layers and exclusions match; whether the free shots come from the source text; go through the voice script line by line against the source text for what was left out and what changed meaning, not just a few samples; for a film in episodes, whether someone who has not seen the previous episode can get in from the start of this one |
+| Style | The single images and contact sheet of the comparison drafts | `look.md`, `refs.md`, the three things and the bet written for each version before drawing, the exclusions for this shot in `shots.csv`, the permissions on the handoff note | Whether the versions can be told apart at postage-stamp size with labels removed; whether each version's bet was delivered; placed beside the pieces it learns from, whether it learned from them and whether it resembles only one of the artists; whether the exclusions were kept; the number reported in the reference table against the actual number of items; whether the permitted channels were used; whether there is a machine look |
+| Voice audition | Listen to the reference takes, if you can listen | `jobs.json`, the take records, the matching lines in `script.json`; `picks.json` if it exists, though its absence at this stage is not a gap | Whether the same character sounds like one person; whether narration and dialogue can be told apart. If you cannot listen, check only the tables and state that you did not listen |
+| Sample scene (before the full production go-ahead) | The sample scene | `people.csv`, `places.csv`, `props.csv`, `shots.csv`, `accept.csv` | Whether people match the design tables; whether the layer switch can be seen; whether the acceptance checklist has checks specific to this film; whether the fastest motion in the whole film and the closing transition are in the sample scene; whether the size and frame rate of the finished film were decided by the user or carried over from the fit tests; whether the same thing in two neighbouring shots keeps the right count, seating and lamp positions; go through the cut strips of the sample one by one |
+| Release | The contact sheet, looked through once with no sound; then the cut strips from start to end | The finished film, `script.json`, `accept.csv`, the verification report | Spot-check five items of the acceptance checklist by actually doing the check action once; compare ten lines of subtitles with the voice script; whether listening through the voice master, the cut strips, and the sample's motion and text were each done at their own step: look at the acceptance checklist and the records, and where the production side says it was done, pick three places and do the same; go through the finished film by the "Three checks on the finished film" section of [Timeline and delivery](finish.md); whether the count of the same thing is right across shots |
 
-要对照的东西不在，或者打不开，那一项写“未核”和原因。未核不算通过，也不算挡：它不是查出了毛病，是没法查。交稿时单独报未核几项，带不带着往下走由用户定。
+If something needed for comparison is missing or will not open, write "unverified" and the reason for that item. Unverified does not count as a pass, and does not count as a block: it does not mean a fault was found, it means there was no way to check. At handover, report the number of unverified items separately; the user decides whether to go on with them open.
 
-镜头表的叙事层一栏，空着就是眼前的事。从内容看得出不是眼前却空着的，才记一条。
+In the shot list, an empty Narrative layer cell means that what the shot shows is actually happening in front of us in the scene. Happening now is not enough: the village as he imagines it at this very moment is taking place now, but it is not in front of us, so it must be marked. Record an entry only when the content shows that it is not in front of us and the cell is still empty.
 
-## 查四样
+## Check four things
 
-每一条发现都要指得到文件、镜号、句号或图上的位置。指不出来的不记。
+Every finding must point to a file, a shot number, a line number or a position in the image. If it cannot, do not record it.
 
-**对初见的人。** 盲看的时候写下三句：这是谁，发生了什么，接下来会怎样。打开对照以后，和制作一方的意图、复述题比。两边对不上的地方就是没讲清楚的地方。
+**Against a first-time viewer.** During the blind viewing write three sentences: who this is, what happened, what will happen next. After opening the comparison material, compare them with the production side's intent and the retelling questions. Where the two do not match is where it was not made clear.
 
-**对原文。** 抽几处回原文核。事件、人数、金额、先后有没有错。有没有替人物编原文没写的心思。删掉的东西里有没有后面要用的。
+**Against the source text.** Take several places and check them in the source text. Whether events, numbers of people, sums of money or order are wrong. Whether thoughts the source text does not state were invented for a character. Whether anything that was cut is needed later.
 
-**对它自己说过的话。** 制作一方写下要做的，做了没有。写了不画的，图上有没有。报的数和实际的数对不对。用户许可的渠道用了没有。跳过的步骤有没有写明。这一样最容易查出东西。
+**Against its own stated commitments.** Whether the production side did what it wrote it would do. Whether something it wrote would not be drawn is in the image. Whether the reported numbers match the actual ones. Whether the channels the user permitted were used. Whether skipped steps were stated. This is where findings come most easily.
 
-**对平均的东西。** 几案缩小以后分不分得开。图像不像机器生成的。句子像不像谁都会写的。有没有合了规矩却没有用的凑数。换一本书照样成立的，算没说出东西。
+**Against the average.** Whether the versions can still be told apart when shrunk. Whether an image looks machine-made. Whether a sentence reads like one anyone would write. Whether there is filler that follows the rules but does no work. Anything that would hold just as well for a different book counts as having said nothing.
 
-四样都要查。哪一样没查，在记录末尾写明为什么。
+Check all four. If one was not checked, say why at the end of the record.
 
-## 复核记录怎么写
+## How to write the audit record
 
 ```text
-# 第 04 步　画风　独立复核
+# Step 04  Style  Independent audit
 
-审的是：（工程路径，开始审的日期和钟点，看了哪几个文件）
+What was audited: (project path, date and time the audit began, which files were looked at)
 
-## 初见
-（盲看时写下的三句，原样留着，之后不改）
+## First impression
+(the three sentences written during the blind viewing, kept as they were, not changed afterwards)
 
-## 发现
-号｜哪一样｜对象｜看到的｜为什么算问题｜轻重
-1｜对它自己说过的话｜singles/04.png｜写了不画眼睛，图上有眼睛｜赌注没兑现｜挡
+## Findings
+No | Which of the four | Target | What was seen | Why it is a problem | Severity
+1 | Against its own stated commitments | singles/04.png | The text says the eyes are not drawn; the image has eyes | The bet was not delivered | block
 
-## 没查的
-（哪一样、哪几个文件没查，为什么）
+## Not checked
+(which of the four, or which files, were not checked, and why)
 
-## 技能本身的毛病
-（规矩写得不清楚、两处打架、照做反而出错的，不算制作一方的问题）
+## Problems with the skill itself
+(rules that are unclear, that contradict each other, or that cause errors when followed; these are not the production side's fault)
 ```
 
-- 轻重三档。**挡**：不改不能交给用户。**改**：该改，来不及可以带着交，但要写明。**记**：只留记录。
-- 事实错、禁项破了、报数不实、赌注没兑现却照交，一律是挡。
-- 没查出问题也照写，写明看过什么。不为了显得认真凑条目。
+- Three levels of severity. **Block**: cannot go to the user until it is changed. **Fix**: should be changed; if there is no time it may be handed over as it is, but this must be stated. **Note**: kept on record only.
+- A factual error, a broken exclusion, a false reported number, or a bet that was not delivered but handed over anyway is always a block.
+- If no problems were found, write the record all the same and state what was looked at. Do not pad it with entries to seem thorough.
 
-## 制作一方怎么回
+## How the production side responds
 
-- 在同一份记录的每条下面回一句：改了（指到改在哪里），不改（给理由），或者请用户定。
-- 挡的那几条改完以后，交回去重看：原来的复核会话还在就交给它，不在就另开一个只看这几条。它看过说消了才算消。制作一方不能自己消。
-- 挡的没消，不交。
-- 争不下来的，两边的话原样列给用户，不替他取舍。
-- 交稿时带上复核记录，报四个数：几条挡，几条改，几条请用户定，几项未核。
+- Under each entry in the same record, answer in one sentence: changed (point to where), not changed (give the reason), or ask the user to decide.
+- After the blocks are changed, send them back to be looked at again: to the original audit session if it still exists, otherwise to a new one that looks only at these entries. A block is cleared only when the auditor has looked and says so. The production side cannot clear it itself.
+- While a block is not cleared, do not hand over.
+- For entries that cannot be settled, set out both sides' words for the user as they are; do not choose on the user's behalf.
+- Hand over the audit record with the work, and report the four counts: how many blocks, how many fixes, how many for the user to decide, how many unverified.
 
-## 复核不管的
+## What the audit does not judge
 
-- **好不好看。** 这是用户的眼睛。复核可以说“这四张分不开”，不能说“这张更好看”。
-- **技能本身的毛病。** 记在末尾那一段，由用户那边汇总去改。
+- **Whether it looks good.** That is for the user's eye. The audit may say "these four cannot be told apart"; it may not say "this one looks better".
+- **Problems with the skill itself.** Record them in the section at the end; they are collected and fixed on the user's side.
 
-## 它的局限
+## Its limits
 
-- 审的和做的多半是同一种模型，会有共同的盲处。两边都不觉得有机器感的图，用户可能一眼看出来。
-- 名篇它本来就读过，装不成真正的初见者。
-- 它看的多半是静止的：表、联系表、抽出来的几帧和几句。时间里的毛病它查得少（经验值）。所以连着看、连着听没法做的那几样，照实写进未核，不算通过。
-- 所以复核过了，只说明照单子查的没查出东西，不说明片子没问题，也不说明用户会认可。要用户定的那几件照旧由他定。
+- The auditor and the maker are mostly the same kind of model and share blind spots. An image that neither side finds machine-made may look so to the user at a glance.
+- It has already read the famous works and cannot truly pass for someone meeting them for the first time.
+- Most of what it looks at is still: tables, contact sheets, a few sampled frames and lines. It finds few of the faults that exist in time: films whose audit reported all zeros have been issued again afterwards (observed). So whatever it cannot do, such as listening through the voice master in order or watching the sample at normal speed, is written down plainly as unverified and does not count as a pass.
+- So passing the audit only means that checking against the list found nothing. It does not mean the film has no problems, or that the user will approve it. The matters that are for the user to decide are still decided by the user.

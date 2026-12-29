@@ -1,131 +1,141 @@
-# 声音稿：从场次写到可录的逐句
+# Voice script: from scenes to recordable lines
 
-- **依的事实**：观众只过一遍，画、声音、字幕三路相争（事实 1）；人靠因果记住故事（事实 2）；屏幕上只有看得见、听得见的（事实 3）；不给锚就落在最常见的样子上（事实 6）；做的人读不出自己没讲清的地方（事实 9）。字段和估时另用到事实 4、7、8、10。
-- **做成什么**：场次表、逐句声音稿。
-- **怎样算做完**：改过四遍，只听一遍答得出五个复述题，就可以去排粗分镜。锁稿要等第 5 步试声通过。
+- **Facts it rests on**: the audience goes through the film once, with picture, sound and subtitles competing (Fact 1); people remember a story by cause and effect (Fact 2); the screen holds only what can be seen and heard (Fact 3); without an anchor, work lands on the most common look (Fact 6); the maker cannot read out what they failed to make clear (Fact 9). The fields and the time estimate also use Facts 4, 7, 8 and 10.
+- **What it makes**: the scene list and the line-by-line voice script.
+- **What counts as done**: it has been through the four passes below, and someone who hears it once can answer the five retelling questions. The script is then **revised**, which is all that the rough board in step 3 and the voice audition in step 5 need. It becomes **locked** only in step 5, once the user has approved the audition, and the whole script is recorded only from a locked script.
 
-改编方案认可后再写。三分钟以内、十来拍以内、一个人配音的短片只用节拍表，见 [读书拆解与改编方案](source-book.md)，下面“写给耳朵”和“开头和结尾”两节照用。
+Write only after the adaptation plan is approved. A short film of three minutes or less, with about ten beats or fewer and one person voicing it, needs only the beat sheet, see [Book or manuscript](source-book.md). The two sections "Write for the ear" and "Opening and ending" below still apply to it.
 
-## 先排场次
+## Lay out the scenes first
 
-`work/adapt/scenes.csv` 一行一场，表头固定：
+`work/adapt/scenes.csv` has one row per scene and a fixed header:
 
-`场,章,名,事件号,地点,故事日,钟点,主光,天气,进场值,出场值,强度,预算句,主意象`
+`Scene,Chapter,Name,Events,Location,Story day,Time,Key light,Weather,Value in,Value out,Intensity,Line budget,Key image`
 
-人靠因果记住故事（事实 2），所以每场要有变化，并推出下一场：
+Because people remember a story by cause and effect (Fact 2), every scene must change something and push the next scene into being:
 
-- 每场答得出三问：谁要什么，得不到会怎样，为什么是现在。答不出就并进邻场，或改成一句概述。
-- **进场值、出场值**写改变了什么，如“安全→被盯上”“被爱→被审视”。两头一样就没有戏。
-- 每场留一处落差：观众以为这样，结果那样。场与场用“所以”或“可是”连接。
-- 晚进早出：从冲突已在场处开始，转折落地就走。
+- Each scene answers three questions: who wants what, what happens if they do not get it, and why now. If it cannot, merge it into a neighbouring scene or reduce it to one line of summary.
+- **Value in** and **Value out** say what changed, such as "safe → being watched" or "loved → scrutinised". If both ends are the same, there is no drama.
+- Leave one gap in each scene between what the audience expects and what happens. Connect scenes with "so" or "but".
+- Enter late, leave early: start where the conflict is already present, and go as soon as the turn has landed.
 
-观众只过一遍（事实 1），所以要认得清、缓得过来：
+Because the audience goes through the film once (Fact 1), they must be able to recognise things and have time to recover:
 
-- 进场再晚，也要交代人在哪里、和谁在一起。
-- 重场之后留一到三句余波：他怎样反应，接下来怎么办。自述最适合放这里。
-- **强度**填 1–5，全片只有一两场到 5（约定）。**预算句**加起来等于全片预算。对白集中在三四场，不平均撒。
+- However late you enter, establish where the person is and who is with them.
+- After a heavy scene, leave one to three lines of aftermath: how the person reacts and what they do next. Narration fits here best.
+- **Intensity** is 1–5, and only one or two scenes in the whole film reach 5 (convention). **Line budget** adds up to the budget for the whole film. Concentrate dialogue in three or four scenes; do not spread it evenly.
 
-前面一改后面全要改（事实 8），所以现在就填准：
+Because a change early on means changing everything after it (Fact 8), fill these in accurately now:
 
-- 故事日、钟点、主光、天气：后面每张画的光线、每句提到时间的台词都拿它核对。
-- 场里夹着回忆、想象或梦，按人物身在处填地点、钟点和光，别的层留给镜头表的叙事层一栏。
-- 短篇不分章的，章一律写 1，事件表、场次表、声音稿一致。几个事件的，事件号用顿号隔开，如 `2、3`。
+- Story day, time, key light, weather: the light in every later image and every line that mentions time are checked against them.
+- When a scene contains memory, imagination or dream, fill in location, time and light for where the character physically is. Leave the other layers to the narrative layer column of the shot list.
+- For a short piece with no chapters, write 1 for every chapter, the same in the event table, the scene list and the voice script. When a scene covers several events, separate the event numbers with a semicolon, such as `2;3`.
 
-## 自述和对白各管什么
+## What narration does and what dialogue does
 
-自述管“我怎样经历”，对白管“别人对我做了什么”。
+Narration handles "how I went through it". Dialogue handles "what others did to me".
 
-屏幕上只有看得见、听得见的（事实 3），演出来的比转述的可信，所以要紧的当场说，自述守住他的盲区：
+Because the screen holds only what can be seen and heard (Fact 3), what is acted out is more believable than what is reported. So say the important things on the spot, and let narration keep to the narrator's blind spots:
 
-- 拒绝、指控、求爱、宣判这些改变关系的话，必须当场说。
-- 守住叙述者的盲区。冷淡的人只报事实，不补“其实我很难过”。
-- “我觉得”“看上去”把发生的事和他的感觉分开，别删成断言。配音轻读但要听得清，镜头表里写禁项。
+- Words that change a relationship, such as a refusal, an accusation, a declaration of love or a verdict, must be spoken on the spot.
+- Keep the narrator's blind spots. A cold person reports only facts; do not add "actually I was very sad".
+- "I felt" and "it seemed" separate what happened from how the narrator felt about it. Do not cut them and turn the line into an assertion. The voice says them lightly but audibly, and the shot list records the exclusions.
 
-三路相争，又只过一遍（事实 1），所以不重复、不漂移、有得歇：
+Because three channels compete and the audience goes through once (Fact 1), do not repeat, do not drift, and leave room to rest:
 
-- 每句自述只做一件事：压缩时间、说内心、下判断、补画面拍不出的感官、转场。说不出在做什么就删。
-- 画面会演的动作不念，改说拍不出的：气味、温度、过了多久、误会、事后才知道的事。
-- 自述不预告马上要演的对白，对白不复述刚说过的自述。
-- 叙述的时点定死，事发当下讲还是多年后讲，全片不漂移。
-- 同一个人连说到八句左右（约定），给一次别人的声音或两秒以上的停顿。读信和独白也算。`check` 按人连着数，超过 8 句才提醒，换人或句后停顿满 2 秒重新数。
+- Each line of narration does one job only: compress time, speak inner thought, pass a judgment, supply a sense the picture cannot show, or make a transition. If you cannot say what it is doing, cut it.
+- Do not read out an action the picture will perform. Say what cannot be filmed instead: smell, temperature, how long it took, a misunderstanding, something learned only afterwards.
+- Narration does not announce dialogue that is about to be played. Dialogue does not restate narration that was just spoken.
+- Fix the point in time of the telling, whether as it happens or many years later, and do not drift from it anywhere in the film.
+- When one person has spoken about eight lines in a row (convention), give another person's voice or a pause of two seconds or more. Reading a letter and monologue count too. `check` counts consecutive lines by `who`, narration and dialogue together, and warns only above 8; the count restarts when the speaker changes or when the pause after a line reaches 2 seconds.
 
-## 写给耳朵
+## Write for the ear
 
-观众只过一遍，还要同时看画、读字幕（事实 1）。每句多少字、怎样说才像口语，跟着成片语言走，见这部片的语言那一份，中文的是 [语言：中文](lang-zh.md)。
+The audience goes through the film once, while also watching the picture and reading subtitles (Fact 1). How many words a line holds and what sounds like speech follow the film language; see the file for this film's language. For Chinese it is [Chinese](lang-zh.md).
 
-字幕读不过来的，写短拆开：
+Where the subtitles cannot be read in time, write shorter and split:
 
-- 一句一个意思，就是一条字幕。常用多长、超过多长先拆句，见这部片的语言那一份。
-- 长定语拆开，译文腔清掉。改法见这部片的语言那一份。
+- One line, one meaning, one subtitle. For the usual length, and the length above which you split, see the file for this film's language.
+- Break up long modifiers and clear out translationese. For how to do it, see the file for this film's language.
 
-耳朵分不出来的，换个说法：
+Where the ear cannot tell things apart, say it another way:
 
-- 人物第一次出现，说身份加名字；底卡里只给身份不给名字的，用同一个身份称呼到底。同场有两个同性别的人，用名字或身份，少用“他”“她”。
-- 会听岔的词换掉。哪些词容易听岔，见这部片的语言那一份。
+- The first time a person appears, say their role together with their name. If the core card gives only a role and no name, use the same role for them all the way through. When two people of the same sex share a scene, use names or roles, and use "he" and "she" sparingly.
+- Replace words that are easily misheard. For which words those are, see the file for this film's language.
 
-听漏了补不回来的，先给、少给：
+What is missed by ear cannot be recovered, so give it early and give little of it:
 
-- 按发生的先后说，先因后果。时间地点放句首。
-- 专名第一次出现，就给理解它所需的信息。重要人物第一次出场，就让新读者知道他和主角什么关系、想让谁做什么。
-- 数字取整、少报。
+- Tell things in the order they happened, cause before effect. Put time and place at the start of the line.
+- The first time a proper name appears, give the information needed to understand it. The first time an important person appears, let a newcomer know their relation to the protagonist and what they want whom to do.
+- Round numbers, and use few of them.
 
-改口语不是改贫嘴。为免落到最常见的口气（事实 6），底卡的语气规则压过上面的遣词和句式：原著冷就冷，硬就硬，爱重复就让它重复。一句一条字幕和每句的字数上限照守，超长的按意群拆开，留住语气。
+Making it sound spoken does not mean making it glib. So that it does not land on the most common tone (Fact 6), the core card's rules on tone override the word choice and sentence patterns above: if the source text is cold, stay cold; if it is hard, stay hard; if it likes repetition, let it repeat. One line per subtitle and the length limit per line still hold. Split overlong lines by sense group and keep the tone.
 
-## 开头和结尾
+## Opening and ending
 
-观众只过一遍，靠因果跟住（事实 1、2），所以开头给问题，结尾见变化：
+Because the audience goes through once and follows by cause and effect (Facts 1 and 2), the opening raises a question and the ending shows a change:
 
-- 前 5 秒给一个异常的画面、声音或句子。30 秒内让观众心里有一个没回答的问题。一分钟内冲突露面。这几个秒数是起点（约定）。
-- 不讲作者生平和时代背景。片名压在钩子后面，或短到三秒。
-- 先给后果再回头讲，只在“怎么会这样”比“会怎样”更抓人时用。
-- 首尾用同一个物、同一种声音或同一句话，意义要变。
-- 结尾停在动作、画面或一件具体的东西上，不解说主题（事实 3）。最后一句之后留几秒没有人声。
+- In the first 5 seconds, give an abnormal picture, sound or line. Within 30 seconds, put an unanswered question in the audience's mind. Within one minute, the conflict shows its face. These timings are starting points (convention).
+- Do not talk about the author's life or the historical background. Place the title after the hook, or keep it as short as three seconds.
+- Show the consequence first and then go back only when "how did it come to this" grips more than "what will happen".
+- Use the same object, the same sound or the same line at the opening and the ending, with its meaning changed.
+- End on an action, a picture or one concrete thing, and do not explain the theme (Fact 3). Leave a few seconds without any voice after the last line.
 
-## 逐句字段
+## Fields per line
 
-`work/adapt/script.json` 是一个数组，按播放顺序排。每句记：
+`work/adapt/script.json` is an array in playback order. Each line records:
 
-`i / ch / who / role / line / 场次 / 说给谁 / 当下意图 / 强弱 / 停顿 / 出处`，可选 `tag`。
+`i / ch / who / role / line / scene / to / intent / level / pause / source`, optional `tag` (six of the keys may also be written in Chinese, see [Chinese names for tables, keys and values](names-zh.md)).
 
-会话会断（事实 10），靠编号找回来：
+Because sessions break off (Fact 10), numbers are how you find your way back:
 
-- `i` 是全片唯一的正整数。修订保留原号，插句给新号，所以播放顺序可以是 12、37、13。台词号和镜号各自独立。
-- `ch` 是章号，正整数，和场次分开，每句都填。合稿和复听按它分章。
+- `i` is a positive integer, unique across the film. Revisions keep the original number and inserted lines get a new one, so playback order can be 12, 37, 13. Line numbers and shot numbers are independent of each other.
+- `ch` is the chapter number, a positive integer, separate from the scene, and filled in on every line. Assembly and re-listening divide chapters by it.
 
-观众只听一遍（事实 1），谁说的、说给谁要分清：
+Because the audience hears it only once (Fact 1), who is speaking and to whom must be clear:
 
-- 第一人称的 `who` 写角色本名，`role` 填自述或对白，主角的两种共用一把声音。第三人称旁白写 `who` 为旁白、`role` 为自述，另选一把声音。`role` 看说给谁：说给片中某个人的是对白，写信、留言也算；说给观众的是自述。
-- `tag` 只在不是当面说时填：画外、电话、信中（正在写的信）、来信（已经收到的信）、默念。字幕署名会带上它，如 `万卡 · 信中`，别让它说出还没发生的事。
+- In first person, `who` is the character's own name and `role` is `narration` or `dialogue`; both kinds of the protagonist's lines share one voice. For a third-person narrator, `who` is `narrator` and `role` is `narration`, with a separate voice chosen for it. Write any name one way through the whole film: the recording jobs, the cue sheet and the re-listening commands all look people up by it. `check` and `--who` take `narrator`, `Narrator`, `旁白` and `叙述者` for the same narrator, but comparing levels between lines, comparing two versions and anchoring a recording go by the exact spelling, so use only one of the four in a film. Names of characters are never merged. `role` takes only the two values above (or `自述` and `对白`), and the scripts read it from this field alone, never from the name. It depends on who is being addressed: words said to someone in the film are dialogue, and writing a letter or leaving a message counts too; words said to the audience are narration.
+- Fill in `tag` only when the line is not spoken face to face: off-screen, phone, in the letter (a letter being written), letter received (a letter that has already arrived), silent thought. The subtitle credit carries it, such as `Vanka · in the letter`, so do not let it give away something that has not happened yet.
 
-不给锚就念平（事实 6），念法写进稿里：
+Because a line without an anchor is read flat (Fact 6), write the delivery into the script:
 
-- `当下意图`写成动词，如“想让他闭嘴”“在等一个答案”。
-- `强弱`填 1–5，就是录音的力度，只在本场内比较。`停顿`写句后要留的秒数，给动作和反应留时间。
+- Write `intent` as a verb, such as "wants to shut him up" or "is waiting for an answer".
+- `level` is 1–5. It is the force used in recording, and is compared only within the scene. `pause` is the number of seconds to leave after the line, giving time for action and reaction.
 
-原文是唯一来源（事实 4），`出处`写原书位置，标转述、自译或原创，供查证和版权登记。
+Because the source text is the only origin (Fact 4), `source` records the location in the original book and marks the line as paraphrase, own translation or original writing, for fact-checking and rights registration.
 
-`check` 会查 `who` 空没空、`ch` 是不是正整数、停顿是不是秒数、强弱在不在 1 到 5；`说给谁` 和 `tag` 它不查，靠人看。空着的停顿和强弱它也不报，停顿按 0 估。
+`check` reads these fields as follows:
 
-## 改四遍，一遍只查一层
+- **Errors**: `i` that is not a positive integer (text such as `"3"` does not count) or is repeated; `who`, `role` or `line` that is empty, null, an object or an array; a `role` other than the two values; a `scene` that is not a positive integer, does not exist or goes backwards; a `ch` that is not a positive integer; a `pause` that is not a number of seconds; an English key and its Chinese twin that are both filled in with different values.
+- **Warnings**: `ch` or `source` left empty; dialogue with no `intent`; a `level` outside 1 to 5; a `who` that is neither in the people table nor the narrator, once that table exists.
+- **Not reported**: an empty `pause`, which is estimated as 0, and an empty `level`. `to` and `tag` are never checked, and neither is whether an `intent` is any good. A person has to look at those.
 
-自己读不出没讲清的地方（事实 9），所以分层查。前一遍没过，不进下一遍。
+## Four revision passes, one layer per pass
 
-1. **结构。** 三句话说得清主角要什么、被什么挡住、结尾谁看清了什么。场与场都是“所以”或“可是”。
-2. **场景。** 三问、值变、落差都有。每场首尾各试删两句，删了仍成立就真删。
-3. **句子。** 没有哪句直接报出情绪、动机或主题：不替人物贴情绪标签，不断言他没说出的动机，不替全书点题。原文有据、他当时能知道的感受，和带“我觉得”的判断，不在此列。逐句试删，最得意的先试。遮住说话人，凭措辞能认出大半是谁。
-4. **听感。** 整稿念出来录下，本机引擎草读或自己念都行。绊口的、要换两口气的、听一遍不懂的，都改。再闭眼听一遍，拿改编方案里的五个复述题自问。有人可找时，请没读过原著的人只听不看，再讲回来；讲岔的地方就是漏洞，只说“然后”不说“因为”的地方就是因果没接上。
+Because you cannot read out for yourself what you failed to make clear (Fact 9), check layer by layer. Do not start a pass until the one before it has passed.
+
+1. **Structure.** Three sentences can state what the protagonist wants, what blocks them, and who sees what clearly at the end. Every scene connects to the next with "so" or "but".
+2. **Scenes.** The three questions, the value change and the gap are all there. Try cutting two lines from the start and two from the end of each scene; if it still holds without them, cut them for real.
+3. **Lines.** No line directly announces emotion, motive or theme: do not label a character's emotion for them, do not assert a motive they have not spoken, do not state the point of the whole book. Feelings that the source text supports and that the narrator could have known at the time, and judgments carrying "I felt", are exempt. Try cutting line by line, starting with the ones you are proudest of. Cover the speaker names: the wording alone should identify most of the speakers.
+4. **Sound.** Read the whole script aloud and record it; a rough read by the local engine or by yourself will do. Change every line that trips the tongue, needs two breaths or is not understood in one hearing. Then listen once with your eyes closed and ask yourself the five retelling questions from the adaptation plan. If someone is available, have a person who has not read the source text listen without looking, then tell the story back. Where they tell it wrong, there is a hole; where they say only "then" and never "because", the cause and effect is not connected.
 
 ```sh
 python3 -B "$S/scripts/prep.py" -p "$P" check --target-minutes 9
 ```
 
-`check` 报超长句、同一个人连说过长、估计时长、每场句数与预算的出入，以及没填意图的对白。台词和画面重不重复，到镜头表的“图文”一栏再查。估计时长是念字时间乘 1.2（脚本里的留白系数，约定），再加写明的停顿；念字的速度见这部片的语言那一份；录出来之前只能估（事实 7），以试音实测为准。
+Across the whole script, `check` warns about overlong lines, one person speaking too long in a row, a scene whose number of lines is more than 30% away from its line budget (scenes with no budget, or a budget of 0, are skipped), and, when `--target-minutes` is given, an estimated duration more than 10% away from the target. Smaller differences are not listed as warnings, so add up the budget yourself if it matters. Whether picture and words repeat each other is checked later, in the "Picture vs words" column of the shot list.
 
-## 锁稿
+Estimated duration is the reading time multiplied by 1.2 (the breathing-room factor in the script, convention) plus the pauses you wrote down. For reading speed, see the file for this film's language. Before recording it can only be an estimate (Fact 7); the measured time of a test recording takes precedence.
 
-改得越晚越贵（事实 8），所以先试声再锁稿：
+## Script lock
 
-- 试声用稿里最难的三种关系，见 [录音与合稿](voice.md)。用户认可后锁稿。
-- 录音任务从声音稿切：同一个人连着的一层意思放一段，`说给谁`、`当下意图`和`强弱`写进那段的表演提示。
-- 任务编号带上它盖住的条号，如 `s019-020a`，句子和录音能互查。
-- 锁稿后改字，先看它在哪一镜、和哪几句同一段录音，再定补录范围，并记下受影响的镜号。
+Changes cost more the later they come (Fact 8), and once the whole script is recorded, a changed word means a re-recording. The audition is the last cheap place to find a line that cannot be spoken. So the script goes through two states:
+
+- **Revised**: the four passes are done. Lay out the rough board and hold the audition from this. The audition uses the three hardest relationships in the script; see [Recording and assembling the voice master](voice.md).
+- **Locked**: the user has approved the audition. Put in the wording the audition changed, lock, and only then record the whole script. If any words changed, go back to the shots that hold those lines and to the assets prepared for them, and check them again.
+
+After locking:
+
+- Cut the recording jobs from the voice script: put one person's continuous layer of meaning into one segment, and write `to`, `intent` and `level` into that segment's performance direction.
+- The job number carries the line numbers it covers, such as `s019-020a`, so that lines and recordings can be looked up from each other.
+- To change wording after script lock, first see which shot the line is in and which lines share its recording, then decide what to re-record, and note the shot numbers affected.

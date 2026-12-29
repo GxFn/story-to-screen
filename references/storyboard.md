@@ -1,202 +1,223 @@
-# 每场设计与分镜
+# Scene design and storyboard
 
-- **依的事实**：字定镜、镜定料（事实 8）；观众只过一遍，画、声音、字幕三路相争（事实 1）；屏幕上只有看得见、听得见的（事实 3）；模型不记得上一张（事实 5）；人靠因果记住故事（事实 2）；做的人读不出自己没讲清的地方（事实 9）；画面的时长由声音定（事实 7）。
-- **做成什么**：场景单、镜头表、备料清单、验收表。这一份用两次：全稿录完再回来锁镜，把估秒换成母带的准确帧。
-- **怎样算做完**：镜头表念一遍讲得通；锁镜后只看联系表也讲得通。
+- **Facts it rests on**: words fix the shots, and shots fix the assets (Fact 8); the audience goes through it only once, and picture, voice and subtitles compete with one another (Fact 1); the screen holds only what can be seen and heard (Fact 3); the model does not remember the previous image (Fact 5); people remember a story by cause and effect (Fact 2); the maker cannot see where they failed to make something clear (Fact 9); the voice sets how long a picture lasts (Fact 7).
+- **What it produces**: scene sheets, the shot list, the asset list, the acceptance checklist. This file is used twice: after the whole script is recorded, come back for picture lock and replace the estimated seconds with exact frames from the voice master.
+- **Done when**: in step 3, the shot list makes sense when read aloud from start to end, and steps 2 and 3 have been audited together. In step 6, the contact sheet makes sense with no sound, and the cut strips have been looked through cut by cut.
 
-镜定料，所以**粗分镜排在备料之前**。声音稿过了前三遍可以试排，第四遍过了粗排才算数，才拿去反查备料。这一遍用估秒。
+Shots fix the assets, so **the rough board comes before preparing assets**. You may try a rough pass once the voice script has been through its first three revision passes, but the rough pass counts only when the script is **revised**, that is, after the fourth; only then use it to work out the assets. The script does not have to be locked: locking waits for the voice audition in step 5, see "Script lock" in [Voice script](script.md). If locking changes any words, come back and check the shots that hold those lines and the assets prepared for them. This pass uses estimated seconds.
 
-表用来查错，不用来填满。填不出说明那里还没想清，回去想，不编。
+The tables are for finding mistakes, not for filling up. If you cannot fill in a cell, that part is not thought through yet. Go back and think; do not make something up.
 
-## 每场一张场景单
+## One scene sheet per scene
 
-越晚改越贵（事实 8），先写清。重场写一页，其余的场两三行也行，放 `work/board/scenes/03-name.md`。场次表里有的地点、钟点、主光、进出场值不抄，只写表里放不下的。
-
-```text
-场号、场名
-这一场里哪些是原著的事，哪些是他的判断，哪些是画面联想
-观众离开这场时应当知道什么
-母题走到哪一步：埋下、变化、兑现
-主要靠什么变化：明暗、冷暖、大小、远近、疏密，只选一两样
-平面关系：人物开场和结尾各在哪里，用哪几个机位。机位先在这里起名，建场所表时收进去
-关键画一张：如果这场只许留一张画，是哪一刻
-最难画的动作，打算用哪一瞬解决
-这一场不许画的东西，年代上要防的东西
-自由镜：哪几镜不是眼前的事，各放开什么
-```
-
-关系和气氛要变成看得见的（事实 3）：
-
-- 用距离、高低、遮挡、朝向、占画面的大小写人物关系，不写“气氛紧张”。例：背影居中，对面八张脸围住他；把他挪到一侧，就成了旁观一群人。
-- 画面的对比跟着故事的强度走：强场加大反差，弱场让相邻画面相近。
-
-验：各场的主色和明暗缩成一排小格，看得出起伏和转折落在哪一场。
-
-## 镜头表
-
-`work/board/shots.csv` 一行一镜，表头固定。可以在后面加列，检查脚本只认这些：
-
-`镜,场,条号,变化,画面多说,图文,动作瞬间,景别机位,左右视线,人物,地点,道具,物件状态,时段主光,首看点,文字空位,运动,切点,接上镜,声音,禁项,估秒,底图,状态,叙事层`
-
-分两遍填。粗排只填第一组，够看懂故事和反查备料；第二组等设定有了、出图之前再补。
-
-### 粗排时填
-
-**对上句子**：因为字定镜（事实 8）。
-
-- **镜、场**：从 1 起的整数。
-- **条号**：这一镜盖住的台词，如 `12-15`，按播放顺序取两头之间的句子：顺序是 12、37、13 时写 `12-13`。只有旁白的镜也要填，没有人声才留空。
-
-**一遍看懂**：因为只过一遍，三路相争（事实 1）。
-
-- **变化**：这一刻变了什么。只在动作、说话对象、看见的信息或时间变了的时候切镜。一个叙事动作跨几句时保留同一镜。
-- **景别机位**：写清为什么是这个景别。远景交代空间，中景关系，近景反应，特写证据。每场头两镜里要有一张看得清人物位置、门窗和光源的定场图，写全景、远景或加“定场”两个字。`check` 只在每场头两镜的这一栏里找全景、远景、大全、大远、定场这几个词，画得清不清楚靠人看。
-- **画面多说**：画面比台词多给了什么。
-- **图文**：填同、补、对。同是画面照台词画，只留给首次交代和难懂的信息，全片超过三成 `check` 会提醒（约定）；补是画面添一件台词没说的证据；对是画面和台词相反。
-- **估秒**：按信息量给。观众读字幕要分走近一半时间，带字幕的镜头宁长勿短，中位约 6.9 秒（经验值）。
-
-**画得出来**：因为只有看得见的（事实 3）。
-
-- **动作瞬间**：画的是哪一瞬。只画将发或刚完，中间留给观众补。
-
-**替模型记住**：因为模型不记得上一张（事实 5）。
-
-- **人物、地点、道具**：先用声音稿里的名字，建了设定表以后两边一致。一人有几套造型时写 `名/造型`，如 `玛蒂尔德/十年后`。新人物第一次出场给能认出脸的近景。道具栏只写这一镜看得见的，看不见的只在物件状态里标不见。写进这两栏的都要在道具表里建行；不值得建行的小东西别写进这两栏，只写在动作瞬间里。
-- **物件状态**：只记决定情节的那一两件东西，写 `名=故事里的状态｜见` 或 `｜不见`，几项用分号隔开。故事里怎样和看不看得见是两回事。标了见的状态，道具表里要有它的样子。一镜只记定格的那一瞬；镜内从有到没的，记结束时的状态，经过写在动作瞬间里。例：项链丢了她还不知道，写 `项链=已丢｜不见`，画面上颈窝无链、无影、无亮点。
-- **叙事层**：眼前的事留空，不是眼前的才填，写哪一层、什么时候，如 `想象·此刻的乡下`、`信中回述·昨天`、`回忆·母亲在世`、`梦·入睡以后`。同是想象，猜别人此刻做什么和托人以后去做的事是两层，分开写。片头、片尾和本身是比喻的镜也填，如 `片头·片外`、`比喻·这一句`。填了这一栏的镜，禁项要写明它不许被当成什么。
-- **禁项**：这一镜不许画什么，和必须与前镜一致的东西，如“还没戴任何项链”“镜中不得映出第三人”。台词带“我觉得”“看上去”这类主观话的镜必填。`check` 只认觉得、看上去、看起来、好像、似乎、仿佛、像是这七个词，别的主观句自己查。
-
-下一组有三栏粗排时先写一部分：换层、换地方，或者靠形状和物件相接的地方，写**接上镜**；这类镜的光和全场不同，**时段主光**也先写上例外；重头镜的**首看点**可以先写意图。`--rough` 不查这三栏；写了运动的，格式它照查。
-
-### 出图前补
-
-**引着眼睛走**：因为一次只装得下一件事（事实 1）。
-
-- **首看点**：观众第一眼落在哪里，用光、反差或视线引过去。下一镜的首看点尽量落在相近的位置。
-- **文字空位**：介绍卡、对白框和底部自述各放哪里。
-- **运动**：写“静”，或“起点→终点”加理由。终点必须是新信息或情绪的落点，没有就静止。别连续三镜用同方向同速度的推移。镜与镜之间的叠化只表示时间流逝、进出回忆或状态渐变，同场对话用硬切；镜内的时间变化不叠两张图，见“会动的镜头”。全片只留一到三处真正的“动”或定格（约定），留给最重要的一刻；这里数的是画里的人和物真的动了或刻意停住，推移和移光不算。
-
-**前后接得上**：因为靠因果记住（事实 2），相邻两张画必须有关系。
-
-- **接上镜**：填因果、对照，或看与被看。也可以靠形状接：车窗上的太阳切成守灵室的吊灯。
-- **切点**：在哪个看得见的动作或哪个字上离开这一镜，如“纸边停稳切近”“顺她的视线切到盒子”。变化说为什么有这一镜，切点说它什么时候走。
-- **声音**：人声以外听见什么：纸响、杯碟、底噪，或“静”。声音可以比画面先到，车声响了再切到车上。
-
-**替模型记住**：同上（事实 5）。
-
-- **左右视线**：谁在左、朝哪边看。同场对话固定左右。要换边，先插一张正面图或全景。
-- **时段主光**：留空就沿用场次表。写了就是例外，要和这一镜的台词对得上。
-- **底图、状态**：随做随记。
-
-粗排的一行，出图前才补的栏先空着：
+The later a change, the more it costs (Fact 8), so write it clearly first. Write one page for a major scene; two or three lines are enough for the others. Put them in `work/board/scenes/03-name.md`. Do not copy the location, time, key light and in/out values already in the scene list; write only what does not fit in the table.
 
 ```text
-7,3,19-20,她摸向颈窝，项链不在了,镜里的丈夫还在脱外套，没有回头,补,手指刚碰到空领口,近景 镜前过肩：要看清领口,,玛蒂尔德/舞会、丈夫,路瓦栽家,木镜,项链=已丢｜不见,,,,,,,,颈窝无链、无影、无亮点；镜中不映出第三人,8,,,
+Scene number and name
+In this scene, what is fact from the source text, what is the character's judgment, what is association in the picture
+What the audience should know when they leave this scene
+Which step each motif has reached: plant, change, payoff
+What mainly changes: light and dark, warm and cool, size, distance, density; choose only one or two
+Floor plan: where people are at the start and at the end, and which camera positions are used. Name the camera positions here first; move them into the places table when you build it
+One key image: if this scene could keep only one picture, which moment is it
+The hardest action to draw, and which instant will solve it
+What must not be drawn in this scene, and which period errors to guard against
+Free shots: which shots are not happening in front of us, and what each one lets go of
 ```
 
-## 画面比台词多给什么
+Relationships and mood must become visible (Fact 3):
 
-三路相争（事实 1），所以画面要多给，又不抢台词。感受看不见（事实 3），所以另有画法。
+- Write relationships between people as distance, height, what blocks what, which way they face and how much of the picture they take up. Do not write "the mood is tense". Example: his back is centred and eight faces opposite surround him; move him to one side and it becomes a man looking on at a group.
+- Contrast in the picture follows the intensity of the story: raise it in strong scenes; in weak scenes keep neighbouring pictures close to each other.
 
-- **先写三条候选（约定）再挑一条。** “画面多说”答不出的镜，和每场的重头镜，都这样。优先加一件小道具、一个小动作，或旁人的反应。只把台词画了一遍的那条不选。
-- **画面不抢台词。** 例：《局外人》旧版交枪的画面抢在“把枪给我”之前，定稿留在泉边，等这句说完再切到交枪的手。
-- **主观句只画事实。** 台词是“我觉得”“看上去”这类时，底图画发生的事，感受另放一层：视线、光和影在同一张底图上变，人物的位置、姿势和机位都不动。禁项里写明画面不替他下的结论。
+Check: shrink the main colours and light levels of all scenes into one row of small cells. You can see the rise and fall, and which scene the turn lands in.
 
-验：挑的时候问三句，只看图讲得通吗，只听讲得通吗，合起来有没有多出一层。叠层以后核对没打算动的区域没动。
+## Shot list
 
-## 自由镜：放开画的那几处
+`work/board/shots.csv` has one shot per row, with a fixed header. You may add columns at the end; the check script recognises only these:
 
-自由镜画的不是眼前的实事：人物的想象、回忆、梦，一句本身就是比喻的话，片头和片尾。这几处不是眼前的实事，放开了不伤全片的连贯，所以可以换画法、换比例、不写实。要离开最常见的样子（事实 6），就在这里放。别的镜照旧。
+`Shot,Scene,Lines,Change,Picture adds,Picture vs words,Action moment,Framing,Eyelines,People,Location,Props,Object states,Time and key light,First look,Text space,Motion,Cut point,Link from previous,Sound,Exclusions,Est seconds,Base image,Status,Narrative layer`
+(Chinese headers are accepted too)
 
-- **从原著里找，不硬造。** 原文是唯一来源（事实 4），写了“他想起”“他梦见”，或者那句话本来就是比喻，才算。把写实改成幻想是动了原著，要进改编方案。
-- **写明放开什么。** 哪一层，标在叙事层一栏。场景单里点出镜号，写放开的是画法、比例、颜色、空间还是物理。放开一两样就够。
-- **还守着的。** 模型不记得（事实 5），所以守住：认人的那三四样不可变特征，原著事实和这一镜的禁项，物件状态，字幕的空位。
-- **进出要一眼看得出换了层。** 只过一遍（事实 1），靠画法的差别本身，或一样过门的东西，如窗上的烛光、一张信纸。同一层每次回来用同一种画法，几层各用什么在 [视觉主张](picture-stills.md) 里定。
-- **层可以多，画法别跟着多。** 有的书近一半的镜不在眼前：信里的回述、猜想、回忆。先只分眼前和不在眼前两种画法，再问哪一层非单列不可，常常是梦或结尾。
+Fill it in over two passes. The rough pass fills in only the first group, enough to follow the story and work out the assets. The second group is added once the designs exist, before image generation.
 
-验：遮住字连看，说得出哪几镜不是眼前的事，又不觉得换了一部片子。
+### Fill in at the rough pass
 
-## 最难的一镜，先列看法再画
+**Match the lines**: because words fix the shots (Fact 8).
 
-画完再定标准，怎么画都说得通（事实 9），所以先写标准。全片挑一两处：动作别扭的，底卡里决定命运的那一刻，或者一场戏里张张同一个构图的地方。
+- **Shot, Scene**: integers starting from 1. `check` requires positive integers, with shot numbers unique and rising; it does not insist that the first is 1.
+- **Lines**: the script lines this shot covers, such as `12-15`, meaning every line between the two ends in playback order: when the order is 12, 37, 13, write `12-13`. Fill this in for shots that have only the narrator too; leave it empty only when there is no voice at all.
 
-1. 先写过关标准：遮住字连读，读得出什么才算过。如“读得出他制止门房开棺。只看出有人推辞，或只看出屋里有棺木，都不算”。
-2. 先列三四条“从哪里看、先看见什么”，遮字连读都讲不通，再扩到十条上下（约定）。一条一行，放 `work/board/views/shot-NN.md`。换的是位置和先后，不换画风。同一种看法的变体只算一条。每条写明关键物在哪里、占多大。
-3. 粗排时画风没定，只留文字清单。定了以后不让用户读字：讲得通的每条出一张小图，连前后镜拼成联系表给他挑。小图只看位置和先后，不求画完。自由镜、片头和片尾也这样挑。
-4. 每张插回前后镜，遮字连读。再缩到成片的实际大小看一次。记下多给了什么、丢了什么。
+**Understood in one viewing**: because the audience goes through it only once and the three channels compete (Fact 1).
 
-难画的动作也常常靠换时刻解决。例：《守灵》棺盖一格试了十二种看法，连读讲得通的只有三张，选的那张看不见他转开的脸，换来门房抬眼等答复的一瞬。门房的手停在铜扣旁，下一镜反打默尔索说“不用了”，两只手不必隔着棺材对伸。
+- **Change**: what changed at this moment. Cut only when the action, the person being spoken to, the information seen or the time changes. When one narrative action spans several lines, stay on the same shot.
+- **Framing**: say clearly why it is this shot size. A long shot explains the space, a medium shot the relationship, a close shot the reaction, a close-up the evidence. Within the first two shots of every scene there must be an establishing shot that shows clearly where the people, doors, windows and light sources are, and the words in this column must say so. `check` looks for the whole phrases "establishing", "wide shot", "full shot", "long shot" or "extreme long shot"; "wide" counts only when it is all the cell says. So "Wide, eye level", "wide eyes", "wide-angle close-up" and "long-shot" with a hyphen do not count; write "Wide shot, eye level". In Chinese it looks for 全景、远景、大全、大远 or 定场. Whether the picture is clear is for a person to judge.
+- **Picture adds**: what the picture gives beyond the words.
+- **Picture vs words**: `same`, `adds` or `counter`. `same` means the picture draws what the words say; keep it for first introductions and information that is hard to follow. Above 30% of the film, `check` gives a warning (convention). `adds` means the picture adds a piece of evidence the words do not mention. `counter` means the picture contradicts the words.
+- **Est seconds**: set by the amount of information. Reading subtitles takes nearly half of the audience's time, so with subtitles a shot should be too long rather than too short; the median is about 6.9 seconds (observed). `check` warns when a shot is under 3 seconds or cannot hold its lines and pauses.
 
-## 会动的镜头
+**Can be drawn**: because only what can be seen exists on screen (Fact 3).
 
-这一节是试出来的做法（经验值），不是推出来的，出处见 [方法依据](basis.md)。
+- **Action moment**: which instant is drawn. Draw only what is about to happen or has just finished, and leave the middle for the audience to fill in.
 
-- 推移和长卷取景每秒取一帧拼起来，沿整条路径查，不只看起点和终点。
-- 分层的镜头，近、中、远各走各的速度，距离感从速度差里来。前景经过的人先遮住再让开，决定观众先看见哪一边。
-- 竖屏另构图，不从横图裁。先定叙事焦点是脸、手还是关键物，再定取景。横图的窄格裁成竖屏，可能只剩原宽的一成多。
-- 镜内的时间流逝，在同一张底图上用程序渐变：褪色、移光、长裂纹。来回都连得上。时间改变了含义才重画。模型不记得上一张（事实 5），两张重画会差几个像素，硬切，不溶接；一定要溶，先把眼、口和关键物对齐。
+**Remember for the model**: because the model does not remember the previous image (Fact 5).
 
-## 粗排完成时
+- **People, Location, Props**: use the names in the voice script first; once the design tables exist, keep the two sides the same. When a person has several looks, write `name/look`, such as `Mathilde/ten years later`. Give a new person a close shot in which the face can be recognised on first appearance. The Props column lists only what is visible in this shot; what is not visible is marked `unseen` in Object states only. Everything written in these two columns must have a row in the props table. Do not put small things that do not deserve a row in these two columns; write them only in Action moment.
+- **Object states**: record only the one or two things that decide the plot, as `name=state in the story|seen` or `name=state in the story|unseen`, with several entries separated by semicolons. What state a thing is in within the story and whether it can be seen are two different matters. A state marked `seen` must have its appearance in the props table. Record only the frozen instant of the shot; if something goes from present to gone within the shot, record the state at the end and write how it happened in Action moment. The state is compared whole, word for word, with the items in State changes of the props table, so use the same words in both places: `open` is not matched by `unopened`. Capitals make no difference. For how to write that cell, see "Design bible" in [Still illustration](picture-stills.md). Example: the necklace is lost but she does not know yet, so write `necklace=lost|unseen`; in the picture there is no chain, no shadow and no glint at the hollow of her neck.
+- **Narrative layer**: leave it empty for what is actually happening in front of us in the scene; fill it in only for what is not, naming the layer and the time, such as `imagination · the village at this moment`, `retold in a letter · yesterday`, `memory · when mother was alive`, `dream · after falling asleep`. The test is whether it is in front of us, not whether it is happening now: a village someone imagines as it is at this very moment exists now, but it is not in front of us, so it must be marked. Even within imagination, guessing what someone is doing at this moment and what someone will do later when asked are two layers; write them separately. Also fill it in for the opening sequence, the closing sequence and shots that are themselves a metaphor, with or without text on them, such as `opening sequence · outside the story`, `metaphor · this sentence`. For any shot with this column filled in, the exclusions must say what it must not be taken for.
+- **Exclusions**: what must not be drawn in this shot, and what must stay the same as the previous shot, such as "not wearing any necklace yet" or "no third person reflected in the mirror". Required for shots whose line is subjective, of the "I felt" or "it looked like" kind. `check` recognises only these words. In English: "I think", "I thought", "I feel", "I felt", "seems", "seemed", "looks like", "looked like", "as if", "appears", "appeared". In Chinese: 觉得、看上去、看起来、好像、似乎、仿佛、像是. Look for other subjective lines yourself.
 
-镜定料（事实 8），先查表，再反查备料：
+Three columns in the next group are partly written during the rough pass. Where the layer or the place changes, or two shots are joined by a shape or an object, write **Link from previous**. When the light in such a shot differs from the rest of the scene, also write the exception in **Time and key light** now. For the most important shots, you may write the intention in **First look** now. `--rough` does not check these three columns. If Motion is filled in, its format is still checked.
+
+### Add before image generation
+
+**Lead the eye**: because people can hold only one thing at a time (Fact 1).
+
+- **First look**: where the audience's eye lands first, led there by light, contrast or eyelines. Place the next shot's first look close to the same position where possible.
+- **Text space**: where the character introduction card, the dialogue box and the narration at the bottom each go.
+- **Motion**: write "static", or "start→end" plus the reason; `check` looks for the `→` itself. The end must be new information or the place where the emotion lands; without one, stay still. Do not use moves in the same direction at the same speed for three shots in a row. A dissolve between shots means only time passing, entering or leaving a memory, or a gradual change of state; use hard cuts for dialogue within a scene. For time passing within a shot, do not overlay two images; see "Shots that move". Keep only one to three places in the whole film for real "movement" or a freeze (convention), and save them for the most important moments. What counts here is people and things in the picture actually moving or deliberately held still; camera moves and moving light do not count.
+
+**Joins before and after**: because people remember by cause and effect (Fact 2), two neighbouring images must be related.
+
+- **Link from previous**: cause and effect, contrast, or looking and being looked at. Shape can also make the link: the sun in the bus window cuts to the hanging lamp in the mortuary.
+- **Cut point**: the visible action or the word on which we leave this shot, such as "cut close when the edge of the paper comes to rest" or "follow her eyes and cut to the box". Change says why this shot exists; Cut point says when it leaves.
+- **Sound**: what is heard besides the voice: rustling paper, cups and saucers, room tone, or "silence". Sound may arrive before the picture: the car is heard, then we cut to the car.
+
+**Remember for the model**: as above (Fact 5).
+
+- **Eyelines**: who is on the left, and which way they look. Keep left and right fixed for dialogue within a scene. To switch sides, first insert a frontal image or a wide shot.
+- **Time and key light**: left empty, it follows the scene list. If you write something, it is an exception and must agree with the words of this shot.
+- **Base image, Status**: record as you go.
+
+One row from the rough pass, with the columns that are added before image generation still empty:
+
+```text
+7,3,19-20,She feels for the hollow of her neck and the necklace is gone,Her husband in the mirror is still taking off his coat and has not turned round,adds,Fingers have just touched the bare neckline,Close shot over the shoulder at the mirror: the neckline must be clear,,Mathilde/ball;husband,The Loisel home,wooden mirror,necklace=lost|unseen,,,,,,,,No chain or shadow or glint at the hollow of the neck; no third person in the mirror,8,,,
+```
+
+## What the picture gives beyond the words
+
+The three channels compete (Fact 1), so the picture must give more without getting ahead of the words. Feelings cannot be seen (Fact 3), so they are drawn in another way.
+
+- **Write three candidates first (convention), then choose one.** Do this for any shot where "Picture adds" has no answer, and for the most important shots of each scene. Prefer adding a small prop, a small action or another person's reaction. Do not choose the one that only draws the words over again.
+- **The picture does not get ahead of the words.** Example: in an early version of one film, the picture of a gun being handed over came before "Give me the gun". The final version stays on the shot before and cuts to the hand giving the gun only after the line is finished.
+- **Subjective lines: draw only the facts.** When the line is of the "I felt" or "it looked like" kind, the base image draws what happened, and the feeling goes on a separate layer: eyelines, light and shadow change on the same base image, while the positions and poses of the people and the camera position stay put. State in the exclusions that the picture does not draw the character's conclusion for them.
+
+Check: when choosing, ask three questions. Does it make sense from the picture alone? Does it make sense from the sound alone? Put together, is there an extra layer? After adding a layer, verify that the areas not meant to move have not moved.
+
+## Free shots: where to let go
+
+A free shot draws something that is not actually happening in front of us: a character's imagination, memory or dream, a sentence that is itself a metaphor, the opening sequence and the closing sequence. Because these are not actual events in front of us, letting go here does not harm the continuity of the film, so the technique and the proportions may change and the picture need not be realistic. If you want to move away from the most common look (Fact 6), let go here. Leave the other shots as they are.
+
+- **Find them in the original; do not force them.** The source text is the only source (Fact 4). It counts only if the text says "he remembered" or "he dreamed", or if the sentence is a metaphor to begin with. Turning realism into fantasy changes the original and must go into the adaptation plan.
+- **State what is let go.** Mark which layer it is in the Narrative layer column. In the scene sheet, name the shot numbers and write whether technique, proportion, colour, space or physics is let go. Letting go of one or two is enough.
+- **What still holds.** The model does not remember (Fact 5), so hold on to: the three or four invariants that identify a person, the facts of the original and this shot's exclusions, the object states, and the space for subtitles.
+- **The layer switch must be obvious at a glance, going in and coming out.** The audience goes through it only once (Fact 1), so rely on the difference in technique itself, or on one object that carries us across, such as candlelight in a window or a sheet of letter paper. Use the same technique each time the same layer returns. What each layer uses is decided in the visual thesis; see [Still illustration](picture-stills.md).
+- **There may be many layers, but do not let the techniques multiply with them.** In some books nearly half the shots are not in front of us: events retold in letters, guesses, memories. Start with only two techniques, in front of us and not in front of us, then ask which layer truly has to stand apart. Often it is the dream or the ending.
+
+Check: cover the text and watch it through. You can say which shots are not happening in front of us, and it still does not feel like a different film.
+
+## The hardest shot: list the options before drawing
+
+If the standard is set after the drawing, any drawing can be justified (Fact 9), so write the standard first. Choose one or two places in the whole film: an awkward action, the moment in the core card that decides the fate, or a place where every image in a scene has the same composition.
+
+1. Write the passing standard first: with the text covered and the images read in sequence, what must be readable for it to pass. For example: "You can read that he stops the caretaker from opening the coffin. Seeing only that someone is declining, or only that there is a coffin in the room, does not count."
+2. First list three or four options for "where to look from, and what is seen first". If none of them makes sense in sequence with the text covered, expand to about ten (convention). One option per line, in `work/board/views/shot-NN.md`. What varies is position and order, not style. Variants of the same view count as one. For each, write where the key object is and how much of the picture it takes up.
+3. At the rough pass the style is not decided, so keep only the written list. After it is decided, do not make the user read text: make one small image for each option that makes sense, join it with the shots before and after into a contact sheet, and let the user choose. The small images are only for judging position and order; they need not be finished. Choose free shots, the opening sequence and the closing sequence this way too.
+4. Put each image back between the shots before and after it and read them in sequence with the text covered. Then shrink it to its actual size in the finished film and look once more. Write down what it adds and what it loses.
+
+An action that is hard to draw is also often solved by choosing another moment, and every choice has a price. Example: for one shot at a coffin lid, twelve views were tried and only three made sense in sequence. The one chosen cannot show the son's face turning away; that is what it gives up. What it gains is the instant when the caretaker looks up, waiting for an answer. The caretaker's hand stops beside the brass fastening, and the next shot reverses to the son saying "No". The two hands do not have to reach towards each other across the coffin.
+
+## Shots that move
+
+This section is practice found by trial (observed), not derived from the facts; for where it comes from, see [Basis for the method](basis.md).
+
+- For camera moves and framing across a long scroll image, take one frame per second, join them together and check the whole path, not only the start and the end.
+- In a layered shot, near, middle and far each move at their own speed; the sense of distance comes from the difference in speed. A person passing in the foreground first blocks the view and then clears it, which decides which side the audience sees first.
+- Compose separately for vertical video; do not crop from the horizontal image. First decide whether the narrative focus is the face, the hand or the key object, then set the framing. A narrow panel of a horizontal image cropped to vertical may keep only a little over 10% of its original width.
+- For time passing within a shot, make gradual changes by program on the same base image: fading colour, moving light, growing cracks. It then joins up in both directions. Redraw only when time has changed the meaning. The model does not remember the previous image (Fact 5), so two separately drawn images will differ by a few pixels: use a hard cut, not a dissolve. If you must dissolve, first align the eyes, the mouth and the key object.
+
+## When the rough pass is done
+
+Shots fix the assets (Fact 8), so check the table first, then work out the assets from it:
 
 ```sh
 python3 -B "$S/scripts/prep.py" -p "$P" check --rough
 python3 -B "$S/scripts/prep.py" -p "$P" need
 ```
 
-1. `check --rough` 查台词漏盖、粗排该填的栏空着、哪一场缺定场图、估秒装不下句子和停顿、主观句的镜没写禁项。出图前补的栏先不查。图文填得对不对、强弱场排得好不好，它查不了。不带 `--rough` 时它也只多查文字空位、切点和接上镜；首看点、时段主光、左右视线、声音始终自己查。
-2. 母题够不够三处，建了道具表它才数得出，粗排时自己先数。靠“不在”兑现的那一处也算一处，如空了的颈窝，写在物件状态里。
-3. 镜头表从头念一遍，只念变化和动作瞬间，讲得通谁做了什么、为什么走到下一场（事实 2）。讲不通的回去改。
-4. `need` 列出每个人物造型、地点和道具出现多少镜、首次在哪镜、设定表里有没有、采用图在不在。出现最多的先做。镜头表里没有的东西不备。要看一样东西用在哪几镜，跑 `need --name 项链`。清单拿去 [设定、画风与画稿单](picture-stills.md)。
+1. Read what `check --rough` reports, and know what it leaves to you.
+   - **Errors**: script lines not covered by any shot; Lines that cannot be read, do not exist, run backwards or belong to another scene; shot numbers repeated or going backwards; people, looks, places or props that are missing from a design table that already exists; a column that is there twice, which makes the whole table unreadable.
+   - **Warnings**: an empty Change, Picture adds, Picture vs words, Action moment, Framing or Location; a scene with no establishing shot; estimated seconds too short; a person with several looks and no look given; a Change repeated from the shot before; more than 30% of shots marked `same`; a subjective line or a narrative layer with no exclusions; an object state that cannot be read or matched; Motion that is filled in, is not "static" and has no arrow.
+   - **Added without `--rough`**: Text space on shots with lines, Cut point on every shot but the last, Link from previous on every shot but the first.
+   - **Never reported, so look yourself**: whether First look, Time and key light, Eyelines, Sound or Motion is empty; whether Picture vs words is filled in correctly; whether strong and weak scenes are well arranged.
+   - The summary line names each table as `Checked`, `Empty`, `Unreadable` or `Not created`. Only `Checked` tables had rows that were looked at.
+2. Whether each motif reaches three places can be counted by the script only once the props table exists; at the rough pass, count them yourself. A place that pays off through absence also counts, such as the bare hollow of the neck; write it in Object states.
+3. Read the shot list aloud from the top, only Change and Action moment. It should make clear who did what and why we move to the next scene (Fact 2). Where it does not, go back and fix it.
+4. `need` lists, for each person's look, each place and each prop, how many shots it appears in, which shot it first appears in, whether it is in the design tables and whether its approved image exists. Do the most frequent ones first. Do not prepare anything that is not in the shot list. To see which shots use a given thing, run `need --name necklace`. If the shot list is missing or cannot be read, `need` fails and renames the earlier list to `work/log/need.stale.json`; fix the shot list and run it again, and do not work from the stale one. If only a design table cannot be read, `need` says so, counts everything in that table as having no row, and still succeeds; fix that table before trusting the list. Take the list to [Still illustration](picture-stills.md).
 
-## 本片的验收表
+## This film's acceptance checklist
 
-做的人看不见自己省掉的步骤（事实 9），所以粗排完就写 `work/accept.csv`，审片时逐项过。表头固定：
+The maker cannot see the steps they left out (Fact 9), so write `work/accept.csv` as soon as the rough pass is done, and go through it item by item when reviewing the film. The header is fixed:
 
-`号,工序,对象,检查动作,通过条件,结果,记录`
+`No,Step,Target,Check action,Pass condition,Result,Record`
+(Chinese headers are accepted too)
 
-通用的检查在 [设定、画风与画稿单](picture-stills.md) 和 [制作与核验](finish.md)。这张表只写这部片自己的：事实核对（金额、人数、先后、谁先开口），底卡里的画面约束落在哪几镜，母题三处各在哪一镜，改编方案里的五个复述题（约定），分支。
+General checks are in [Still illustration](picture-stills.md) and [Timeline and delivery](finish.md). This table holds only what is specific to this film: fact checks (amounts, number of people, order, who speaks first), which shots the picture constraints in the core card fall on, which shot holds each of the three places of a motif, the five retelling questions from the adaptation plan (convention), and branches.
 
-- **对象**写到镜号或设定名。**检查动作**写怎么查，**通过条件**写看得见的结果。
-- **结果**填未检查、通过、不过。没看过实物的留未检查。改过再查的写进记录。
+- **Target** is specific down to the shot number or design name. **Check action** says how to check, and **Pass condition** states a visible result.
+- **Result** is `unchecked`, `pass` or `fail`. If you have not looked at the actual thing, leave it `unchecked`. `check` finds repeated numbers, unknown results and an empty Check action or Pass condition, and counts the three results. A `fail` does not make the command fail, and nothing in it judges an item for you. If something was fixed and checked again, write that in Record.
 
 ```text
-Q04,道具,镜 9–14,逐镜核对项链、衣领和镜中反射,门厅里还摸得到；特写无链、无影、无亮点,未检查,
-Q07,金额,镜 21、26、33,核对交易和揭示时的字幕,替链三万六，原链至多五百，两者不混,未检查,
+Q04,Props,Shots 9–14,Check the necklace and neckline and mirror reflection shot by shot,Can still be felt in the entrance hall; close-up has no chain or shadow or glint,unchecked,
+Q07,Amounts,Shots 21;26;33,Check the subtitles at the purchase and at the reveal,Replacement necklace 36000; original at most 500; the two are not confused,unchecked,
 ```
 
-## 按母带锁镜
+## Lock picture to the voice master
 
-声音定帧（事实 7），所以全稿录完、复听消项以后回到这里。母带的 `cues.json` 是钟。估秒留着回看，时长从此以排片为准。
+The voice sets the frames (Fact 7), so come back here after the whole script is recorded and the re-listen items are cleared. The voice master's `cues.json` is the clock. Keep the estimated seconds for reference; from here on the timeline decides durations.
 
-1. 每镜按条号找到它盖住的句子，从分句表取起止秒。切在上一句收声和下一句开口之间的气口里，并对上“切点”栏写的那个动作或那个字。
-2. 空镜和要留给动作的停顿，先看母带里有没有这段空白。没有，就回定稿表加：`gap` 只加在一条 take 的末尾，空白要落在两句中间时，在气口处把那条 take 拆成两条，前一条加 `gap`，重合一次，受影响的句子重听。不靠拉长画面硬撑。
-3. 实际秒数和估秒差得多的镜重看一次：太长的拆一镜或加一个镜内变化，太短的并进邻镜。
-4. 秒数换成帧，写进 `work/timeline.json`：镜号对 `shots` 的 `id`，底图对 `path`（相对工程根），声音稿的 `i` 对 `subs` 的 `i`。分句表里的起止已经是母带秒，不用再减剪点，只加片头再乘帧率：句 1 在母带 0.43–2.16 秒，片头 1 秒，24 帧，字幕就是 `[34,76)`，显示第 34 到 75 帧。格式见 [制作与核验](finish.md)。
-5. 镜头表里已锁的镜在状态栏记下。再跑一次不带 `--rough` 的 `check`。`need` 末尾的底图汇总列出底图栏空着或找不到文件的镜号，就是补画清单。镜多时屏幕上会截断，完整的读 `work/log/need.json`。
+1. For each shot, use Lines to find the lines it covers and take the start and end seconds from the cue sheet. Cut in the breath between the end of one line and the start of the next, and match it to the action or word written in Cut point.
+2. An empty shot, with no person in it, may still have narration over it, and a shot with people in it may be silent; what matters here is only whether the voice stops. For every shot that must play without voice, and for every pause left for an action, first see whether the voice master has that gap. If not, go back to picks and add it: `gap` can only be added at the end of a take. When the gap must fall between two sentences inside a take, split that take in two at the breath, add `gap` to the first part, assemble again, and re-listen to the lines affected. Do not cover it by stretching the picture.
+3. Look again at shots whose actual seconds differ a lot from the estimate: split a shot that is too long or add a change within it; merge one that is too short into its neighbour.
+4. Convert seconds to frames and write them to `work/timeline.json`: the shot number maps to `id` in `shots`, the base image to `path` (relative to the project root), and `i` in the voice script to `i` in `subs`. The start and end in the cue sheet are already voice master seconds, so do not subtract the edit points again; only add the opening sequence, then multiply by the frame rate. If line 1 is at 0.43–2.16 seconds in the voice master, the opening sequence lasts 1 second and the rate is 24 frames, the subtitle is `[34,76)`, shown from frame 34 to frame 75. For the format, see [Timeline and delivery](finish.md).
+5. Mark the locked shots in the Status column of the shot list. Run `check` once more without `--rough`. The base image summary at the end of `need` lists the shot numbers whose Base image column is empty or whose file cannot be found; that is the list of remaining images. With many shots the screen output is truncated; read the full list in `work/log/need.json`.
+6. Make the cut strips and go through them cut by cut. Once the timeline is written and the images are filled in, when each word meets each picture is already settled, so there is no need to wait for the finished film (Fact 8).
 
-锁镜以后改台词，要同时标出受影响的镜号。换了正式录音，重新核每镜时长（事实 8）。
+```sh
+python3 -B "$S/scripts/sheet.py" -p "$P" cuts
+```
 
-## 静音看一遍
+There is one row per cut: the shot before on the left, the shot after on the right, and below them the words being spoken at that moment. A cut that falls inside a line is marked, with the seconds since the line started and until it ends; a cut in the gap between lines shows the line before and the line after, and how far away each is. The strips are `work/log/sheets/<name>/cuts-NN.jpg`; line numbers and seconds are in `index.json` in the same folder. The command reads `work/timeline.json` unless `--plan` names another, `--rows` sets how many cuts go on a sheet, `--cell` the size of each picture, and `--name` the folder. It needs Pillow, and in the timeline it needs `fps` and, for every shot, `id`, `a` and `b`. For every cut, look at two things:
 
-画面这一路单独讲不讲得通（事实 1），两镜接没接上（事实 2），要关掉声音才查得出。
+- **The words have arrived; has the picture?** Are the people and things the words name in the picture at that moment? Did the picture come first, or does it arrive a second after the words are over?
+- **Do the two shots join?** Which side the hand comes in from, which way the eyes look, who is holding the thing, how many there are and where they stand. Do not only count fingers.
+
+If some images are not made yet at picture lock, those shots are grey cells. First look at how many cuts fall inside a line and whether they should be there; when the images arrive, run it again for those shots with `--shots 12,13`, which shows the cuts leading into shots 12 and 13, and look at the pictures then. These are base images, so camera moves and crops are not in them yet; for the sample scene and the finished film, add `--movie` to take real frames.
+
+The command only puts pictures and words side by side; it does not judge for you, and even a careful reading of the strips misses things (observed). So still watch once with the sound off, as below.
+
+If you change lines after picture lock, mark the affected shot numbers at the same time. If the final recording is replaced, verify the length of every shot again and make new cut strips for the shots affected (Fact 8).
+
+## Watch once with the sound off
+
+Whether the picture channel makes sense on its own (Fact 1), and whether neighbouring shots join (Fact 2), can only be checked with the sound off.
 
 ```sh
 python3 -B "$S/scripts/sheet.py" -p "$P" board --shots "$P/work/board/shots.csv"
 ```
 
-`board` 照镜头表的行序把已有的底图拼成几张联系表，没出图的格子留灰。只看联系表，不看字，说得出谁在场、过去了多久、动作怎样接上。说不出的回去改镜头表。
+`board` joins the existing base images into several contact sheets in the row order of the shot list, leaving grey cells where there is no image yet. Looking only at the contact sheets, without reading text, you can say who is present, how much time has passed and how the actions join. Where you cannot, go back and change the shot list.
 
-删改一共查三次。只听文本，说得清谁做了什么、为什么走到下一幕。静音看图，如上。最后合看，删掉重复解释图意的台词。
+Check cuts and changes three times in all. Listening to the text alone, you can say who did what and why we move to the next scene. Looking at the pictures in silence, as above. Finally watch both together, and cut any line that explains the picture a second time.
 
-## 避免常见返工
+## Avoiding common rework
 
-| 看见的问题 | 下一个动作 |
+| Problem you see | Next action |
 | --- | --- |
-| 人物僵硬，镜头太碎 | 拿掉无动机推拉。先稳住主画面，用听到声音后的回头、一次停顿或视线引导下一镜。 |
-| 镜头很多，因果却看不懂 | 拿掉讲解，查上一镜给了什么信息，下一镜有没有抢答。减镜，补人物关系。 |
-| 同机位需要表现时间流逝 | 先试在同一张底图上只改光。要用两张图，共享画幅和人物位置，叠看对齐；等到“人渐渐散了”的语意出现再换，偏移看得出就硬切。文字层独立。 |
-| 画面说的时间和台词不一样 | 回场次表核故事日和钟点，再定是改画还是加一张同机位的另一种光。 |
-| 一场里人物忽左忽右 | 回场景单的平面关系，重定相机站哪一边。 |
-| 一场戏张张同一个构图 | 回“先列看法再画”，同一种看法只留一张。 |
+| People are stiff and the shots are too fragmented | Remove unmotivated camera moves. Steady the main picture first, then lead into the next shot with a head turning at a sound, a pause or an eyeline. |
+| There are many shots, but cause and effect cannot be followed | Take away the explanation and check what information the previous shot gave and whether the next shot answers too early. Use fewer shots and add the relationships between people. |
+| Time must pass from the same camera position | First try changing only the light on the same base image. If two images are needed, share the frame size and people's positions, and overlay them to check alignment; switch only when the meaning "people gradually left" arrives, and use a hard cut if the offset can be seen. Keep the text layer separate. |
+| The time shown in the picture differs from the words | Go back to the scene list and verify the story day and time, then decide whether to change the image or add another light from the same camera position. |
+| A person jumps between left and right within a scene | Go back to the floor plan in the scene sheet and decide again which side the camera stands on. |
+| Every image in a scene has the same composition | Go back to "The hardest shot: list the options before drawing" and keep only one image for each view. |

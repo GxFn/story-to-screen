@@ -1,11 +1,11 @@
-"""为已合成、带字的无声画面配入人声、章点；或校验 MP4 时间轴、包和解码。"""
+"""Mux the voice master and chapter marks into a finished silent picture that already carries its text, or check an MP4: timeline, packets and decoding."""
 from project import argparse, Path, dump, load, run, short
 import json, math, re, subprocess, tempfile
 from fractions import Fraction
 
 def command(*cmd):
     r=subprocess.run(list(map(str,cmd)),capture_output=True)
-    if r.returncode:raise ValueError(short(r.stderr.decode("utf8","replace")[-460:],275) or f"{cmd[0]} 失败")
+    if r.returncode:raise ValueError(short(r.stderr.decode("utf8","replace")[-460:],275) or f"{cmd[0]} failed")
     return r.stdout
 
 def probe(path,*options):
@@ -16,28 +16,28 @@ def check(ok,msg):
 
 def timeline(plan):
     n=plan["frames"];fps=plan["fps"]
-    check(type(n)==int and n>0 and type(fps)==int and 1<=fps<=120,"仅支持整数帧率，帧数须为正整数")
-    check(math.isfinite(plan.get("offset",0)) and plan.get("offset",0)>=0,"片头延迟须为非负秒数")
+    check(type(n)==int and n>0 and type(fps)==int and 1<=fps<=120,"Only whole-number frame rates are supported, and the frame count must be a positive integer")
+    check(math.isfinite(plan.get("offset",0)) and plan.get("offset",0)>=0,"offset, the delay before the sound starts, must be zero or more seconds")
     for key in ("chapters","shots","subs","cast"):
         end=0
         for t in plan.get(key,[]):
             a,b=t["a"],t["b"]
-            check(type(a)==type(b)==int and 0<=a<b<=n,f"{key} 区间越界 {a}–{b}")
-            if key in ("chapters","shots"):check(a==end,f"{key} 在 {end} 帧有重叠或空缺")
+            check(type(a)==type(b)==int and 0<=a<b<=n,f"{key}: interval out of range {a}–{b}")
+            if key in ("chapters","shots"):check(a==end,f"{key}: overlap or gap at frame {end}")
             if key=="subs" and "voiceA" in t:
-                check(0<=t["voiceA"]<t["voiceB"]<=n/fps,"对白越界")
+                check(0<=t["voiceA"]<t["voiceB"]<=n/fps,"subs: voice times are out of range")
             end=b
-        if key in ("chapters","shots"):check(end==n,f"{key} 需连续覆盖全片")
+        if key in ("chapters","shots"):check(end==n,f"{key} must cover the whole film without gaps")
     for key,field in (("shots","id"),("subs","i")):
         data=plan.get(key,[])
-        check(len({r[field] for r in data})==len(data),f"{key} 编号重复")
+        check(len({r[field] for r in data})==len(data),f"{key}: duplicate numbers")
     return n,fps
 
 def streams(path):
     d=probe(path,"-show_streams","-show_chapters")
     vs=[x for x in d["streams"] if x["codec_type"]=="video"]
     aa=[x for x in d["streams"] if x["codec_type"]=="audio"]
-    check(len(vs)==len(aa)==1,"此检查适用一条视频、一条音频")
+    check(len(vs)==len(aa)==1,"This check needs exactly one video stream and one audio stream")
     return vs[0],aa[0],d["chapters"]
 
 def packets(path,what,hashes=True):
@@ -48,51 +48,51 @@ def packets(path,what,hashes=True):
 def allowed(expr,n):
     pairs=[]
     for s in expr.split(","):
-        check(re.fullmatch(r"\d+-\d+",s),"范围用起帧-止帧，含两端，逗号隔开")
+        check(re.fullmatch(r"\d+-\d+",s),"Write ranges as first-last frame, both ends included, separated by commas")
         a,b=map(int,s.split("-"))
-        check(0<=a<=b<n,"范围越界")
+        check(0<=a<=b<n,"Range is outside the film")
         pairs.append((a,b))
     return pairs
 
 def audit(target,plan,before=None,ranges=None):
     n,fps=timeline(plan)
     v,a,c=streams(target)
-    check(Fraction(v["avg_frame_rate"])==fps and int(v["nb_frames"])==n,"帧数或帧率不符")
-    check((v["width"],v["height"])==(plan.get("width",1920),plan.get("height",1080)),"尺寸不符")
-    check(v["codec_name"]=="h264" and v["pix_fmt"]=="yuv420p" and a["codec_name"]=="aac" and int(a["sample_rate"])==48000,"交付编码不符合 H.264 yuv420p / AAC 48k")
-    check(abs(float(a["duration"])-n/fps)<=max(.025,1/fps) and abs(float(a["start_time"]))<.025,"声轨时长或零点不符")
-    check(len(c)==len(plan["chapters"]),"章数不符")
+    check(Fraction(v["avg_frame_rate"])==fps and int(v["nb_frames"])==n,"Frame count or frame rate does not match the timeline")
+    check((v["width"],v["height"])==(plan.get("width",1920),plan.get("height",1080)),"Picture size does not match the timeline")
+    check(v["codec_name"]=="h264" and v["pix_fmt"]=="yuv420p" and a["codec_name"]=="aac" and int(a["sample_rate"])==48000,"Delivery encoding is not H.264 yuv420p / AAC 48k")
+    check(abs(float(a["duration"])-n/fps)<=max(.025,1/fps) and abs(float(a["start_time"]))<.025,"Audio duration or start time does not match")
+    check(len(c)==len(plan["chapters"]),"Number of chapters does not match")
     for x,y in zip(c,plan["chapters"]):
         for u,w in [("start_time","a"),("end_time","b")]:
-            check(abs(float(x[u])-y[w]/fps)<.002,"章点不符")
-        if y.get("label"):check(x.get("tags",{}).get("title")==y["label"],"章名不符")
+            check(abs(float(x[u])-y[w]/fps)<.002,"Chapter marks do not match")
+        if y.get("label"):check(x.get("tags",{}).get("title")==y["label"],"Chapter names do not match")
     vp=packets(target,"v:0",bool(ranges))
     tbase=Fraction(v["time_base"])*fps
     pts=[r["pts"]*tbase for r in vp]
-    check(sorted(pts)==list(range(n)),"视频时间戳不连续或重复")
+    check(sorted(pts)==list(range(n)),"Video timestamps have gaps or repeats")
     kf={pts[i] for i,r in enumerate(vp) if "K" in r["flags"]}
     missing=[s["a"] for s in plan["shots"] if s["a"] not in kf]
-    check(not missing,f"镜头首帧不是关键帧 {missing[:5]}")
+    check(not missing,f"First frame of a shot is not a keyframe {missing[:5]}")
     summary=dict(frames=n,fps=fps,shots=len(plan["shots"]),chapters=len(c),duration=n/fps,
                  dimensions=[v["width"],v["height"]],video=v["codec_name"],color=v.get("color_space","unknown"),
                  audio=a["codec_name"],audio_rate=int(a["sample_rate"]),keyframes=len(kf))
     if before:
         ov,oa,oc=streams(before)
-        check(oc==c,"章点或章名有变")
-        check(ov["time_base"]==v["time_base"] and oa["time_base"]==a["time_base"],"新旧时间基不同")
+        check(oc==c,"Chapter marks or names have changed")
+        check(ov["time_base"]==v["time_base"] and oa["time_base"]==a["time_base"],"Old and new files have different time bases")
         ap=packets(target,"a:0")
-        check(ap and all("data_hash" in p for p in ap) and packets(before,"a:0")==ap,"整轨音频包或时间戳有变")
+        check(ap and all("data_hash" in p for p in ap) and packets(before,"a:0")==ap,"Audio packets or their timestamps have changed")
         summary["identical_audio_packets"]=len(ap)
         old=packets(before,"v:0",bool(ranges))
         fields=("pts","dts","duration")
-        check(len(old)==n and all(all(p.get(k)==q.get(k) for k in fields) for p,q in zip(old,vp)),"视频包时间戳有变")
+        check(len(old)==n and all(all(p.get(k)==q.get(k) for k in fields) for p,q in zip(old,vp)),"Video packet timestamps have changed")
         summary["video_timestamps_equal"]=True
         if ranges:
             pairs=allowed(ranges,n)
-            check(all("data_hash" in p for p in vp+old),"缺视频包摘要")
+            check(all("data_hash" in p for p in vp+old),"Video packet hashes are missing")
             permitted={i for a0,b0 in pairs for i in range(a0,b0+1)}
             diff={int(j) for j,p,q in zip(pts,old,vp) if p["data_hash"]!=q["data_hash"]}
-            check(diff<=permitted,f"范围外视频包有变 {sorted(diff-permitted)[:5]}")
+            check(diff<=permitted,f"Video packets changed outside the given ranges {sorted(diff-permitted)[:5]}")
             summary.update(inclusive_ranges=pairs,changed=len(diff),outside_identical=n-len(permitted))
     command("ffmpeg","-nostdin","-xerror","-v","error","-i",target,"-map","0:v:0","-map","0:a:0","-f","null","-")
     summary["decoded"]=True
@@ -100,21 +100,21 @@ def audit(target,plan,before=None,ranges=None):
 
 def mux(a,plan):
     n,fps=timeline(plan)
-    check(not a.out.exists() and a.out.suffix.lower()==".mp4","输出须为新 MP4")
+    check(not a.out.exists() and a.out.suffix.lower()==".mp4","The output must be a new .mp4 file")
     v=probe(a.picture,"-select_streams","v:0","-show_streams")["streams"][0]
-    check(Fraction(v["avg_frame_rate"])==fps and int(v["nb_frames"])==n,"输入须为精确帧数与帧率的成片画面")
+    check(Fraction(v["avg_frame_rate"])==fps and int(v["nb_frames"])==n,"The input picture must have exactly the frame count and frame rate of the timeline")
     width,height=plan.get("width",1920),plan.get("height",1080)
-    check(v["width"]==width and v["height"]==height,"画面尺寸与排片表不符")
+    check(v["width"]==width and v["height"]==height,"Picture size does not match the timeline")
     delay=plan.get("offset",0)
     sec=float(probe(a.audio,"-show_entries","format=duration")["format"]["duration"])
-    check(sec+delay<=n/fps+.5/48000,"音轨越过片尾，先修正排片表或画面长度")
+    check(sec+delay<=n/fps+.5/48000,"The audio runs past the end of the film. Fix the timeline or the picture length first.")
     a.out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=a.out.parent) as td:
         meta=Path(td)/"chapters.ffmeta"; movie=Path(td)/"master.mp4"
         lines=[";FFMETADATA1"]
         for t in plan["chapters"]:
             title=t["label"]
-            check("\n" not in title and "\r" not in title,"章名含换行")
+            check("\n" not in title and "\r" not in title,"A chapter name contains a line break")
             title=re.sub(r'([=;#\\])',r'\\\1',title)
             lines+=["[CHAPTER]",f"TIMEBASE=1/{fps}","START="+str(t["a"]),"END="+str(t["b"]),"title="+title]
         meta.write_text("\n".join(lines)+"\n",encoding="utf8")
@@ -126,7 +126,7 @@ def mux(a,plan):
                 "-af",af,"-ar","48000","-ac","2","-c:a","aac","-b:a","256k","-movflags","+faststart",movie)
         report=audit(movie,plan)
         if a.copy_video:
-            check([p["data_hash"] for p in packets(a.picture,"v:0")]==[p["data_hash"] for p in packets(movie,"v:0")],"视频包改变")
+            check([p["data_hash"] for p in packets(a.picture,"v:0")]==[p["data_hash"] for p in packets(movie,"v:0")],"Video packets changed")
             report["video_packets_equal"]=True
         movie.replace(a.out)
     return report
@@ -144,9 +144,9 @@ def main():
     for key in ("picture","audio","out"):export.add_argument("--"+key,type=Path,required=True)
     export.add_argument("--copy-video",action="store_true")
     a=p.parse_args();plan=load(a.plan)
-    if a.report:check(not a.report.exists() and a.report.suffix==".json","报告须另存新 JSON")
+    if a.report:check(not a.report.exists() and a.report.suffix==".json","The report must be a new .json file")
     if a.action=="check":
-        check(not a.ranges or a.before,"比较视频范围需 --before")
+        check(not a.ranges or a.before,"--ranges needs --before")
         r=audit(a.movie,plan,a.before,a.ranges)
     else:r=mux(a,plan)
     if a.report:dump(a.report,r)

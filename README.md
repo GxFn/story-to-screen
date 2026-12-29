@@ -1,66 +1,76 @@
-# story-to-screen · 故事成片
+# story-to-screen
 
-An agent skill that turns a story into a narrated short film a first-time viewer can follow in one watch. It walks an AI coding agent through seven steps: adaptation plan, narration script, storyboard, visual style, voice casting and recording, picture lock, and final assembly. It stops for your decision at four points and never spends money, uploads your material, or pushes code without asking.
+An agent skill that turns a story into a narrated short film a first-time viewer can follow in one watch.
 
-What ships today is one complete path: **a book or manuscript → an illustrated film with voice-over and subtitles**. The skill text is in Chinese. The film language is a setting; only Chinese has been used on finished films so far, and the English module is a stub.
+It walks an AI coding agent through seven steps and stops at four forks for your decision: the adaptation plan, the style, the voice audition, and the go-ahead for full production. At six points, before work is handed to you, a second session that took no part in making it looks for faults; if your agent cannot open one, it says so instead of checking its own work. It never spends money, sends your manuscript, images or audio to an outside service, creates a persistent voice or pushes code without asking.
 
----
+What ships today is one complete path: **a book or manuscript → a film of still illustrations with limited motion, several voices and subtitles.**
 
-把一个故事做成一部有声短片，让第一次看的人只看一遍就看得懂。这是一份给 AI 编码助手读的技能：它照七步做，在四处停下来等你定。
+## The seven steps
 
-## 它做什么
-
-| 步 | 做什么 | 谁定 |
+| Step | What happens | Who decides |
 | --- | --- | --- |
-| 1 | 读懂来料，写改编方案 | **你认可** |
-| 2 | 排场次，写声音稿 | |
-| 3 | 每场设计，排分镜 | |
-| 4 | 定画风，建设定，做一场小样 | **你挑画风，认可小样，批准全片开工** |
-| 5 | 选声，录全稿 | **你认可试声** |
-| 6 | 按录好的声音锁镜，成批出图 | |
-| 7 | 合成，字幕，核验，交付 | 你在手机上看过 |
+| 1 | Read the source, write the adaptation plan | **You approve it** |
+| 2 | Lay out the scenes, write and revise the voice script | |
+| 3 | Design each scene, build the storyboard | |
+| 4 | Find a style, build the design tables, make one sample scene; check motion and on-screen text in the sample | **You pick the style**, approve the sample, then **give the go-ahead for full production** |
+| 5 | Cast voices, lock the script, record all of it; listen to the assembled voice from start to end | **You approve the voice audition** |
+| 6 | Lock picture to the recorded voice, make the remaining images; go through every cut with the words spoken there | |
+| 7 | Assemble, subtitle, verify, deliver; three checks are left for the finished film | You watch it on a phone |
 
-每次交给你之前，另有一个没参与制作的会话先挑一遍毛病。
+Faults are looked for at the earliest step where they exist, because a late change costs more. The check on cuts has its own command, `sheet.py cuts`: for every cut it puts the last frame before and the first frame after side by side, with the words spoken at that moment underneath. It only lays them out; someone still has to look.
 
-## 它不问不做的
+## What it never does without asking
 
-花钱；把稿件、图或声音传到外面的服务；创建会留下来的音色；推送到代码仓库。要登录的平台，你说过可以才用，只搜索和浏览。
+Spend money. Send your manuscript, images or audio to an outside service. Create a voice that persists after use. Push to a repository. It asks each time, and one yes does not carry over to the next. Platforms that need a login are used only after you say so, and only to search and browse; that permission does not cover uploading.
 
-## 现在做得了什么
+## Languages
 
-- **做完整的**：来料是书或文稿，出画是静态插画加有限运动，配音和字幕是中文。
-- **留了位置、还没做的**：来料是你自己的梗概；用视频模型出画；英文成片；千问以外的配音引擎。
-- **诚实的交代**：有一批规矩是从做完的几部片子里总结的，还没有在新的一部上照做过。哪些验过、哪些没有，写在 [方法依据](references/basis.md) 末尾。
+- **The skill text is in English.**
+- **Working language** is a setting: the language the agent talks to you in and writes tables and notes in. English and Chinese are supported; the columns and fixed values of the pre-production tables are accepted in both, and so are some keys of the voice script. The remaining JSON keys are English only.
+- **Film language** is a separate setting: the language of the voices and subtitles. Everything shown on screen follows it too, such as character introduction cards and chapter titles. Only Chinese has been used on the films made so far. The English module is a stub with untested starting numbers.
+- Script output is in English, except step and state names and the overview page, which follow the working language.
 
-## 要准备什么
+The skill was first written in Chinese. That version is the first commit of this repository, tagged `zh-v1`. It stops there and is not kept up to date: the fixes and additions made since are in the English text only. To work in Chinese, set the working language to Chinese instead.
 
-- 一个能读技能、能跑命令、能出图的 AI 编码助手。
-- Python 3.10 以上，FFmpeg，NumPy，Pillow。
-- 配音：随带的接法只认 Apple 芯片上的千问 Qwen3-TTS（mlx-audio）。模型自己装，脚本不下载。没有配音引擎也能做到分镜。
+## What works and what does not, honestly
 
-## 怎么装
+- **Done end to end:** book or manuscript in; still illustrations out; Chinese voices and subtitles. Several films were delivered this way.
+- **Partly supported, never finished:** your own outline as the source has a short note on how to adapt the event table, but no film has been made from one. English-language films have starting numbers in the scripts, but nothing has been read aloud or recorded in English. For another voice engine there are rules for wiring it in yourself, no ready-made wiring.
+- **Not written:** generated video for the picture.
+- **Not verified:** a batch of rules was distilled from those films and has not yet been followed on a new one from start to finish. Checking each kind of fault at its earliest step is one of them: on the films made so far these faults were looked for in the finished film, and no film has yet been made in the new order. Tried on one older film, the cut strips showed fewer than half of the places that had later been changed, so they do not replace watching. The English text is a translation that no film has been made from yet. The list is at the end of [Basis for the method](references/basis.md).
 
-把整个文件夹放到你的助手读技能的地方，名字保持 `story-to-screen`。
+## Requirements
 
-## 第一次用
+- An AI coding agent that can read skills, run commands and generate images.
+- Python 3.10 or later. The pre-production checks need nothing else.
+- For assembling the voice, muxing and taking frames from a film: FFmpeg, including `ffprobe`. NumPy for scanning and assembling audio.
+- Pillow for contact sheets made from the storyboard images and for cut strips. Contact sheets taken from a film work without it, only without labels.
+- Voice: the bundled engine wiring is for Qwen3-TTS on Apple silicon (mlx-audio). You install the model yourself; the scripts download nothing. Without a voice engine you can still do the script, storyboard, style and images, make a silent version with subtitles, or assemble and re-listen to recordings you already have as WAV.
 
-对助手说要用这个技能做一部片。它会先说明自己做什么、停在哪里，再问你五个问题：片子给谁看，成片语言，工程放哪，用什么出图，用什么配音。答案存在你机器上的 `_shared/settings.md`，以后不再问。详见 [首次使用](references/setup.md)。
+## Install
 
-你的设置、你看图说过的话、你机器上工具的脾气，都只在你自己的 `_shared/` 里，不属于这份技能，也不要提交到公开的仓库。
+Put this folder where your agent loads skills from, and keep the name `story-to-screen`.
 
-## 文件
+## First use
 
-| 部分 | 文件 |
+Tell the agent you want to make a film with this skill. It explains what it does and where it stops, then asks six questions: who the film is for, the film language, the working language, where projects live, which image tool, which voice engine. Then it creates your settings pages in your working language and saves the answers on your machine in `_shared/settings.md`. They are not asked again; if first use broke off halfway, or an update adds a question, only the missing ones are asked. See [First use](references/setup.md).
+
+Your settings, what you said while looking at images, and how the tools on your machine behave all stay in your own `_shared/` folder. They are not part of this skill and should not be committed to a public repository.
+
+## Files
+
+| Part | Files |
 | --- | --- |
-| 核心 | [SKILL.md](SKILL.md)，[首次使用](references/setup.md)，[独立复核](references/audit.md)，[方法依据](references/basis.md) |
-| 来料 | [书或文稿](references/source-book.md) |
-| 中段 | [声音稿](references/script.md)，[分镜](references/storyboard.md)，[录音与合稿](references/voice.md)，[复听](references/review.md) |
-| 出画 | [静态插画](references/picture-stills.md)，[排片与交付](references/finish.md) |
-| 语言 | [中文](references/lang-zh.md)，[英文](references/lang-en.md) |
-| 接法 | [千问配音](references/engine-qwen-mlx.md) |
-| 脚本 | `scripts/`：首次使用、进度、前期检查、录音、合稿、复听、联系表、封装、总览 |
-| 个人设置的模板 | `templates/` |
+| Core | [SKILL.md](SKILL.md), [First use](references/setup.md), [Independent audit](references/audit.md), [Basis for the method](references/basis.md) |
+| Source material | [Book or manuscript](references/source-book.md) |
+| Middle | [Voice script](references/script.md), [Scene design and storyboard](references/storyboard.md), [Recording and assembling the voice master](references/voice.md), [Re-listening without burning context](references/review.md) |
+| Picture | [Still illustration](references/picture-stills.md), [Timeline and delivery](references/finish.md) |
+| Language | [Chinese](references/lang-zh.md), [English](references/lang-en.md), [Chinese names for tables, keys and values](references/names-zh.md) |
+| Engine | [Qwen3-TTS](references/engine-qwen-mlx.md) |
+| Scripts | `scripts/`: first use, project state, pre-production checks, recording, voice master, re-listening, contact sheets and cut strips, mux, overview |
+| Personal settings templates | `templates/en/`, `templates/zh/` |
 
-## 许可
+## License
 
-MIT，见 [LICENSE](LICENSE)。
+MIT. See [LICENSE](LICENSE).

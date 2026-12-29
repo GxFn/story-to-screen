@@ -1,55 +1,74 @@
-# 省上下文的复听
+# Re-listening without burning context
 
-- **依的事实**：上下文有限，会话会断（事实 10），所以每次只取要听的那一小段，听完即记，进度写在工程里。做的人看不见自己省掉的（事实 9），所以只对亲耳听过的句子登记，机检、抽听、通听分开报，测量过不等于听过。每段声音是独立生成的（事实 5），所以先把同一个角色的开头、中间、结尾串起来听，查有没有换嗓。
-- **做成什么**：每句一个状态（待听、通过、待修、待定、变更重听），一个连听游标。两样各记各的。
-- **怎样算做完**：只做用户这次要的那一种。查声线：串听过，有问题的登记了。逐条复听：待听和变更重听清空，待修和待定另查过。通听：游标到了最后一个采样。全稿消项是后两种都做完。
+- **Facts it rests on**: context is limited and sessions break off (Fact 10), so take only the short stretch you need to hear each time, log it as soon as you have heard it, and keep the progress in the project. The maker cannot see what they left out (Fact 9), so register only lines you have actually heard, and report machine checks, spot listening and full listen-throughs separately; measured is not the same as heard. Every piece of sound is generated independently (Fact 5), so first string together the opening, middle and end of the same character and check whether the voice has changed.
+- **What it makes**: one state per line (to listen, passed, to fix, on hold, changed, re-listen) and one cursor for continuous listening. Each is recorded on its own.
+- **What counts as done**: do only the kind the user wants this time. Checking the voice: the back-to-back listen is done and problems are registered. Line-by-line re-listening: "to listen" and "changed, re-listen" are empty, and "to fix" and "on hold" have been checked separately. Full listen-through: the cursor has reached the last sample. Clearing the whole script means the last two are both done; the picture is locked only after that.
 
-先读进度，再决定要不要听声音。工程有两种进度。逐条意见只记目标句，连听游标只记从开头无跳过听到哪里。两者独立。机检、抽听、通听和最终成片审看分开汇报。
+Read the progress first, then decide whether to listen at all. The project has two kinds of progress. Line-by-line opinions record only the target line; the continuous-listening cursor records only how far you have listened from the start without skipping. The two are independent. Report machine checks, spot listening, full listen-throughs and review of the finished film separately.
 
-## 最短路径
+## Shortest path
 
-已有索引先用一条命令。读到待听、待修、改动重听、当前游标与下一步就够了。
+If an index exists, start with one command. It is enough to read what is left to hear, what is to be fixed, what changed and must be heard again, the current cursor and the next step.
 
 ```sh
 python3 -B "$S/scripts/project.py" -p "$P" resume
 R="$S/scripts/review.py"
 ```
 
-新录音或换版才建索引。传入同一版母带和分句表。`-p` 指定复听记录所在工程，原素材可在别处。一条独立人声轨用一个复审目录。
+Build an index only for a new recording or a new version. Pass in the voice master and the cue sheet of the same version. `-p` names the project that holds the re-listening record; the original material can be elsewhere. Use one review folder per independent voice track.
 
 ```sh
-M="$P/work/voice/mix/v01"    # 当前这一版的合稿目录
+M="$P/work/voice/mix/v01"    # assembly folder of the current version
 python3 -B "$R" -p "$P" index --wav "$M/master.wav" --cues "$M/cues.json"
-python3 -B "$R" -p "$P" next --who 林安 --limit 3
+python3 -B "$R" -p "$P" next --who "Lin An" --limit 3
 ```
 
-支持 PCM16 单声道或双声道 WAV，至少 12 kHz。JSON 为数组或含 `rows` 的对象，每条含 `i, ch, who, role, a, b, line`，选条编号 `code` 可选。顺序按开口秒数，起止用母带零点，条号正整数、唯一，区间无重叠。也可直接用 CSV，列名为 `条号`、`部与章`、`人物`、`类型`、`选条`、`开口`、`收声`、`稿件`。排片表的帧号带片头，不能当声音秒数。
+These commands read the voice master assembled in [Recording and assembling the voice master](voice.md), where `Lin An` speaks lines 1, 2 and 3. Give a name as it is written in the cue sheet; English capitals and spaces at the ends make no difference. `narrator`, `Narrator`, `旁白` and `叙述者` find each other, and no other names are merged. That holds only for looking someone up. The automatic hints and `--ab` compare lines under the exact spelling, so a narrator written two ways is measured as two people.
 
-## 先选一种听法
+The sound is a PCM16 mono or two-channel WAV, at least 12 kHz. The cue sheet is one of two things:
 
-| 意图 | 在 `python3 -B "$R" -p "$P"` 后接 | 只取这些内容 |
+- **JSON**, an array or an object containing `rows`. Each entry has `i, ch, who, role, a, b, line`; the take number `code` is optional. `i` is a number, not text; `ch` is a whole number or text. This is what `mix.py` writes.
+- **CSV**, with the header below. The Take column can be left out altogether. English and Chinese names can be mixed, capitals do not matter, and spaces around a name are ignored.
+
+```text
+Line,Part and chapter,Speaker,Type,Take,Start,End,Text
+```
+
+```text
+条号,部与章,人物,类型,选条,开口,收声,稿件
+```
+
+What you make sure of: start and end are seconds counted from the voice master's zero point. Frame numbers in the timeline include the opening sequence and cannot be used here.
+
+What the script checks, stopping with an error: a missing or duplicated column; a line number that is not a positive integer or is repeated; an empty speaker, type, text or chapter; a type other than `narration` or `dialogue` (`自述` or `对白`); an end that does not come after its start; a line that overlaps the one before or runs past the end of the voice master. It takes narration or dialogue from the type alone and never guesses it from the speaker's name. Whether the text matches what is heard, only listening can tell.
+
+## Pick one way of listening first
+
+The example above has only three lines. Line numbers such as 12, 71, 124 and 169 below stand for a whole film; use numbers that are in your own cue sheet.
+
+| Intent | Append to `python3 -B "$R" -p "$P"` | What it takes, and only that |
 | --- | --- | --- |
-| 前后像同一个人吗 | `compare --who 林安 --role 自述` | 自动串起同角开头、中间、结尾三句，保留原电平。 |
-| 转换情绪会换嗓吗 | `compare --who 林安 --ids 12 71 124 169` | 同人 2–4 条原声，含短边缘和分隔。超过 20 秒脚本会拒绝，自己分成几组重跑。 |
-| 查过渡和读法 | `listen 124` | 目标句及能容纳的相邻语境，默认最多 16 秒。可设 `--seconds 20` 或 `--offset 12` 从句内第 12 秒起。 |
-| 修了哪条、要听哪一版 | `next --state again` 再 `listen 124 --ab` | 上版 A 与本版 B，各按相同条号取自己的时码。核对角色和文本，旧素材须还在。 |
-| 全程审核 | `listen --walk --seconds 18` | 从已确认游标取下一段，包含开头、句间停顿和片尾空白。实际听完才推进。 |
+| Does the character sound like one person from start to end? | `compare --who "Lin An" --role narration` | Automatically strings together three lines of the same character, from the opening, middle and end, at their original level. |
+| Does the voice change when the emotion shifts? | `compare --who "Lin An" --ids 12 71 124 169` | 2–4 original recordings of the same person, with short edges and separators. The script refuses anything over 20 seconds; split it into groups yourself and run again. |
+| Check transitions and reading | `listen 124` | The target line and as much neighbouring context as fits, at most 16 seconds by default. You can set `--seconds 20`, or `--offset 12` to start from second 12 inside the line. |
+| Which line was fixed, and which version to hear | `next --state again`, then `listen 124 --ab` | The previous version A and this version B, each taking its own timecodes for the same line number. Check the character and the text; the old material must still be there. |
+| Full review | `listen --walk --seconds 18` | Takes the next stretch from the confirmed cursor, including the opening, the pauses between lines and the silence at the end. Advance only after actually hearing it. |
 
-脚本只产生本地 WAV 和短摘要。每次只把当前需要听的 WAV 用可听音频通道传给模型。若需转码供试听，保留原文件，只转换这个片段，直接把字节交给音频输出接口，不要把编码文本打印进聊天。判断立体声、嘶声和接缝时保留原音质。没有可用的听音通道时交付待听片段并诚实记录未听。`compare` 拼接改变句间间隔，不能用来判断完整节奏。
+The script produces only local WAV files and short summaries. Each time, pass the model only the WAV you need to hear now, through a channel that can actually be heard as audio. If you need to transcode for listening, keep the original file, convert only this clip and hand the bytes directly to the audio output interface; do not print encoded text into the chat. Keep the original quality when judging stereo, hiss and joins. When there is no usable listening channel, deliver the clips that need hearing and record honestly that they were not heard. The joins made by `compare` change the gaps between lines, so it cannot be used to judge the full rhythm.
 
-## 听完即记，下次直接接续
+## Log as you listen, resume next time
 
-`listen` 输出末行有本次片段的 `--ticket` 值。只对亲耳听过的目标句登记意见。每份记录用刚才的编号。重听后取新编号。例子是不同情况下的命令，按实际判断选一条。
+The last line of `listen` output carries the `--ticket` value for this clip. Register an opinion only on target lines you have actually heard. For each record use the ticket you just received. After listening again, take a new ticket. `fix` and `hold` are refused without a reason in `--note`. The examples are commands for different situations; choose one according to your actual judgment.
 
 ```sh
-python3 -B "$R" -p "$P" mark 124 ok --ticket "$TOKEN" --note "现场回答短，接得上前一句"
-python3 -B "$R" -p "$P" mark 124 fix --ticket "$TOKEN" --note "句尾突然上扬。连上一句重录，保留问答间停顿"
-python3 -B "$R" -p "$P" mark 124 hold --ticket "$TOKEN" --note "A 与 B 情绪差异需再确认"
+python3 -B "$R" -p "$P" mark 124 ok --ticket "$TOKEN" --note "Short reply on the spot, follows on from the previous line"
+python3 -B "$R" -p "$P" mark 124 fix --ticket "$TOKEN" --note "Ending suddenly rises. Re-record together with the previous line, keep the pause between question and answer"
+python3 -B "$R" -p "$P" mark 124 hold --ticket "$TOKEN" --note "Emotional difference between A and B needs confirming"
 python3 -B "$R" -p "$P" heard --ticket "$WALK_TOKEN"
 ```
 
-- 全程连听反复执行 `listen --walk` → 听音 → `heard`，直到返回已到最后一个采样。遇到问题另取 `listen 条号` 登记。分段切在字中间时听完下一段，再复听整句。全程游标不自动给每条打勾。超长句单片没覆盖完整时需先连听覆盖再标通过。
-- `next` 默认只列 3 条变更重听或未听项，上限 5 条。可用 `--chapter 1`、`--who 林安`、`--role 对白`。待修用 `--state fix`，存疑用 `--state hold`，两者单查。清空待听队列后仍要复查待修和待定。
-- 候选检查含触顶、极弱、长停顿、同人同类电平偏离、频段差、接话过紧及自述与对白切换。活动段 RMS 不等于 LUFS，高低频比会受字音影响。以耳听为准，关注换演员感、开头漏字、句末拖调、齿音、噪点、空间突变和明显的机械节拍。
-- 重建索引以原句、相邻两句、间隔录音与发言信息核对历史判断。只变一处时，已审过且受影响的句子回到 `again`。整段等量平移且内容与邻接录音相同时能保留逐句意见。重新调整整轨增益、重新编码、改条号等可能使很多句需要重听。新版本连听游标另算，返回原版本可恢复原游标。
-- `work/log/review/` 下有 `todo.csv`、`marks-history.jsonl`、`current.json`、`previous.json` 和 `clips/`。避免打开整张表。需要更多时按条号定向查一项。每批写回 `project.py save`，只保留下一处要处理的文件、条号和原因。压缩发生后先恢复，不从全片重新开始。
+- For a continuous listen of the whole film, repeat `listen --walk` → listen → `heard` until it reports that the last sample has been reached. When you meet a problem, fetch `listen <line number>` separately and register it. When a stretch is cut in the middle of a word, hear the next stretch and then re-listen to the whole line. The full-film cursor does not tick off each line automatically. When a single clip does not cover the whole of an overlong line, cover it by continuous listening before marking it as passed.
+- `next` by default lists only 3 items that changed or have not been heard, with a maximum of 5. You can use `--chapter 1`, `--who "Lin An"` and `--role dialogue`. For items to fix use `--state fix`, for items in doubt use `--state hold`; look these two up separately. After emptying the to-hear queue you still have to go back over "to fix" and "on hold".
+- The automatic hints are only reasons to listen, not verdicts. They cover clipping, very weak sound, long pauses, level deviating from similar lines by the same person, a level jump between neighbouring lines, frequency-band differences, replies that come in too tightly, and switches between narration and dialogue. The RMS of the active part is not LUFS, and the high-to-low frequency ratio is affected by the speech sounds. Trust the ear. Watch for a sense that the actor has changed, missing words at the start, dragged endings, sibilance, noise, sudden changes of room, and an obvious mechanical beat.
+- When the index is rebuilt, earlier judgments are checked against the original line, its two neighbours, the recording in the gaps and the speaker information. An index made by an earlier version keeps its opinions, notes and cursor when it is rebuilt; if an old entry has a type other than the two allowed, rebuilding stops and names the line to correct. When only one place changes, lines that were reviewed and are affected return to `again`. When a whole segment shifts by an equal amount and its content and neighbouring recordings are the same, the line-by-line opinions can be kept. Readjusting the gain of the whole track, re-encoding or changing line numbers may mean many lines have to be heard again. The continuous-listening cursor of a new version is counted separately, and returning to the original version restores the original cursor.
+- `work/log/review/` holds `marks.json` (the judgments and the cursor), `todo.csv`, `marks-history.jsonl`, `current.json`, `previous.json` and `clips/`. Avoid opening the whole table. When you need more, look up one item by its line number. After each batch write back with `project.py save`, keeping only the next file to handle, the line number and the reason. After a context compaction, restore first; do not start again from the beginning of the film.

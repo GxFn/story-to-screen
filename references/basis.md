@@ -1,297 +1,327 @@
-# 方法依据
+# Basis for the method
 
-各份参考里的做法从哪里来。制作时不用读这份，用户问“为什么这样做”或要改规则时再打开。前几节是书、论文和官方说明，“做过的片子里出过的事”是实做的依据，末尾一节是还没验过的。
+Where the practices in the reference files come from. You do not need this file during production; open it when the user asks "why do it this way" or wants to change a rule. The first few sections are books, papers and official guides. "What happened on films and trials" is the evidence from practice. The last section lists what has not yet been verified.
 
-三点先说清：
+Three things to make clear first:
 
-- 多数原书没有通读，读的是出版社页面、综述、课程讲义和书评。写进规范时用“参考”，不要加引号当原话引。
-- 规范里的数字多是经验起点，如每句 8–14 字、同一个人连说不过八句、图文填“同”的镜不过三成、每分钟约 8 镜、全片一到三处真动。有来历的只有两个：一行 16 字出自 Netflix 简体中文字幕规范；每分钟句数和镜数出自《局外人》定稿（9 分 20 秒、181 句、77 镜）。每做完一部就拿实测校一次。
-- 认知实验多用简单短文，证明的是“记得住”，不是“懂得深”。
+- Most of the books were not read in full. What was read was publisher pages, surveys, course handouts and reviews. When you write one of them into a specification, say "with reference to"; do not put it in quotation marks as the author's own words.
+- Most numbers in the specifications are starting points from experience: 8–14 Chinese characters per line, no more than eight lines in a row by the same person, no more than 30% of shots marked `same` under Picture vs words, about 8 shots per minute, one to three places of real motion in the whole film. Only two have a traceable origin: 16 characters per subtitle line comes from the Netflix style guide for Simplified Chinese subtitles; lines per minute and shots per minute come from the final version of The Stranger (9 min 20 s, 181 lines, 77 shots). Recalibrate against measurements after each film.
+- Cognitive experiments mostly use simple short texts. They show that something is remembered, not that it is deeply understood.
 
-## 十条事实各凭什么
+## What each of the ten facts rests on
 
-技能主文件里的十条事实是全套规矩的根。它们各自凭的是下面这些。凭“媒介本身”“工具本身”的不需要文献，换了媒介或工具才会变。
+The ten facts in the main skill file are the root of the whole set of rules. What each one rests on is listed below. Those that rest on "the medium itself" or "the tool itself" need no literature; they change only when the medium or the tool changes.
 
-| 号 | 事实 | 凭什么 |
+| No. | Fact | What it rests on |
 | --- | --- | --- |
-| 1 | 片子要一遍看懂；画、声音、字幕三路同时进来，争同一份注意力 | 一遍看懂是这类片子的验收口径，不是定律。三路争注意力见下面“设定与分镜”表里 Mayer 和 Szarkowska 两行，前者是学习测验，后者没测中文 |
-| 2 | 有因果连着的事才记得住，单有先后不够 | 下面“读书拆解”表里亚里士多德、Forster、Trabasso、Fletcher 几行。实验多用简单短文 |
-| 3 | 屏幕上只有看得见、听得见的东西 | 媒介本身。Chatman 1980 那一行 |
-| 4 | 原文是唯一的事实来源，转述和记忆会错而且读着顺 | 做片子的经验，没有文献 |
-| 5 | 模型不记得上一张 | 工具本身。例子见“做过的片子里出过的事”：院长的胡子、砖缝 |
-| 6 | 不给具体的锚，生成的东西落在最常见的样子上 | 工具本身。《万卡》最早四案几乎一样。没有文献，换了工具要重看 |
-| 7 | 这种片子里画面的时长由声音定，录出来之前只能估 | 本流程的做法。《局外人》先画后录，镜头长度全部重排 |
-| 8 | 字定镜，镜定料，料定图，声音定帧，改得越晚越贵 | 依赖关系本身。《局外人》四格拼图裁开不够大，整批返工 |
-| 9 | 做的人容易看不见自己省掉的步骤 | 做片子的经验：《万卡》两次自查都漏；这套规矩自己改了十几轮，中间的矛盾也是别人查出来的 |
-| 10 | 会话会断，上下文有限 | 工具本身 |
+| 1 | A film has to be understood in one viewing; picture, sound and subtitles come in at the same time and compete for the same attention | Understanding in one viewing is the acceptance standard for this kind of film, not a law. For the three channels competing for attention, see the Mayer and Szarkowska rows in the "Design and storyboard" table below; the former is about learning tests, the latter did not test Chinese |
+| 2 | Events are remembered when cause and effect connect them; order alone is not enough | The Aristotle, Forster, Trabasso and Fletcher rows in the "Reading and breakdown" table below. The experiments mostly use simple short texts |
+| 3 | The screen holds only what can be seen and heard | The medium itself. See the Chatman 1980 row |
+| 4 | The source text is the only source of facts; retelling and memory go wrong and still read smoothly | Experience from making films; no literature |
+| 5 | The model does not remember the previous image | The tool itself. For examples see "What happened on films and trials": the beard of the director of the old people's home, the brick joints |
+| 6 | Without a concrete anchor, what is generated lands on the most common look | The tool itself. The first four options for the Vanka film were almost identical. No literature; look at this again when the tool changes |
+| 7 | In this kind of film the sound sets how long the picture lasts; until it is recorded, you can only estimate | This workflow's practice. The Stranger was drawn first and recorded afterwards, and every shot length had to be laid out again |
+| 8 | Words set the shots, shots set the assets, assets set the images, sound sets the frames; the later a change, the more it costs | The dependencies themselves. On The Stranger, four-panel composites were too small once cut apart, and the whole batch was redone |
+| 9 | The person doing the work easily fails to see the steps they skipped | Experience from making films: two self-checks on the Vanka film both missed things; this set of rules was revised by its own author over a dozen rounds, and it was still someone else who found the contradictions in it |
+| 10 | Sessions get cut off, and context is limited | The tool itself |
 
-前提“口味和方向只有用户能定”是约定，不是事实。
+The Premise, "only the user can decide taste and direction", is a convention, not a fact.
 
-规矩尽量写明因为哪条事实、所以怎么做、怎么验；推不出来的数和做法在正文里括注经验值、约定，或用户定的。这样写是因为早先的版本在十几轮补丁里长成了散的，这里一句那里一句，看不出因果。照十条事实重写以后，拿前后两版对照核过一次，查出的范围变化、和脚本不符、挂错的因果已改。事实多半只说明一条规矩的目的，定不了具体的做法和数，这一层没有逐条改完。
+Wherever possible, a rule states which fact it follows from, what to do as a result, and how to check it. Numbers and practices that cannot be derived are marked in the text as (observed), (convention), or set by the user. They are written this way because an earlier version grew scattered over a dozen rounds of patches, a sentence here and a sentence there, with no visible cause and effect. After the rewrite around the ten facts, the versions before and after were compared once; the changes of scope, mismatches with the scripts and wrongly attached causes that this turned up have been fixed. In most cases a fact explains only the purpose of a rule and cannot settle the specific practice or number. That layer has not been fully revised item by item.
 
-## 读书拆解
+## Reading and breakdown
 
-| 做法 | 来源 | 核到哪一步 |
+| Practice | Source | How far it was checked |
 | --- | --- | --- |
-| 核心事件是岔路口；填充可删但作品变薄 | Chatman，*Story and Discourse*，1978 | 读了正文相关页 |
-| 事件和事实能直接搬，气质和语气要找等价物；动核心事件会改意义 | McFarlane，*Novel to Film*，1996，借用巴特的功能分类 | 经综述转述 |
-| 不拿“忠实”验收，问每处改动服务于哪种解释 | Hutcheon，*A Theory of Adaptation*，2006；Stam | 经综述转述 |
-| 文字能断言，画面主要是呈现 | Chatman，“What Novels Can Do That Films Can't”，1980 | 读书笔记 |
-| “因为所以”不同于“然后”；拿掉一段看后面塌不塌 | 亚里士多德《诗学》第 7–10 章；Forster，*Aspects of the Novel*，1927 | 读了公版全文 |
-| 概述、省略、频率压缩；谁在看和谁在说分开 | Genette | 课程讲义 |
-| 主链上、因果连线多的事件更容易被记住 | Trabasso 与 van den Broek，1985；Fletcher 与 Bloom，1988 | 读了后者，前者经其转述 |
-| 观众沿时间、空间、因果、动机、人物五条线更新理解 | Zwaan 与 Radvansky，1998 | 读了原文 |
-| 删掉内心冲突，结局会显得随意 | *Classics Illustrated* 改编《罪与罚》的评论 | 读了文章 |
-| 脚本先行；画面要“做戏”，用小动作、小道具、小孩子、小动物 | 贺友直的经验谈；人民美术出版社编辑访谈 | 读了报道 |
-| 《局外人》的中性写作；第二部才是他看清自己的地方 | 巴特《写作的零度》；斯坦福哲学百科“Camus”条 | 前者转述，后者读了页面 |
-| 只拍外部像病例，解释动机像辩护 | 维斯康蒂 1967 年版和欧容 2025 年版的影评 | 读了四篇影评，意见相反 |
+| Core events are forks in the road; filler can be cut, but the work gets thinner | Chatman, *Story and Discourse*, 1978 | Read the relevant pages of the text |
+| Events and facts can be carried over directly; temperament and tone need equivalents; changing a core event changes the meaning | McFarlane, *Novel to Film*, 1996, borrowing Barthes's classification of functions | Second-hand, through a survey |
+| Do not use "faithfulness" as the acceptance test; ask which interpretation each change serves | Hutcheon, *A Theory of Adaptation*, 2006; Stam | Second-hand, through a survey |
+| Words can assert; pictures mainly present | Chatman, "What Novels Can Do That Films Can't", 1980 | Reading notes |
+| "Because, therefore" is different from "and then"; take a section out and see whether what follows collapses | Aristotle, *Poetics*, chapters 7–10; Forster, *Aspects of the Novel*, 1927 | Read the full public-domain texts |
+| Summary, ellipsis, compression of frequency; keep who sees separate from who speaks | Genette | Course handout |
+| Events on the main chain, with many causal links, are remembered more easily | Trabasso and van den Broek, 1985; Fletcher and Bloom, 1988 | Read the latter; the former as reported in it |
+| Viewers update their understanding along five lines: time, space, causation, motivation and characters | Zwaan and Radvansky, 1998 | Read the original |
+| Cut the inner conflict and the ending will seem arbitrary | A review of the *Classics Illustrated* adaptation of *Crime and Punishment* | Read the article |
+| Script first; the picture must "act", using small gestures, small props, small children and small animals | He Youzhi (贺友直) on his own experience; an interview with editors at People's Fine Arts Publishing House (人民美术出版社) | Read press reports |
+| The neutral writing of The Stranger; only in part two does he see himself clearly | Barthes, *Writing Degree Zero*; the "Camus" entry in the Stanford Encyclopedia of Philosophy | The former second-hand; read the page for the latter |
+| Filming only the outside looks like a case history; explaining the motive looks like a defence | Reviews of the 1967 Visconti version and the 2025 Ozon version | Read four reviews; their opinions conflict |
 
-## 声音稿
+## Voice script
 
-中文特有的规矩在 [语言：中文](lang-zh.md)，它们的来源也列在这张表里。
+Rules specific to Chinese are in [Chinese](lang-zh.md); their sources are listed in this table too.
 
-| 做法 | 来源 | 核到哪一步 |
+| Practice | Source | How far it was checked |
 | --- | --- | --- |
-| 短片只讲一条主冲突、一个主事件，一分钟内立住 | Cowgill，*Writing Short Films*；Cooper 与 Dancyger，*Writing the Short Film* | 节选和论文转引 |
-| 每场有值的变化，有期待和结果的落差；主控思想 | McKee，*Story* | 二手介绍 |
-| 前提由人物、冲突、结局组成，不当说教 | Egri，*The Art of Dramatic Writing*，1942 | 百科 |
-| 场景三问；别让两个人谈不在场的第三人 | Mamet 2005 年给《The Unit》编剧的备忘录 | 读了转载 |
-| 先展示再讲述；背景信息没有当下的张力就乏味 | Mackendrick，*On Film-Making* | 读了他的编剧标语 |
-| 场景之后接反应、两难、决定 | Swain，1965 | 百科 |
-| 旁白不等于偷懒，能给亲近感和反讽 | Kozloff，*Invisible Storytellers*，1988 | 只读了书目介绍。规范里的自述功能表是本技能归纳的，不是她的分类 |
-| 起承转合的“转”可以是视角翻转，不必靠对抗 | 百科“起承转合”条 | 读了页面 |
-| 一行 16 字，成人每秒 9 字 | Netflix 简体中文字幕规范 | 读了页面 |
-| 普通话专业播音常速约每秒 3.8 个音节 | Chiang 等，2009 | 读了摘要，只测了一名播音员 |
-| 为耳朵写：短句、一句一意、朗读检查、避同音 | 国际记者网 2018 年广播写作指南等 | 读了页面。没有找到权威的中文广播写作教材 |
-| 译文腔词表 | 余光中论西化中文 | 二手整理 |
-| 前 5 秒抓人，片头字幕能短则短 | Short of the Week；圣丹斯选片人访谈 | 读了页面 |
-| 原著和译本的著作权分开看 | 《著作权法》第 13、23、24 条 | 读了条文。一般性原则，不是法律意见，发布前按地区另查 |
+| A short film tells only one main conflict and one main event, established within one minute | Cowgill, *Writing Short Films*; Cooper and Dancyger, *Writing the Short Film* | Excerpts, and citations in papers |
+| Every scene has a change of value, and a gap between expectation and result; the controlling idea | McKee, *Story* | Second-hand introduction |
+| The premise is made of character, conflict and ending; it is not used to preach | Egri, *The Art of Dramatic Writing*, 1942 | Encyclopedia |
+| Three questions for a scene; do not let two people talk about a third who is not present | Mamet's 2005 memo to the writers of The Unit | Read a repost |
+| Show first, then tell; background information is dull without tension in the present | Mackendrick, *On Film-Making* | Read his slogans for screenwriters |
+| After a scene comes reaction, dilemma, decision | Swain, 1965 | Encyclopedia |
+| A narrator is not the same as laziness; it can give closeness and irony | Kozloff, *Invisible Storytellers*, 1988 | Read only a bibliographic description. The table of narration functions in the specification was put together by this skill; it is not her classification |
+| The "turn" (转) in the four-part structure 起承转合 (opening, development, turn, conclusion) can be a reversal of viewpoint; it does not have to rely on confrontation | Encyclopedia entry on 起承转合 | Read the page |
+| 16 characters per line, 9 characters per second for adults | Netflix style guide for Simplified Chinese subtitles | Read the page |
+| Normal speed for professional Mandarin broadcasting is about 3.8 syllables per second | Chiang et al., 2009 | Read the abstract; only one broadcaster was measured |
+| Write for the ear: short sentences, one idea per sentence, check by reading aloud, avoid homophones | The International Journalists' Network 2018 guide to writing for radio, and others | Read the pages. No authoritative textbook on writing for Chinese radio was found |
+| Word list for translationese | Yu Kwang-chung (余光中) on Westernised Chinese | Second-hand compilation |
+| Catch people in the first 5 seconds; keep opening titles as short as possible | Short of the Week; interviews with Sundance programmers | Read the pages |
+| Look at the copyright of the original work and of the translation separately | Copyright Law of the People's Republic of China, Articles 13, 23 and 24 | Read the articles. General principles, not legal advice; check separately for each region before release |
 
-## 设定与分镜
+## Design and storyboard
 
-| 做法 | 来源 | 核到哪一步 |
+| Practice | Source | How far it was checked |
 | --- | --- | --- |
-| 画面强度跟故事强度走，对比升、相近降；每场只变一两样 | Block，*The Visual Story* | 二手导读 |
-| 切镜落在地点、时间、人物、目标、因果变化处；剪切本身不造成“新事件” | Zacks 等，2010 | 读了原文 |
-| 切点先保情绪，再保故事，再保节奏 | Murch，*In the Blink of an Eye* | 课程页 |
-| 相邻两张画靠观众补全；六种转换当检查工具 | McCloud，*Understanding Comics* | 评论文章 |
-| 推移要有终点和新信息 | Ken Burns 谈自己的做法 | 读了访谈 |
-| 全片只留一处真动 | Marker，《堤》，1962 | 读了影片分析 |
-| 图和文各说一半；图从不只是重复文 | Nikolajeva 与 Scott，2001；Nodelman | 书评和出版社页 |
-| 声音会改变人怎样看一张静止的画 | Chion，*Audio-Vision* | 读了第一章部分 |
-| 说到什么时画面同时出现什么；字幕要短 | Mayer 的多媒体学习原则 | 读了综述。那是学习测验，不能据此取消字幕 |
-| 看带字幕的画面，四到六成时间在读字 | Szarkowska 与 Gerber-Morón，2018 | 读了原文。受试者读英、波、西语，中文未测 |
-| 观众看得出越轴，会困惑 | Kachkovski 等的三个实验 | 读了摘要。用的是视频，没测静画 |
-| 全片色彩小样 | 皮克斯的色彩脚本做法 | 读了文章 |
-| 故事日、钟点连续性表 | 场记的通行做法 | 读了介绍 |
-| 先出设定图；参考图编号说明用途；一次改一处；正面表述；为文字留空 | OpenAI 与 Google 的图像提示指南，2025 | 读了页面 |
-| 提示分段写；写明材料、光、颜色和画材，不靠气质词；尺寸和精细度在参数里设；连着改会走样，每次重申要保留的 | OpenAI 的图像提示指南，2026 年 12 月取 | 读了全页。噪点、发脏、色偏、夸质量的词，页面都没有写 |
-| 模型常错在计数、空间关系、解剖、文字；会把现代物带进过去 | FineGRAIN，2025；Synthetic History，2025 | 读了论文页。所测模型不是最新的 |
-| 先录音、先排动态分镜，再定每格多长 | 动画剪辑的通行做法 | 读了两篇实务文章 |
+| Visual intensity follows story intensity: contrast raises it, similarity lowers it; change only one or two things per scene | Block, *The Visual Story* | Second-hand guide |
+| Cut where place, time, character, goal or causation changes; the cut itself does not create a "new event" | Zacks et al., 2010 | Read the original |
+| A cut point protects emotion first, then story, then rhythm | Murch, *In the Blink of an Eye* | Course page |
+| Viewers fill in what lies between two adjacent pictures; use the six transitions as a checking tool | McCloud, *Understanding Comics* | Review article |
+| A push or pan needs an end point and new information | Ken Burns on his own practice | Read the interview |
+| Keep real motion to a single place in the whole film | Marker, La Jetée, 1962 | Read an analysis of the film |
+| Picture and text each say half; the picture never merely repeats the text | Nikolajeva and Scott, 2001; Nodelman | Book reviews and publisher pages |
+| Sound changes how people look at a still picture | Chion, *Audio-Vision* | Read part of chapter 1 |
+| Show a thing at the same moment it is spoken of; keep subtitles short | Mayer's principles of multimedia learning | Read a survey. Those are learning tests; they are not grounds for removing subtitles |
+| When people watch a subtitled picture, 40% to 60% of the time goes to reading | Szarkowska and Gerber-Morón, 2018 | Read the original. Participants read English, Polish and Spanish; Chinese was not tested |
+| Viewers notice when the axis is crossed, and are confused by it | Three experiments by Kachkovski et al. | Read the abstract. They used video; still pictures were not tested |
+| A colour sample for the whole film | Pixar's colour script practice | Read an article |
+| Continuity table of story days and times | Common practice in script supervision | Read an introduction |
+| Make design images first; number the reference images and say what each is for; change one thing at a time; phrase things positively; leave empty space for text | OpenAI and Google image prompting guides, 2025 | Read the pages |
+| Write the prompt in sections; state material, light, colour and medium, and do not rely on mood words; set size and level of detail in the parameters; repeated edits drift, so restate what must be kept every time | OpenAI's image prompting guide, retrieved December 2026 | Read the full page. The page says nothing about noise, muddiness, colour cast or words that praise quality |
+| Models often go wrong on counting, spatial relations, anatomy and text; they bring modern objects into the past | FineGRAIN, 2025; Synthetic History, 2025 | Read the paper pages. The models tested are not the latest |
+| Record first, make the animatic first, then decide how long each panel lasts | Common practice in animation editing | Read two articles by practitioners |
 
-## 摘要、读图和连贯
+## Summaries, reading images, continuity
 
-这一张表转自前期整理的一份制作手册，检索做于 2026 年 12 月。本技能没有另核，手册也不随技能附带，引用前请按题名回原文查。预印本没有经过同行评审，论文里测的模型也不等于今天的工具。
+This table is taken over from a production handbook compiled earlier; its searches were done in December 2026. This skill did not check the entries separately, and the handbook does not ship with the skill, so look up the original by title before you cite anything. Preprints have not been peer reviewed, and the models tested in the papers are not the same as today's tools.
 
-| 做法 | 来源 | 核到哪一步 |
+| Practice | Source | How far it was checked |
 | --- | --- | --- |
-| 留逐章事件表，同时编全书大纲；精简时回事件表找细节 | BooookScore，ICLR 2024 | 手册转述 |
-| 摘要失真多出在事件和人物状态上；“他没哭”和“他不爱母亲”分开 | FABLES，2024 | 手册转述 |
-| 读者都觉得准的摘要也会有局部错；核对的问题要问到具体 | StorySumm，EMNLP 2024 | 手册转述 |
-| 原著事件、画格、镜号一一对应，合并或改序就记原因 | Narrative Alignment，EMNLP 2023 | 手册转述 |
-| 每一格在序列里有自己的作用：延缓，或改变对前几格的理解 | Cohn，视觉叙事语法 | 手册转述 |
-| 竖屏围绕有信息的注视区重新取景，比随意裁切好懂 | Foulsham 与 Cohn，2021 | 手册转述 |
-| 固定参考图并横向对照；只重复形容词和随机种子保不住同一个人 | StoryDiffusion，2024 | 手册转述 |
-| “他长什么样”和“他这次站在哪、手伸向哪”分开存 | DiffSensei，CVPR 2025 | 手册转述 |
-| 回到同一地点时核对持续出现的背景物 | CANVAS，2026 | 手册转述 |
-| 动作有明确落点时画起止两个姿势，凝视只要一张 | STAGE，2025 预印本 | 手册转述 |
-| 脸、背景、运动、闪烁分项查，不只挑好看的片段 | VBench，CVPR 2024 | 手册转述 |
-| 多镜连起来评，不只评单镜 | FilmBench，2026 预印本 | 手册转述 |
+| Keep a chapter-by-chapter event table and write an outline of the whole book alongside it; when condensing, go back to the event table for details | BooookScore, ICLR 2024 | Reported in the handbook |
+| Summaries mostly go wrong on events and character states; keep "he did not cry" separate from "he did not love his mother" | FABLES, 2024 | Reported in the handbook |
+| Even a summary that readers all think accurate can have local errors; checking questions must be specific | StorySumm, EMNLP 2024 | Reported in the handbook |
+| Match source events, panels and shot numbers one to one; if you merge or reorder, record the reason | Narrative Alignment, EMNLP 2023 | Reported in the handbook |
+| Every panel has its own function in the sequence: to delay, or to change how the earlier panels are understood | Cohn, visual narrative grammar | Reported in the handbook |
+| Reframing for vertical around the fixated areas that carry information is easier to understand than arbitrary cropping | Foulsham and Cohn, 2021 | Reported in the handbook |
+| Fix the reference images and compare across images; repeating adjectives and the random seed alone does not keep the same person | StoryDiffusion, 2024 | Reported in the handbook |
+| Store "what he looks like" separately from "where he stands this time and where his hand is reaching" | DiffSensei, CVPR 2025 | Reported in the handbook |
+| When returning to the same place, check the background objects that persist | CANVAS, 2026 | Reported in the handbook |
+| When an action has a clear end point, draw both the starting and the ending pose; a gaze needs only one image | STAGE, 2025 preprint | Reported in the handbook |
+| Check face, background, motion and flicker as separate items; do not just pick out the good-looking clips | VBench, CVPR 2024 | Reported in the handbook |
+| Judge several shots together, not only single shots | FilmBench, 2026 preprint | Reported in the handbook |
 
-## 独立复核
+## Independent audit
 
-[独立复核](audit.md) 没有文献依据，出自实做。起因是《万卡》两次自查都漏了：说不画眼睛的那一案画了眼睛照样交出，参照只找四件就自己判断够了。查的四样，是前几部片子几轮看稿时实际在做的事。“抽五处”“抽对十句”是起点，没有来历。做到什么程度，见下一节的“复核只在六处送”和末尾一节。
+[Independent audit](audit.md) has no basis in the literature; it comes from practice. It began because two self-checks on the Vanka film both missed things: the option that was said not to draw eyes had eyes drawn and was handed over anyway, and only four references were found before the producer judged that to be enough. The four things to check are what was actually being done over several rounds of reviewing drafts on the previous films. "Sample five places" and "check ten lines" are starting points with no traceable origin. For how far this has been taken, see "Audits are sent at only six points" in the next section, and the last section.
 
-## 做过的片子里出过的事
+## What happened on films and trials
 
-这一节比上面任何一条都更该信。一条规矩一段，写三样：规矩在哪一份参考的哪一节，凭的是哪部片里出的什么事，试到什么程度。
+Trust this section more than anything above. One paragraph per rule, covering three things: which section of which reference holds the rule, what happened on which film that it rests on, and how far it has been tried.
 
-读之前先知道四点：
+Know five things before reading:
 
-- 出处是几部片子的复盘、试做的自评和过程记录，不随技能附带。自评都是知道情节的人自己看的，没有做过陌生观众的盲测。
-- 最近一轮补规矩，看了七部片子的过程记录，五部已交，《孤独者》到小样，《罗杰疑案》到试声。读的是摘录，没有逐条回原记录核。
-- “照做过几部没有统计”，是说规矩改了以后原记录没有数，不是说没人照做。
-- 工具换了，跟着工具走的那些数要重试。
+- The sources are retrospectives of several films, self-assessments of trials and process notes; they do not ship with the skill. The self-assessments were all made by people who knew the plot. No blind test with strangers as viewers has been done.
+- The latest round of added rules looked at the process notes of seven films: five had been delivered, The Misanthrope had reached the sample scene, and The Murder of Roger Ackroyd had reached the voice audition. What was read was excerpts; they were not checked item by item against the original notes.
+- "No count of how many films have followed it" means the original notes did not count after the rule was changed. It does not mean nobody followed it.
+- (observed) means seen on one of these films or in a trial. It is not a controlled measurement; where something was actually counted or measured, the paragraph gives the number and says on what.
+- When the tool changes, the numbers that depend on the tool must be tried again.
 
-### 改编和声音
+### Adaptation and voice
 
-**开工前定结局立场。** 见 [读书拆解与改编方案](source-book.md) 的“改编方案”。出过的事：《卖火柴的小女孩》的结尾先后做了七版。试到：照做过几部没有统计。
+**Decide the stance of the ending before production starts.** See the "Adaptation plan: the one page the user decides" section of [Book or manuscript](source-book.md). What happened: the ending of The Little Match Girl went through seven versions. Tried so far: no count of how many films have followed it.
 
-**短篇用一张节拍表。** 见 [读书拆解与改编方案](source-book.md) 的“三分钟以内，只用一张节拍表”。出处是《卖火柴的小女孩》：82 秒八拍，一张六栏的表就够。试到：只有这一部，没有另做一片来验。
+**Use one beat sheet for a short piece.** See the "Three minutes or less: one beat sheet only" section of [Book or manuscript](source-book.md). The source is The Little Match Girl: 82 seconds, eight beats, and one six-column table was enough. Tried so far: only this film; no other film was made to verify it.
 
-**同一个人连说过长要提醒，不在眼前的事单列一栏。** 见 [声音稿](script.md) 的“自述和对白各管什么”，[每场设计与分镜](storyboard.md) 的“镜头表”。出处是改编《万卡》时，写声音稿和排粗分镜两步的试做记录。试到：照做过几部没有统计。
+**Flag it when the same person speaks too long in a row; give things that are not in front of us their own column.** See the "What narration does and what dialogue does" section of [Voice script](script.md) and the "Shot list" section of [Scene design and storyboard](storyboard.md). The source is the trial notes from two steps of adapting Vanka: writing the voice script and laying out the rough board. Tried so far: no count of how many films have followed it.
 
-**按意思连着录，不逐句合成。** 见 [录音与合稿](voice.md)。出过的事：《局外人》逐句合成，主角像好几个人。试到：照做过几部没有统计。
+**Record continuously by meaning; do not synthesise line by line.** See [Recording and assembling the voice master](voice.md). What happened: The Stranger was synthesised line by line, and the lead sounded like several different people. Tried so far: no count of how many films have followed it.
 
-**第一人称的自述和对白共用一把声音。** 见 [录音与合稿](voice.md) 的“先判断哪一把声音能演完整本”。出处是《局外人》：用本机千问的 Ryan 预设配默尔索，说自己的日常平静、近、句尾收住，面对神父才失控；132 句自述和 15 句对白是同一个人。那部片用的是本机已经验证过的千问环境，“先查现有环境，再谈装新的”由此来，接法见 [千问的接法](engine-qwen-mlx.md)。试到：照做过几部没有统计。
+**First-person narration and dialogue share one voice.** See the "First decide which voice can carry the whole piece" section of [Recording and assembling the voice master](voice.md). The source is The Stranger: the Ryan preset of a locally run Qwen voiced Meursault, calm and close when speaking of his daily life, with line endings held in, losing control only when facing the chaplain; the 132 lines of narration and 15 lines of dialogue are the same person. That film used a Qwen environment already proven on that machine, which is where "check the existing environment first, then talk about installing a new one" comes from; for how to connect it, see [Engine: Qwen3-TTS](engine-qwen-mlx.md). Tried so far: no count of how many films have followed it.
 
-**先估秒粗排，录音定稿后再锁镜补画。** 见 [每场设计与分镜](storyboard.md) 的“按母带锁镜”。出过的事：《局外人》先画后录，镜头长度全部重排。试到：那一节的五步还没有在一部完整的片子上走过。
+**Make the rough pass from estimated seconds first; lock picture and draw the remaining images after the recording is final.** See the "Lock picture to the voice master" section of [Scene design and storyboard](storyboard.md). What happened: The Stranger was drawn first and recorded afterwards, and every shot length had to be laid out again. Tried so far: the steps in that section have not yet been walked through on a complete film.
 
-**试声之前先请用户认人，机位这类攒着问。** 见技能主文件“贯穿七步的四样”里的停点。出过的事：几部片里，用户改过的都是第一眼的样子和人物是什么人；机位这一类，连着七轮问下来都答同意。试到：“问得少而准”还没有哪一部照做过。
+**Ask the user to confirm the people before the voice audition; save up questions such as camera position and ask them together.** See the gates under "Four things that run through all seven steps" in the main skill file. What happened: on several films, what the user changed was always the look at first glance and what kind of people the characters are; on matters such as camera position, seven rounds of questions in a row were all answered with agreement. Tried so far: no film has yet followed "ask little and ask well".
 
-**画风一定，当轮就开始选声。** 见技能主文件的“主线”。出过的事：《孤独者》先做了七轮试装，一句声音也没录。试到：规矩是从这一次倒推的，照做过几部没有统计。
+**Ask once for the user's own ideas before writing.** See the "Adaptation plan: the one page the user decides" section of [Book or manuscript](source-book.md), the "Write one sentence of visual thesis first" section of [Still illustration](picture-stills.md), and the gates in the main skill file. The user proposed it in December 2026, in these words (translated): "once the script is confirmed, you could ask the user for their own ideas about the adaptation". It was then split into two places. Ideas about the story are asked for before the adaptation plan is written, because after the plan is approved a change costs most. Ideas about how it looks are asked for after the voice script is revised and before the visual thesis is written, which is the place the user named. The three questions at each place were drafted by this skill and have no traceable origin. Tried so far: no film has yet followed it.
 
-### 分镜和取景
+**The script is revised first and locked only after the audition.** See the "Script lock" section of [Voice script](script.md). The earlier version asked for a locked script at the storyboard and at the audition, while the script could only be locked after the audition, so followed to the letter it could not get past step 3. An independent check of the documents found this. Tried so far: no film has yet been made in this order.
 
-**粗分镜先于备料。** 见 [每场设计与分镜](storyboard.md) 的开头和“粗排完成时”。出处是《项链》的制作规范和工作表：资产有 31 组，第一轮只试装 9 组；试装带着问题和不过时的对策；镜头表里切点、声音、关键物状态、禁项各占一栏；验收表对到镜号。试到：《项链》和《小公务员之死》都只照着技能做到粗分镜，前者 6 场、36 句、18 镜。
+**Once the style is chosen, start casting voices in the same round.** See "The main line: seven steps" in the main skill file. What happened: The Misanthrope went through seven rounds of fit tests first, without a single line of voice recorded. Tried so far: the rule was worked back from this one case; no count of how many films have followed it.
 
-**每场有钟点和主光。** 见 [声音稿](script.md) 的“先排场次”。出过的事：《局外人》阳台一开场就是夜景，台词却在说下午。试到：照做过几部没有统计。
+### Storyboard and framing
 
-**带字幕的镜头宁长勿短。** 见 [每场设计与分镜](storyboard.md) 的“粗排时填”。出过的事：《局外人》首版 112 镜切得太碎，因果反而看不懂，定稿是 77 镜。每镜中位约 6.9 秒这个数出自定稿的 77 镜。试到：只有这一部的数，照做过几部没有统计。
+**The rough board comes before preparing assets.** See the opening of [Scene design and storyboard](storyboard.md) and its "When the rough pass is done" section. The source is the production specification and worksheets for The Necklace: there were 31 groups of assets, and only 9 went into the first round of fit tests; each fit test carried a question and a plan for what to do if it failed; in the shot list, cut points, sound, states of key objects and exclusions each had their own column; the acceptance checklist was tied to shot numbers. Tried so far: The Necklace and The Death of a Government Clerk both followed the skill only as far as the rough board; the former has 6 scenes, 36 lines and 18 shots.
 
-**图文错开，先写三条“画面多给什么”再挑。** 见 [每场设计与分镜](storyboard.md) 的“画面比台词多给什么”。分三问验：只看图，只听，合看。出处是一组试做：最强的一张是八张脸都给了，仍凑不出旁白说的那个“他们”；最弱的一张把“想抽烟”和“一起抽了”画成同一刻，丢了犹豫的那一拍，要分成两拍，画面才不抢台词。试到：只有试做的自评。
+**Every scene has a time and a key light.** See the "Lay out the scenes first" section of [Voice script](script.md). What happened: the balcony scene in The Stranger opened at night while the lines were talking about the afternoon. Tried so far: no count of how many films have followed it.
 
-**事实和感受分两层。** 同上一节的“主观句只画事实”。试做里用同一张底图，只动视线、影和光，固定区逐像素核对为零差异。守灵的末格，事实是朋友们在对面坐下，感受是两位老人抬了眼，他的后颈暗下去、白领亮起来，没有人怒视。试到：只试了人与人对视的场面，没有视线关系的场景还不能推过去。
+**Shots with subtitles should be too long rather than too short.** See the "Fill in at the rough pass" section of [Scene design and storyboard](storyboard.md). What happened: the first version of The Stranger had 112 shots, cut so finely that cause and effect became harder to follow; the final version has 77. The median of about 6.9 seconds per shot comes from those 77 final shots. Tried so far: the number comes from this film only; no count of how many films have followed it.
 
-**最难的一镜先写过关标准，先列看法再画；难画的动作靠换时刻，不靠多试几张。** 见 [每场设计与分镜](storyboard.md) 的“最难的一镜，先列看法再画”。出处是一次十二种看法的试做：十二张初稿里讲得通的三张，重画后只推一张。缩回原位以后，好几张被读成别的东西，棺木像咖啡桌，铜把手像舷窗。试到：完整的十二种只试过这一镜。
+**Offset picture from words: write three versions of "what the picture adds" first, then choose.** See the "What the picture gives beyond the words" section of [Scene design and storyboard](storyboard.md). Check with three questions: picture only, sound only, both together. The source is a set of trials: in the strongest image all eight faces are shown, yet they still do not add up to the "they" the narrator speaks of; the weakest image drew "wanting to smoke" and "smoking together" as the same moment and lost the beat of hesitation. It has to be split into two beats so that the picture does not get ahead of the words. Tried so far: only the self-assessment of the trials.
 
-**长镜头沿整条路径查，竖屏另构图。** 见 [每场设计与分镜](storyboard.md) 的“会动的镜头”。试做里，同一条路供连环画、横屏、竖屏取景，横屏最顺，竖屏最勉强；半路上近柏会和头发连成一块，电线杆压住太阳，再往前树也会遮住太阳，只看起点和终点查不出来。试到：只有这一条路。
+**Keep facts and feelings on two layers.** See "Subjective lines: draw only the facts" in the same section. The trial used one base image and changed only eyelines, shadow and light; a pixel-by-pixel check of the fixed areas showed zero difference. In the last panel of The Wake, the fact is that the friends sit down opposite; the feeling is that two old people raise their eyes, the back of his neck darkens and his white collar brightens, and nobody glares. Tried so far: only scenes where people look at one another were tried; this cannot yet be extended to scenes without eyeline relations.
 
-**时间流逝用程序渐变，含义变了才重画。** 同一节。试做里，镜内看时间过去，程序更可信，同一条裂纹沿原路隐去。改变含义的地方重画，但重画之间横纵差 0–2 像素，肩线约 4 像素，连续叠化看得出跳。试到：只有试做。
+**For the hardest shot, write the passing standard first, and list the options before drawing; solve an action that is hard to draw by choosing another moment, not by trying more images.** See the "The hardest shot: list the options before drawing" section of [Scene design and storyboard](storyboard.md). The source is one trial with twelve options: of twelve first drafts, three made sense, and after redrawing only one was recommended. Once reduced to their actual place, several were read as something else: the coffin looked like a coffee table, the brass handles like portholes. Tried so far: the full set of twelve was tried on this one shot only.
 
-**分层调度。** 同一节。守灵一场的样段里，近、中、远各走各的速度；前景的人经过时先遮后让；背影居中是被围住，偏到一侧是旁观；太阳切成吊灯，靠亮部的形状接。试到：只做了 18 秒，过镜的老人只有半身，没有做完整步态。
+**Check a long camera move along its whole path; compose vertical separately.** See the "Shots that move" section of [Scene design and storyboard](storyboard.md). In the trial, the same road was framed for comic panels, horizontal and vertical; horizontal ran most smoothly, vertical was the most forced. Partway along, the nearby cypress merged with the hair, a utility pole covered the sun, and further on a tree would cover the sun as well; checking only the start and the end does not reveal this. Tried so far: only this one road.
 
-**自由镜放开画。** 见 [每场设计与分镜](storyboard.md) 的“自由镜：放开画的那几处”。出处是《卖火柴的小女孩》的试画：一位使用者最喜欢的是烤鹅背着刀叉走过来那张，正是幻象。它和视觉主张、参照具体的画、发散用图、用户的眼睛、联网找参照是同一批加的，出自和使用者的讨论，没有文献依据。试到：写下时没有一部片子试过，除视觉主张以外，见末尾一节。
+**Use programmatic fades for the passing of time; redraw only when the meaning changes.** Same section. In the trial, when time passed within a shot, doing it in code was more convincing: the same crack faded away along its own path. Where the meaning changed, the image was redrawn, but the redrawn images differed by 0–2 pixels horizontally and vertically, and about 4 pixels at the shoulder line, and in a continuous dissolve the jump was visible. Tried so far: trials only.
 
-### 设定和看图
+**Staging in layers.** Same section. In the sample clip of the wake scene, near, middle and far each move at their own speed; a person passing in the foreground first covers, then reveals; a figure seen from behind in the centre is surrounded, and off to one side is an onlooker; the sun cuts to a hanging lamp, joined by the shape of the bright area. Tried so far: only 18 seconds were made, and the old man who crosses the shot is shown only as a half figure; no complete walk was made.
 
-**配角也要建设定，图采用后把实际样子回填。** 见 [设定、画风与画稿单](picture-stills.md) 的“设定册”。出过的事：《局外人》里院长第一次出场，提示词写着没胡子，采用的图却有胡子，后来出庭那一镜就换了脸。试到：照做过几部没有统计。
+**Let go on free shots.** See the "Free shots: where to let go" section of [Scene design and storyboard](storyboard.md). The source is the trial drawings for The Little Match Girl: the image the user liked best was the roast goose walking over with a knife and fork in its back, which is exactly a hallucination. This rule was added in the same batch as the visual thesis, referring to specific pictures, using images to diverge, the user's eye, and finding references online. The batch came out of discussion with the user and has no basis in the literature. Tried so far: when it was written, no film had tried it; except for the visual thesis, see the last section.
 
-**门外接什么写进场所表。** 同一节。出过的事：《局外人》牢门外出现了山城，提示词自己写了门洞里远处的小城。试到：照做过几部没有统计。
+### Design and judging images
 
-**场所有来历和一处固定的记号；光叠上去，不另画一张亮着的墙。** 同一节。出过的事：《卖火柴的小女孩》铅笔旧稿里，砖缝、石阶和雪堆每张形状都不同。后来冷底不动，光由程序叠上去随圆开合，不拿两张图去对位。试到：叠光的办法出自这一部。
+**Build a design for supporting characters too, and once an image is approved, write its actual appearance back.** See the "Design bible: one table each for people, places, props" section of [Still illustration](picture-stills.md). What happened: when the director of the old people's home first appeared in The Stranger, the prompt said no beard but the approved image had one, and in the later courtroom shot his face changed. Tried so far: no count of how many films have followed it.
 
-**先算每镜裁切后的有效像素，用成片尺寸看画。** 见 [设定、画风与画稿单](picture-stills.md) 的“先试再成批”。出过的事：《局外人》第一次大返工，就是四格拼图裁开只剩约 821×462，不够大，整批重来。《万卡》的提示里写了 2560×1440，给的仍是 1672×941，所以尺寸按工具实际给的算，写在提示里没有用。试到：照做过几部没有统计。
+**Write what lies beyond the door into the places table.** Same section. What happened: a hill town appeared outside the prison door in The Stranger; the prompt itself had described a small town in the distance through the doorway. Tried so far: no count of how many films have followed it.
 
-**成片的尺寸和帧率在小样时请用户定。** 同一节。出过的事：《人间椅子》的 1280×720 是试装时留下来的；《万卡》用 24 帧，入梦那段推拉发卡，交片以后才发现，全片重渲。所以全片最快的一处运动和结尾的过渡也要带进小样。试到：规矩是从这两部倒推的，照做过几部没有统计。
+**Every place has a provenance and one fixed mark; add light on top, and do not draw a separate lit wall.** Same section. What happened: in the old pencil drafts of The Little Match Girl, the brick joints, stone steps and snowdrifts had a different shape in every image. Later the cold base was left untouched and the program laid the light on top, opening and closing with the circle, instead of trying to align two images. Tried so far: the method of overlaying light comes from this film.
 
-**留空写那里是什么，不写留多少。** 见 [设定、画风与画稿单](picture-stills.md) 的“画稿单”。出过的事：《老人与海》的提示按百分比写留出素面，图上长出一条色带。试到：照做过几部没有统计。
+**Work out the effective pixels of each shot after cropping first, and judge pictures at finished-film size.** See the "Test before batching" section of [Still illustration](picture-stills.md). What happened: the first big round of rework on The Stranger came from four-panel composites that left only about 821×462 once cut apart; that was too small, and the whole batch was redone. The prompts for the Vanka film asked for 2560×1440 and still got 1672×941, so calculate from the size the tool actually gives; writing it in the prompt has no effect. Tried so far: no count of how many films have followed it.
 
-**用户看图说的话照记，不归纳，不扩大。** 见 [设定、画风与画稿单](picture-stills.md) 的“用户的眼睛”。例：一位使用者说过只有蓝色的画面不好看，这不等于不许用蓝。试到：写下时没有一部片子试过，见末尾一节。
+**Ask the user to decide the size and frame rate of the finished film at the sample scene.** Same section. What happened: the 1280×720 of The Human Chair was left over from the fit test; the Vanka film used 24 frames per second, and the push-in and pull-out as the dream begins stuttered, which was discovered only after delivery, so the whole film was rendered again. So also bring the fastest motion in the film and the transition at the ending into the sample scene. Tried so far: the rule was worked back from these two films; no count of how many films have followed it.
 
-### 画风和出图
+**For empty space, write what is there, not how much to leave.** See the "Image brief" section of [Still illustration](picture-stills.md). What happened: the prompts for The Old Man and the Sea asked for a plain area by percentage, and a band of colour appeared in the image. Tried so far: no count of how many films have followed it.
 
-**先写一句视觉主张，上一部的画风不沿用。** 见 [设定、画风与画稿单](picture-stills.md) 的“先写一句视觉主张”。出自和使用者的讨论，没有文献依据。例：上一部用的是棕褐印刷风，新书自己推不出同一句主张，就不沿用。试到：六部照做过，《孔乙己》《竹林中》《人间椅子》《老人与海》交了成片，《孤独者》到有声小样，《罗杰疑案》到试声。
+**Record what the user says about an image as it was said; do not generalise it or extend it.** See the "The user's eye" section of [Still illustration](picture-stills.md). Example: the user said that a picture with only blue in it does not look good; that does not mean blue is forbidden. Tried so far: when it was written, no film had tried it; see the last section.
 
-**找参照要够广，够不够不由自己说。** 见 [设定、画风与画稿单](picture-stills.md) 的“找参照”。出过的事：《万卡》重出时只找了四件公版画就说够了，用户许可的渠道没去看。补找以后又露出三样：顺着馆藏走出两幅不相干的花，平台上只翻了一个话题页的头三排，建议用的仍是最初那四件。试到：五路、三种解法是起点，没有来历。
+### Style and image generation
 
-**当代插画定底，公版和考据管细节。** 见 [设定、画风与画稿单](picture-stills.md) 的“底子从今天的画里找，细节从考据里来”。出过的事：《万卡》重出的第一轮五案，各借一件公版作品，分得开，但都像仿的旧东西，一位使用者看过以后提出换个做法。试到：六部照做过，和上面视觉主张那一条是同样的六部。
+**Write one sentence of visual thesis first; do not carry over the previous film's style.** See the "Write one sentence of visual thesis first" section of [Still illustration](picture-stills.md). It came out of discussion with the user and has no basis in the literature. Example: the previous film used a sepia print style; if the new book does not arrive at the same thesis on its own, do not carry it over. Tried so far: six films have followed it; Kong Yiji, In a Grove, The Human Chair and The Old Man and the Sea were delivered as finished films, The Misanthrope reached a sample scene with sound, and The Murder of Roger Ackroyd reached the voice audition.
 
-**参照能用到哪一步，按去处分两档。** 见 [设定、画风与画稿单](picture-stills.md) 的“去处”。出自讨论：有的片子主要给朋友看，有的要公开发，两种情形要守的不一样。这是约定，不是法律意见。
+**Search widely enough for references, and do not be the judge of whether it is enough.** See the "Finding references" section of [Still illustration](picture-stills.md). What happened: when the Vanka film was remade, only four public-domain paintings were found before the search was called sufficient, and the channels the user had permitted were not looked at. The follow-up search exposed three more things: following the museum collections led to two unrelated flower pictures; on the platform, only the first three rows of one topic page were looked through; and what was recommended was still the original four. Tried so far: five routes and three solutions are a starting point with no traceable origin.
 
-**比较稿分两轮，先拉开、再考验。** 见 [设定、画风与画稿单](picture-stills.md) 的“比较稿第一轮”和“比较稿第二轮”。出过的事：《万卡》最早一轮四案出得太像。第二轮考验哪几样，例子是《局外人》：用守灵看克制，海滩看远近留白，法庭看多人关系和记忆层，星夜看暗部的脸。试到：六部照做过，和视觉主张那一条是同样的六部。
+**Prompt galleries come in three kinds, by how far they are from the image tool in use.** See the "Finding references" section of [Still illustration](picture-stills.md). It was added in December 2026, after the user asked which sites have prompts that are good for material, picture and style alike. The three kinds are galleries for the same family of tools, style dictionaries for other tools, and large galleries that mix models. The division rests on Fact 6: the same word lands on a different most common look in a different tool. Site names change, so they are kept in the personal settings, under `cases/`, and not in the skill. Tried so far: the sites have only been searched; nobody has compared how much words from the three kinds actually differ in result.
 
-**按表面写，不按画风写。** 见 [设定、画风与画稿单](picture-stills.md) 的“按表面写，不按画风写”。出过的事：一位使用者看《万卡》A 版男孩脸的放大图时指出，图有机器味、发脏，而且整张画面都是这样。依据有三处：
+**Contemporary illustration sets the base style; public-domain works and period research govern the details.** See the "Base style from today's illustration, details from period research" section of [Still illustration](picture-stills.md). What happened: in the first round of the Vanka remake, five options each borrowed from one public-domain work. They could be told apart, but all looked like imitations of old things, and the user, after seeing them, proposed a different approach. Tried so far: six films have followed it, the same six as for the visual thesis above.
 
-1. 把生成图、用户挑中的图和出处的原作，各裁一块同样大小的原像素并排。出处里大面是平的、痕迹数得出，生成图上是一层均匀的花纹。
-2. 《万卡》的提示词里，一句画风的话管了所有表面。
-3. 网上一段写实人像的提示，按表面分段写，同一个工具、同样的像素数，出来的皮肤是干净的。
+**How far a reference may be used comes in two levels, set by release scope.** See the "Release scope: how much of a reference may go in" section of [Still illustration](picture-stills.md). It came out of discussion: some films are mainly for friends, others are to be published, and the two cases have different things to respect. This is a convention, not legal advice.
 
-这条规矩之前写过六条分散的方子：质感、细节、光、暗部、不写夸质量的词、单子别太满。后两条被那段人像提示推翻，其余收进了现在这一节。试到：《万卡》照这个办法重出了四张，镜 10 和镜 28，A、C 两版各一张。A 版的墙从一层细绒变成平的色面，脸上的纤维纹退了，衣扣看得见两个孔，收边的针一针一针断开；C 版的暗墙连成了一片，脸从满脸的亮刻线变成几块色面。没过的是 A 的手背还有细回纹，C 镜 10 的翻袖亮点连成了实带。镜 28 的两张，用户看了认为有好转。只有这四张。
+**Comparison drafts come in two rounds: spread apart first, then stress test.** See the "Comparison drafts, round one: spread apart" and "Comparison drafts, round two: stress test" sections of [Still illustration](picture-stills.md). What happened: in the earliest round for the Vanka film, the four options came out too alike. For what the second round should test, the example is The Stranger: use the wake to judge restraint, the beach for distance and empty space, the courtroom for relations among many people and the memory layer, and the starry night for faces in shadow. Tried so far: six films have followed it, the same six as for the visual thesis.
 
-画法段只写画材和表面，不夹带场所，也有出过的事：《万卡》的画法段里写了鞋铺空间，它跟着进到每一场，书房长出了鞋楦。
+**Write by surface, not by style.** See the "Write by surface, not by style" section of [Still illustration](picture-stills.md). What happened: looking at an enlargement of the boy's face in version A of the Vanka film, the user pointed out that the image had a machine look and was muddy, and that the whole picture was like that. There are three pieces of evidence:
 
-另有一轮联网检索，做于 2026 年 12 月，多数页面经抓取工具摘要，引用前回原页核：
+1. Crops of the same size at original pixels, one each from the generated image, the image the user chose and the original work it learns from, were placed side by side. In the style source the large areas are flat and the marks can be counted; the generated image is covered by an even pattern.
+2. In the Vanka prompts, a single sentence about style governed every surface.
+3. A prompt found online for a realistic portrait was written in sections, surface by surface; with the same tool and the same pixel count, the skin it produced was clean.
 
-- OpenAI、Google 的官方出图指南都没讲“每种表面盖同一层纹”，也没有几十张以上成套图的流程。这一节的办法是做片子时自己试出来的。
-- 对得上的旁证，提示词图库：公开图库里“提示加成图”的配对，全局写“可见笔触加纸纹”的，墙和地都斑驳；写清哪里平、哪里有笔、脸单写、影子用实色块的更干净。看了六组，不是对照实验。
-- 对得上的旁证，手艺人：定格动画的毛毡从业者说人物用更紧、毛更少的毡片，毛边在边缘和受力处。画师讲干净，说的是明暗归成两大组、细节只留在焦点、头发当一整块。
-- “不留管全图的质感词”“影子是实色还是晕开”“毛边只在轮廓”“眯眼看明暗”四句由上面两条旁证来。
+Before this rule there were six scattered remedies: texture, detail, light, dark areas, no words that praise quality, and not overfilling the brief. The last two were overturned by that portrait prompt; the rest were folded into the present section. Tried so far: four images for the Vanka film were remade this way, shot 10 and shot 28, one each in versions A and C. In version A the wall went from a layer of fine fuzz to flat areas of colour, the fibre pattern on the face receded, the two holes in the button can be seen, and the edging stitches are separate, one by one; in version C the dark wall joined into one mass, and the face went from bright scratched lines all over to a few areas of colour. What did not pass: the back of the hand in A still has a fine meandering pattern, and the highlights on the turned-back cuff in C shot 10 merged into a solid band. The user looked at the two images of shot 28 and thought they had improved. There are only these four images.
 
-**尺子是出处，不是挑中的那张图。** 见 [设定、画风与画稿单](picture-stills.md) 的“尺子是出处”和“出图时带着出处”。这条起先写成对用户挑中的那张图，一位使用者纠正：要对的是出处的原作。出过的事：《万卡》C 案第一轮带着四张出处出图，提示写的是笔要大而敢、让颜料透气。后面成批时只带用户挑中的那一张，出处不再交给绘图工具，画风那几句又被重写成用上百道短笔触画出一切、底子是暗的，出来的图处处是细密的短线，脸上和暗处都发脏。旁证：Google 的指南说参考图要写明不取什么，并说从一张定稿分支只走一两步、长链会变软；一篇成套绘本的做法说，几张同向跑偏就改总提示。试到：和上一条同是那四张。
+The rule that the technique block covers only medium and surfaces, with no place mixed in, also comes from something that happened: the technique block for the Vanka film described the space of the cobbler's shop, and it followed into every scene, so that shoe lasts appeared in the study.
 
-**挑定画风以后先查这种画材。** 见 [设定、画风与画稿单](picture-stills.md) 的“按表面写，不按画风写”里“先查这种画材”。起因是专门为《万卡》的两种画法查过案例，一位使用者看到以后，提出以后都查并存到本地。五到八条是起点，没有来历。试到：还没有哪一部照做过。
+There was also a round of online searching, done in December 2026. Most pages were read through a fetching tool's summary, so go back to the original page before citing:
 
-**和用户配合着出图。** 见 [设定、画风与画稿单](picture-stills.md) 的“和用户配合着出图”。出处是《万卡》蓝金那一版，流程是照那一次倒推的。提示词和风格码的图库，查过的有 NavXD，一个带中文画风说明的 Midjourney 风格码和提示词图库。Midjourney 不让程序操作，是一位使用者说的，没有去核它的条款。试到：只此一例。
+- Neither OpenAI's nor Google's official image guide discusses "the same pattern laid over every kind of surface", and neither has a workflow for a set of several dozen images or more. The method in this section was found by trial while making films.
+- Supporting evidence that agrees, prompt galleries: in public galleries that pair prompts with finished images, those that wrote "visible brushstrokes plus paper grain" globally had mottled walls and floors; those that stated clearly where it is flat and where there are strokes, described the face separately and used solid blocks of colour for shadows were cleaner. Six pairs were looked at; this is not a controlled experiment.
+- Supporting evidence that agrees, craftspeople: people who work with felt in stop-motion say that for characters they use felt sheets that are denser and shed less, with fuzz at the edges and where there is strain. When painters talk about clean work, they mean grouping light and dark into two large masses, keeping detail only at the focus, and treating hair as one mass.
+- Four sentences come from the two pieces of supporting evidence above: "leave no texture word that governs the whole image", "is the shadow solid colour or does it bleed", "fuzz only on the outline" and "squint to judge light and dark".
 
-### 审片和交付
+**The ruler is the style sources, not the image that was chosen.** See the "The ruler is the style sources" and "Carry the style sources into every image" sections of [Still illustration](picture-stills.md). This was first written as comparing against the image the user chose; the user corrected it: compare against the original works it learns from. What happened: in the first round, option C for the Vanka film was made with four style sources attached, and the prompt asked for large, bold strokes and paint that breathes. In the later batches only the one image the user chose was attached, the style sources were no longer given to the image tool, and the sentences about style were rewritten as drawing everything with a hundred or more short strokes on a dark ground. The images came out covered in dense, fine short lines, with faces and dark areas muddy. Supporting evidence: Google's guide says to state what not to take from a reference image, and says to go only one or two steps from a final image when branching, since a long chain goes soft; an article on making a complete picture book says that if several images drift in the same direction, change the master prompt. Tried so far: the same four images as in the previous rule.
 
-**字号、间距和字层有参考值，新片从它起步。** 见 [排片、字幕、修订与交付](finish.md) 的“合成有字画面”。都是《局外人》用过的，算经验值：1080p 下自述 53 px 粗宋体配描边与贴字阴影，章号到章名的可见空隙 34 px。字层的做法也先看工程里已有的合成工具，那部片留有合成程序和一份字幕修订可以参看，不随技能附带。试到：只有这一部的数。
+**After the style is chosen, research this medium first.** See "Research this medium first" in the "Write by surface, not by style" section of [Still illustration](picture-stills.md). It began when cases were looked up specifically for the two techniques of the Vanka film; the user, on seeing this, asked for it to be done every time from then on and saved locally. Five to eight cases is a starting point with no traceable origin. Tried so far: no film has yet followed it.
 
-**复听认声音的秒数，不认画面的帧号。** 见 [省上下文的复听](review.md) 的“最短路径”。出处是《局外人》：它旧有的逐句核听表、全稿录音配分句表，都能直接接进复听；排片表的帧号带着片头，不能当声音秒数。试到：只有这一部的旧工程。
+**Make images together with the user.** See the "Making images together with the user" section of [Still illustration](picture-stills.md). The source is the blue-and-gold version of the Vanka film, and the workflow was worked back from that one time. The galleries of prompts and style codes that were looked at include NavXD, a gallery of Midjourney style codes and prompts with style descriptions in Chinese. That Midjourney does not allow programs to operate it is something the user said; its terms were not checked. Tried so far: this one case only.
 
-**从头连着看、连着听，查四样。** 见 [排片、字幕、修订与交付](finish.md) 的“连着看，连着听”。出过的事：五部成片一共重出了七次，每一次的毛病都是连着看才看得出的。用脚本量的几样里，只有相邻帧位移《万卡》做过。另外查到，所用编码助手的电脑操作功能，官方说明写的是看屏幕、截图、点按和输入，没有提到声音，所以让它打开播放器看片，顶不了连着看。试到：四样是从这七次重出里归纳的，切点条还没有现成的命令。
+### Review and delivery
 
-**复核只在六处送，报零不等于过关。** 见 [独立复核](audit.md) 的“什么时候送”和“它的局限”。出过的事：四部片子复核四个数全是零，以后又重出，时间里的毛病它查得少，没法连着看、连着听的要写进未核；《孤独者》的 24 份复核记录里，10 份是复查。最早的一次试审，拿的是《小公务员之死》的声音稿和粗分镜：顺序守住了，没读不该读的，没有原文的地方写了未核；它提的三处含糊已补，复述题单列在交接单上，未核怎么算，叙事层空栏怎么查。试到：画风停点的复核，六部照做过，和视觉主张那一条是同样的六部；“只在六处送”还没有哪一部照做过。
+**Font size, spacing and text layers have reference values; start a new film from them.** See the "Compositing the picture with text" section of [Timeline and delivery](finish.md). All were used on The Stranger and count as (observed): at 1080p, narration in a 53 px heavy Song typeface with an outline and a shadow close to the letters, and a visible gap of 34 px between chapter number and chapter title. For how to do the text layer, also look first at the compositing tools already in the project; that film left a compositing program and one subtitle revision to consult, which do not ship with the skill. Tried so far: the numbers come from this film only.
 
-### 流程和共用的东西
+**When re-listening, go by the seconds of the sound, not the frame numbers of the picture.** See the "Shortest path" section of [Re-listening without burning context](review.md). The source is The Stranger: its older line-by-line listening log and its full recording with a cue sheet can both be fed straight into re-listening; the frame numbers in the timeline include the opening titles and cannot be used as seconds of sound. Tried so far: only the old project of this one film.
 
-**没回答的事要有暂行办法。** 见技能主文件的停点。待定的一条里写三样：什么事，什么时候要用，现在按什么做。出处是前期的试做和《项链》《卖火柴的小女孩》的制作记录。试到：照做过几部没有统计。
+**Look for a fault at the earliest step where it exists.** See "Four things that run through all seven steps" in the main skill file, "Listen to the voice master once from start to end" in [Recording and assembling the voice master](voice.md), "Lock picture to the voice master" in [Scene design and storyboard](storyboard.md), "Test before batching" in [Still illustration](picture-stills.md), and "Three checks on the finished film" in [Timeline and delivery](finish.md).
 
-**个人设置和首次使用，问过的不再问。** 见 [首次使用](setup.md) 和技能主文件的“动手之前”。出过的事：六部片同时开工，每个会话各自问了一遍同样的两个问题，看图偏好记在哪、登录的平台许不许用。所以把使用者定过的事集中记一页，放在 `_shared/settings.md`，问一次就不再问；要登录的平台，第一次要用时问一次登录了没有，记下来。共用一个账号时先登记“正在用”，是推想出来防几部片同时翻一个账号的。试到：“正在用”那一栏没试过；首次使用的说明和“开工必答”五题是开源时新写的，还没有新使用者照着走过。
+What happened: the five delivered films were re-issued seven times in total, and every time the fault was one that shows only when the film is watched or heard in order. Four kinds came out of these: whether one voice stays steady, whether the picture has arrived when the words do, whether neighbouring shots connect, and motion and text. In Kong Yiji the narrator's voice drifted near and far, and 83 of 102 lines were changed after delivery; subtitles covered objects in 9 shots. In a Grove changed 19 places in its third version. In the Vanka film the hand posting the letter had its wrist turned over, and in The Human Chair a hand reached in from the top of the picture.
 
-**技能写到处都成立的，共用夹写只在这里成立的。** 换一个人、换一台机器也成立的进技能；跟着工具和机器走的数进 `_shared/tools.md`，技能里只留指向。各片的进度由 `status.py` 汇总，不手写：手写的总览停在半夜，没跟上各片。脚本的锁文件原来叫 `.lock`，六部片都记到它和“文件名只用小写字母、数字和连字符”打架，改成了 `lock`。
+At first all four were checked on the finished film. The user then asked whether problems of words and picture really have to wait for the finished film, when they ought to be found earlier. Going through them one by one: the voice is already settled in the voice master, words against picture and the joins between shots at picture lock, motion and text in the sample scene. Only two things exist in the finished film alone: whether it was put together as decided, and how the whole feels to watch. So each check moved to its own step.
 
-**规矩要和脚本对得上。** 文档和脚本逐项对过两次账，各查出三十多处，都已改，包括主链检查把已删事件算进去、连说按人加类型断开、定场图只查单字。试到：第一次只实做到粗分镜，后面几步只读了说明；第二次把全套命令实跑了一遍，后半段用的是假素材，录音脚本没有实跑。
+Tried so far: no film has yet been made with the checks in their new places.
 
-## 还没验过的
+**Cut strips are the only one of five checking methods that became a command.** See `sheet.py cuts`, used in "Lock picture to the voice master" in [Scene design and storyboard](storyboard.md). In December 2026 five methods were tried on two older films whose later corrections were already known, to see how many of those corrections each would have found:
 
-照实列在这里。标“早记”的，是规矩刚写下时记的，之后又做过几部片，没有逐条回头清点哪些已经用上；没清点之前按没验过看。
+| Method | Looked for in | Found |
+| --- | --- | --- |
+| Cut strips | In a Grove, 19 changed places | 7 |
+| Watching at normal speed, from screenshots | In a Grove, only the first 180 seconds, 7 changed places | 4, two of which the cut strips had missed, so 9 of the 19 together |
+| Loudness of neighbouring lines | Kong Yiji, 83 changed lines | 4 |
+| Timing by speech recognition | Both films | 0 |
+| Displacement from frame to frame | Both films | 0 |
 
-整条还没有哪一部照做过的：
+What kind each of the 19 changes was has not been checked one by one, so 7 of 19 is not a detection rate. Cut strips miss more than they find: after looking through them, the film still has to be watched. It was also found that the official description of the computer-use feature of the coding assistant in use mentions looking at the screen, taking screenshots, clicking and typing, and does not mention sound, so having it open a player to watch the film cannot stand in for a person watching it. Tried so far: only this look back at two films.
 
-- 问得少而准。
-- 复核只在六处送。
-- 挑定画风以后先查这种画材，记进 `cases.md`。
-- “正在用”的登记，防几部片同时翻一个账号。
-- [首次使用](setup.md) 的说明和“开工必答”五题，是开源时新写的，还没有新使用者照着走过。
-- 请没读过原著的人看或听，再复述。所有自评都是知道情节的人做的。
-- 参照具体的画（早记）。
-- 发散用图（早记）。
-- 自由镜（早记）。
-- 用户的眼睛那一页（早记）。
-- 联网找参照（早记）。
+**Tone, phrasing and stress marked line by line.** This is a trial result and has not become a rule. In December 2026, 12 lines from one scene of Kong Yiji were recorded on the locally run Qwen 1.7B in several ways, 24 takes each way (two per line). With only a tone instruction for each line, all 24 takes were read to the end. Marks for phrasing and stress did not help, and separating words with commas cut off the endings of 5 takes. The takes were heard and judged by the coding assistant itself; the user has not listened yet, so nothing was written into [Voice script](script.md).
 
-没有在一部完整的片子上用过的：
+**Audits are sent at only six points, and a report of zeros does not mean it passed.** See the "When to send" and "Its limits" sections of [Independent audit](audit.md). What happened: four films had all four counts at zero in the audit and were still re-issued afterwards. The audit catches few of the faults that unfold in time, so whatever could not be listened to in order or watched at normal speed must be written as unverified. Of the 24 audit records for The Misanthrope up to the sample scene, 10 were re-checks: that is where the extra back-and-forth was seen. It does not measure how many faults each way of sending would find, so sending at six points stays a convention. The earliest trial audit was on the voice script and rough board of The Death of a Government Clerk: it kept to the order, did not read what it should not read, and wrote "unverified" where there was no source text. The three unclear points it raised have been filled in: the retelling questions are listed separately on the handoff note, how unverified items are counted, and how to check empty cells in the narrative layer column. Tried so far: for the audit at the style gate, six films have followed it, the same six as for the visual thesis; no film has yet followed "sent at only six points".
 
-- 镜头表后加的四个新栏（早记）。
-- 镜头表分两遍填（早记）。
-- 人物的多套造型（早记）。
-- 用 `prep.py need` 反查备料（早记）。
-- 按母带锁镜的五步（早记）。
-- 轻的一档，没有另做一片来验（早记）。
-- 录音脚本，两次对账时都没有实跑（早记）。
-- 试声、小样、交片这几个停点的独立复核，最早试审时都没做（早记）。后来的片子留下了复核记录，没有按停点清点。
+### Process and shared pages
 
-只试过一点，还推不开的：
+**An unanswered question needs an interim arrangement.** See the gates in the main skill file. Write three things in a pending item: what it is, when it will be needed, and what the work goes by for now. The source is the early trials and the production notes of The Necklace and The Little Match Girl. Tried so far: no count of how many films have followed it.
 
-- 按表面写、拿出处当尺子：只有《万卡》四张，成批出图没验。
-- 和用户配合着出图：只有《万卡》蓝金一版。
-- 事实和感受两层：只试了人与人对视的场面。
-- 分层调度：只有 18 秒的样段，没有完整步态。
+**Personal settings and first use: what has been asked is not asked again.** See [First use](setup.md) and "Before you start" in the main skill file. What happened: six films started at the same time, and each session asked the same two questions separately: where viewing preferences are recorded, and whether platforms that need a login may be used. So what the user has decided is gathered on one page, in `_shared/settings.md`; ask once and do not ask again. For a platform that needs a login, ask once, the first time it is needed, whether the user is logged in, and record it. Registering "in use" first when sharing one account is an idea arrived at by reasoning, to keep several films from browsing one account at the same time. Tried so far: the "in use" column has not been tried; the explanation in First use and the questions in "Answer before starting" were newly written for the open-source release (five at first, six since the working language was added), and no new user has yet gone through them.
 
-没有现成的办法，或者没人做过的：
+**The skill holds what is true everywhere; the personal settings folder holds what is true only here.** What stays true for another person on another machine goes into the skill; numbers that depend on the tool and the machine go into `_shared/tools.md`, and the skill keeps only a pointer. Progress across films is collected by `status.py`, not written by hand: a handwritten overview stopped in the middle of the night and did not keep up with the films. The scripts' lock file used to be called `.lock`; all six films noted that it conflicted with "file names use only lowercase letters, digits and hyphens", so it was changed to `lock`.
 
-- 切点条没有现成的命令。
-- 用脚本量每句话实际从第几秒开始。
-- 用脚本量逐句的响度。
-- 逐句标语气、断句、重音，再交给配音引擎。打算先拿《孔乙己》一场戏对试，试过再决定写不写进声音稿。
-- 本机千问 1.7B 的说明写明接受自然语言的语气指令，断句和重音没有查到标记办法。引擎的接法见 [千问的接法](engine-qwen-mlx.md)。
+**Rules must match the scripts.** Documents and scripts have been reconciled item by item three times. The first two each turned up more than thirty mismatches, all since fixed, including the main chain check counting deleted events, runs of lines by one speaker being broken by person plus type, and the establishing-shot check looking only for single characters. Tried so far: the first time, the work was actually done only as far as the rough board, and for the later steps only the instructions were read; the second time, the full set of commands was actually run once, with dummy material for the second half, and the recording script was not actually run. The third came after the skill was put into English and an outside review by a second coding agent: that review found fifteen faults that had to be fixed before release, among them two columns with the same meaning silently overwriting each other and a language answer being read as the other language, and the reconciliation that followed the fixes changed about sixty places in the documents. None of these three passes replaces making a film with the skill.
 
-没找到依据，只有《万卡》那四张图的：
+## Not yet verified
 
-- 写实物尺寸能不能管住纹的粗细。
-- 写明笔触的数目，模型守不守。
+Listed here as it stands. Items marked "early note" were recorded when the rule had just been written. Several films have been made since, and nobody has gone back to count item by item which rules have already been used; until that count is done, treat them as not verified.
 
-查到了没有试的：
+No film has yet followed the whole rule:
 
-- 工具让调的话，比一比中、高两档质量。
-- 出平图，成片时统一叠一层纸纹。
-- 网上有人说带参考图反而起噪。
-- 网上有人说降噪会糊掉细边。
-- 印刷类的词能限色，不保证平。
+- Asking little and asking well.
+- Asking once for the user's own ideas before the adaptation plan and before the visual thesis.
+- Checking each kind of fault at the earliest step where it exists, and leaving three checks for the finished film.
+- Dividing prompt galleries into three kinds.
+- Sending audits at only six points.
+- Researching the medium first once the style is chosen, and recording it in `cases.md`.
+- Registering "in use", to keep several films from browsing one account at the same time.
+- The explanation in [First use](setup.md) and the six questions in "Answer before starting" were newly written for the open-source release; no new user has yet gone through them.
+- Asking people who have not read the source text to watch or listen, then retell. All self-assessments were made by people who know the plot.
+- Referring to specific pictures (early note).
+- Using images to diverge (early note).
+- Free shots (early note).
+- The eye page (early note).
+- Finding references online (early note).
 
-没有核过的：
+Not used on a complete film:
 
-- Midjourney 的条款是不是不许程序操作。
-- 事实多半只说明规矩的目的，定不了具体的做法和数，这一层没有逐条改完。
+- The four columns added to the shot list later (early note).
+- Filling in the shot list in two passes (early note).
+- Several looks for one character (early note).
+- Using `prep.py need` to look up which assets are needed (early note).
+- The steps for locking picture to the voice master (early note).
+- The light track; no other film was made to verify it (early note).
+- The recording script, which was not actually run in either reconciliation (early note).
+- Independent audits at the voice audition, sample scene and delivery gates; none were done in the earliest trial audit (early note). Later films left audit records, but these have not been counted by gate.
+
+Tried only a little, and not yet extendable:
+
+- Writing by surface, and using the style sources as the ruler: only four images from the Vanka film; not verified for batch generation.
+- Making images together with the user: only the blue-and-gold version of the Vanka film.
+- The two layers of fact and feeling: tried only on scenes where people look at one another.
+- Staging in layers: only an 18-second sample clip, with no complete walk.
+- Cut strips: only a look back at one older film.
+- Marking tone, phrasing and stress line by line: one trial on Kong Yiji, judged by the coding assistant; the user has not listened yet.
+
+No ready-made method, or nobody has done it:
+
+- Measuring by script the second at which each line actually starts: tried once by speech recognition, found nothing, no command made.
+- Measuring the loudness of each line by script: tried once, found little, no command made.
+- The documentation for the locally run Qwen 1.7B states that it accepts tone instructions in natural language; no way of marking phrasing or stress was found. For how to connect the engine, see [Engine: Qwen3-TTS](engine-qwen-mlx.md).
+
+No basis found; only those four images from the Vanka film:
+
+- Whether writing the real-world size of an object can control how coarse the pattern is.
+- Whether the model keeps to a stated number of brushstrokes.
+
+Found but not tried:
+
+- If the tool lets you adjust it, comparing medium and high quality.
+- Generating flat images and overlaying one uniform paper grain on the finished film.
+- Some people online say that attaching reference images actually causes noise.
+- Some people online say that denoising blurs away fine edges.
+- Printmaking words can limit the colours but do not guarantee flatness.
+
+Not checked:
+
+- Whether Midjourney's terms really forbid operation by a program.
+- In most cases a fact explains only the purpose of a rule and cannot settle the specific practice or number; that layer has not been fully revised item by item.

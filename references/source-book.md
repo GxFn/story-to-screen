@@ -1,143 +1,160 @@
-# 读书拆解与改编方案
+# Reading the book and writing the adaptation plan
 
-这一份管来料是书或现成文稿的情形。来料是用户自己的故事梗概时，事件表照做，“原文”指他写下的那一份。
+This file covers source material that is a book or a finished manuscript. When the source material is the user's own story outline, still build the event table; "the source text" then means what the user wrote down.
 
-- **依的事实**：原文是唯一的事实来源（事实 4），人靠因果记住故事（事实 2），屏幕上只有看得见、听得见的（事实 3），不给锚就落在最常见的样子上（事实 6），观众只过一遍（事实 1），改得越晚越贵（事实 8）。
-- **做成什么**：事件表、底卡、改编方案，都放 `work/adapt/`。只写字，不画不录。
-- **怎样算做完**：用户认可改编方案。
+- **Facts it rests on**: the source text is the only source of facts (Fact 4); people remember a story by cause and effect (Fact 2); the screen holds only what can be seen and heard (Fact 3); without an anchor, the result falls to the most common look (Fact 6); the audience goes through it only once (Fact 1); the later a change, the more it costs (Fact 8).
+- **What it produces**: the event table, the core card and the adaptation plan, all in `work/adapt/`. Writing only: no drawing, no recording.
+- **Done when**: the main chain holds when read aloud as "because … so …", the plan has been audited, and the user approves it.
 
-## 读两遍，再动手拆
+## Read twice before breaking it down
 
-**因为**原文是唯一的事实来源（事实 4）。摘要最容易错在事件和人物状态上，错了读起来照样顺。
+**Because** the source text is the only source of facts (Fact 4). Summaries go wrong most easily on events and on the state people are in, and a wrong summary still reads smoothly.
 
-**所以**
+**So**
 
-- 确认版本、卷章、叙述人、时态、目标观众和用户要的改编范围。按章提取，PDF 扫描页先抽查识别质量。页码不可靠就用章名和情节定位。原书、摘录、改写稿各自保存。
-- 原著和译本的版权分开查，原著过了保护期不等于译本可用。台词据原文自己转述或重译，不对着中译本改字。
-- 第一遍顺读，按事件填事件表。第二遍从结尾倒查：结局用到的每个人、每件东西、每句话，第一次出现在哪里，查出的伏笔补进表。
-- 三种信息分开记：原著指得出的事，叙述者当时的感觉，画面的选择。事件表只记前两种。画面的选择这时记在底卡或场景单里，建了设定表以后记进设定，都不进事件表。例：“朋友们在对面坐下”是事，“我觉得他们是来审判我的”是感觉，两盏白灯和背影居中是画面选择。
-- 法庭、争吵、转述这类场合，写明每个推断是谁说的。“他没有哭”和“他不爱母亲”分开记。动机和因果要指得出原文；找不到依据的心理分析单列，写待核。
+- Confirm the edition, the volumes and chapters, the narrator, the tense, the target audience, and the scope of adaptation the user wants. Extract chapter by chapter; for scanned PDF pages, spot-check the recognition quality first. If page numbers are unreliable, locate by chapter title and plot. Save the original book, the excerpts and the rewritten text separately.
+- Check the copyright of the original work and of the translation separately: an original out of copyright does not mean the translation may be used. Write the lines from the source text itself, paraphrasing or retranslating it yourself; do not take an existing Chinese translation and change words in it.
+- On the first reading, go straight through and fill in the event table event by event. On the second, check backwards from the ending: for every person, object and sentence the ending uses, find where it first appears, and add the setups you find to the table.
+- Record three kinds of information separately: things the source text can be shown to say, what the narrator felt at the time, and choices made for the picture. The event table records only the first two. For now, record picture choices in the core card or the scene sheet; once the design tables exist, record them there. They never go in the event table. Example: "the friends sat down opposite" is a fact, "I felt they had come to judge me" is a feeling, and two white lamps with a centred back view are picture choices.
+- For courtrooms, quarrels and second-hand accounts, write down who makes each inference. Record "he did not cry" and "he did not love his mother" separately. Motives and causes must point to a place in the source text. List psychological analysis with no such basis separately, marked "to be checked".
 
-**验**
+**Check**
 
-- 核对的问题问到具体：是谁先提出开棺，是谁觉得自己在受审，钱是多少。笼统问“准不准”查不出局部的错。
-- 叙述者没有说出他当时不可能知道的事。
+- Ask specific questions when checking: who first suggested opening the coffin, who felt he was on trial, how much money it was. A vague "is this accurate?" will not find local errors.
+- The narrator never says something he could not have known at the time.
 
-## 事件表：找出一条讲得通的主链
+## Event table: find one main chain that holds
 
-**因为**人靠因果记住故事，不靠先后（事实 2）；观众只过一遍（事实 1），时长留给要紧的事。
+**Because** people remember a story by cause and effect, not by order (Fact 2); and because the audience goes through it only once (Fact 1), so running time goes to what matters.
 
-**所以**长篇先做事件表，再定只讲哪一条主链。短篇最容易丢语气，先做底卡里的语气和母题。`events.csv` 一行一个事件，表头固定：
+**So** for a long work, build the event table first, then decide which single main chain to tell. A short work loses its tone most easily, so do the tone and motifs in the core card first. `events.csv` has one event per row, with a fixed header:
 
-`号,章,原书位置,事件,类别,选择,另一条路,前因,后果,主链,处理,删后损失,叙述者判断,备注`
+`No,Chapter,Source location,Event,Category,Choice,Road not taken,Cause,Effect,Main chain,Handling,Loss if cut,Narrator's judgment,Notes`
+(Chinese headers are accepted too)
 
-- **主链**填是或否，只问：拿掉它，后面塌不塌？
-- **前因、后果**填别的事件号，两头都填：7 的后果写了 9，9 的前因也要有 7。先后相邻不算原因；补叙的事按发生的时候找前因，不按读到的位置。只能用“然后”接上的地方，补出原因，或者删。补的是“事情怎样接上”，而且要原文有据；原著故意不给原因的地方不补，“他为什么”留白。
-- **类别**填核心或填充，只问：人物在这里是否面对两条以上的路？
-- 核心事件写出他选了什么、放弃了哪条路。原文没写他想过别的路时，**另一条路**只写客观上还能怎样，如信还留在手里，备注里注明这不是他的念头。不替人物编犹豫。
-- **处理**填留、并、概述、删。时长给选择和代价，过程用一句概述。反复发生的事只演一次。
-- 能不能删，看主链和**删后损失**，不看类别。主链上的不能填删，填充也一样，如结尾一场不由他选的梦。每删一个都写删后损失：填充删了不伤逻辑，却会让作品变薄。会改变观众怎样看这个人的小停顿，留下。
-- 核心事件要删，先把它的主链改成否，再和增加、换序的核心事件一起单列进改编方案，由用户定。
+- **Main chain** is `yes` or `no`. Ask only: if you take it out, does what follows collapse?
+- **Cause** and **Effect** hold the numbers of other events, filled in at both ends: if the effect of 7 lists 9, the cause of 9 must list 7. Being next to each other in time is not a cause. For events told later in flashback, look for the cause by when they happened, not by where you read them. Where two events can only be joined by "and then", supply the cause or cut. What you supply is "how one thing leads to the next", and it must have a basis in the source text. Where the original deliberately gives no reason, do not supply one: leave "why did he" blank.
+- **Category** is `core` or `filler`. Ask only: does the character face two or more roads here?
+- For a core event, write what the character chose and which road was given up. When the source text does not say the character thought of another road, **Road not taken** states only what was objectively still possible, such as the letter still being in hand, and Notes says that this was not the character's own thought. Do not invent hesitation for a character.
+- **Handling** is `keep`, `merge`, `summarize` or `cut`. Give running time to choices and their cost; cover process in one summarizing sentence. Play a repeated event only once.
+- Whether something can be cut depends on the main chain and **Loss if cut**, not on the category. Nothing on the main chain may be marked `cut`, filler included, such as a dream at the end that the character does not choose. Write the loss for every event you cut: cutting filler does not hurt the logic, but it makes the work thinner. Keep the small pauses that change how the audience sees the person.
+- To cut a core event, first change its Main chain to `no`, then list it separately in the adaptation plan, together with any core events added or reordered, for the user to decide.
 
-**验**
+**Check**
 
-- 只看主链，能用“因为……所以……”“可是……”从头念到尾。
-- 每个关键选择，观众看得见另一条路。
+- Reading only the main chain, you can go from start to end using "because … so …" and "but …".
+- At every key choice, the audience can see the other road.
 
-## 底卡：这本书靠什么立住
+## Core card: what makes this book stand
 
-**因为**没有具体的锚就落在最常见的样子上（事实 6）：只追情节，名著会缩成一条新闻。屏幕上又只有看得见听得见的（事实 3），原文的断言搬不过去。
+**Because** without a concrete anchor the result falls to the most common look (Fact 6): follow only the plot, and a classic shrinks to a news item. The screen also holds only what can be seen and heard (Fact 3), so the assertions in the source text cannot be carried over as they are.
 
-**所以** `core.md` 写一页，分三组，后面每一步都拿它对照。
+**So** `core.md` is one page in three groups, and every later step is checked against it.
 
-**这本书是什么**
+**What this book is**
 
-- **一句话故事。** 叙述者是谁，站在什么时候讲，当时知道多少。
-- **决定命运的动作。** 圈出全书那一个看得见、做了就回不了头的动作。后面的场次、看法清单和试装都先围着它做。例：《项链》里她写信说搭扣坏了，没有说项链丢了。
-- **主控思想。** 一句因果判断：人物做了什么，得失了什么。只供内部对照，不进任何台词。
-- **原著不回答的问题。** 这个空白必须留在片里，不替作者解释。
+- **The story in one sentence.** Who the narrator is, at what point in time they tell it, and how much they knew then.
+- **The action that decides the fate.** Mark the one action in the whole book that can be seen and cannot be undone. The later scenes, lists of options and fit tests are all built around it first. Example: in The Necklace, she writes to say the clasp is broken; she does not say the necklace is lost.
+- **Controlling idea.** One cause-and-effect judgment: what the character did, and what was gained or lost as a result. For internal checking only; it goes into no line.
+- **The question the original does not answer.** This blank must stay in the film. Do not explain it on the author's behalf.
 
-**它会怎样被讲坏**
+**How it could be told badly**
 
-- **容易被讲成什么。** 道德训诫、段子、病例报告、励志故事。写下本片怎样避开。
-- **没有声音的人。** 受害者、仆人、被殖民者在事件里站在哪里。别让强光、命运或一句旁白替人物担下全部因果。
-- **画面约束。** 全片不许画的东西，逐条写：反转前不露破绽，不虚构原文没写的细节，不把旁人画成恶人。它们落到镜头表的禁项和验收表。
+- **What it easily turns into.** A moral lesson, a joke, a case report, an inspirational story. Write how this film avoids it.
+- **People without a voice.** Where the victims, servants and colonised people stand in the events. Do not let harsh light, fate or one line from the narrator carry all of the cause and effect on the characters' behalf.
+- **Picture constraints.** What must not be drawn anywhere in the film, item by item: give nothing away before the reversal, do not invent details the source text does not state, do not draw the other people as villains. These go into the exclusions in the shot list and into the acceptance checklist.
 
-**靠什么搬过去**
+**What carries it across**
 
-- **语气规则。** 把原文的声音写成能照做的规则：句子多长，用不用连接词和情绪词，在哪里停。再列出禁用写法。
-- **等价物。** 原文靠断言完成的逐条列出，如形容词、内心独白、叙述者评论，每条找一个替代：画面里的证据、道具、旁人的反应、一次停顿、一句自述。气质和氛围搬不动，只能另找。
-- **母题。** 选一两个看得见的物或状态。每个至少出现三次（约定）：埋下、变化、兑现。先定兑现，再倒着埋。没有兑现的显眼道具删掉。
-- **必须保留的原句**及位置，自己译。
-- **人物去留。** 只留改变主角处境的人（事实 1）。其余并掉，或只给身份不给名字。
+- **Tone rules.** Turn the voice of the source text into rules that can be followed: how long the sentences are, whether connectives and emotion words are used, where it pauses. Then list the ways of writing that are forbidden.
+- **Equivalents.** List, item by item, what the source text achieves by assertion, such as adjectives, inner monologue and narrator's comments, and find a substitute for each: evidence in the picture, a prop, another person's reaction, a pause, a line of narration. Mood and atmosphere cannot be moved across; something else has to be found for them.
+- **Motifs.** Choose one or two visible objects or states. Each appears at least three times (convention): plant, change, payoff. Decide the payoff first, then plant backwards from it. Cut any conspicuous prop that has no payoff.
+- **Sentences that must be kept**, with their locations, in your own translation.
+- **Which characters stay.** Keep only those who change the main character's situation (Fact 1). Merge the rest, or give them a role but no name.
 
-例：《局外人》只拍外部，默尔索像病例；让旁白解释动机，又成了辩护。所以保留第一人称，但他只报告看见的、做的、感到的，不解释。第二部他看清自己，不能压成尾声。观众要看到他爱母亲，也看到他没照旁人期待的那样哀悼。守灵的杯子先是小动作，庭上放大成一层记忆，借同一只红碟提示是谁在重新解读，别让观众以为检方真的出示了它。《项链》的反转让人回头重看全部情节，最容易丢的是十年劳作的分量，和她谈起那十年时的骄傲。别的书找自己的对应物。
+Example: film only the outside of The Stranger and Meursault looks like a medical case; let a narrator explain his motives and it becomes a defence. So keep the first person, but have him report only what he sees, does and feels, without explaining. In part two he comes to see himself clearly, and that cannot be compressed into an epilogue. The audience must see that he loved his mother, and also that he did not mourn in the way others expected. The cup at the wake is at first a small action; in court it is enlarged into a layer of memory, and the same red saucer hints at who is reinterpreting it. Do not let the audience think the prosecution actually produced it as an exhibit. The reversal in The Necklace makes people look back over the whole plot; what is most easily lost is the weight of the ten years of labour, and her pride when she speaks of those ten years. For other books, find their own counterparts.
 
-**验**
+**Check**
 
-- 没有哪句话说出主控思想或道德教训，没有替原著回答它故意不答的问题（事实 6）。
-- 删掉内心戏以后，结局仍然可信。代价是演出来的，不是旁白告知的（事实 3）。
-- 每个母题有埋、有变、有收。有反转的作品，伏笔公平，没有提前泄底（事实 1）。
+- No line states the controlling idea or a moral, and none answers for the original a question it deliberately leaves unanswered (Fact 6).
+- With the inner life removed, the ending is still believable. The cost is acted out, not announced by the narrator (Fact 3).
+- Every motif is planted, changes and pays off. In a work with a reversal, the setups are fair and nothing is given away early (Fact 1).
 
-## 三分钟以内，只用一张节拍表
+## Three minutes or less: one beat sheet only
 
-**因为**分几张表是为了查字、镜、料的牵连（事实 8），片子短，一张就看得全。
+**Because** the separate tables exist to trace how words, shots and assets affect one another (Fact 8), and when the film is short, one table shows it all.
 
-**所以**童话、一章、一场戏，三分钟以内、十来拍以内、一个人配音（约定），不建事件表、场次表和镜头表。超过其中一条，回到完整的几张表。`work/adapt/beats.md` 依次写：
+**So** for a fairy tale, one chapter or one scene, three minutes or less, about ten beats or fewer, with one person voicing it (convention), do not build an event table, a scene list or a shot list. If it goes over any one of these limits, return to the full set of tables. `work/adapt/beats.md` contains, in order:
 
-1. 一句话说清片长、拍数和这一版靠什么立住。
-2. 底卡缩成几行，决定命运的动作、语气规则和结尾停在哪里不能省。结局立场照样先请用户定：走轻档也写一页 `plan.md`，只写下面“改编方案”里要他定的几项和五个复述题。
-3. 一张表，一行一拍：`拍｜片内时间｜原文位置｜旁白｜画面｜变化的那一层`
-   - **片内时间**写起止和秒数，如 `00:17–00:27　10 秒`。
-   - **旁白**一拍可以有几句，句子按全片顺序编号，一句就是一条字幕，写法照 [声音稿](script.md) 的“写给耳朵”。
-   - 最后一栏只在同一张底图上有东西开合时填，如火光里出现什么、灭了以后剩下什么。
-4. 按拍列出要备的人、地方和东西，写明各在第几拍第一次出现。
-5. 三段：对过的原文（哪个版本，哪几处照原文，哪几处是画面选择），画面和字幕的规矩，全片的禁项。
+1. One sentence giving the running time, the number of beats, and what makes this version stand.
+2. The core card reduced to a few lines. The action that decides the fate, the tone rules and where the ending stops cannot be left out. The position the ending takes is still decided by the user first: on the light track, also write a one-page `plan.md`, containing only the items the user must decide from "Adaptation plan" below and the five retelling questions.
+3. One table, one beat per row: `Beat｜Time in film｜Source location｜Narration｜Picture｜Layer that changes`
+   - **Time in film** gives start, end and number of seconds, such as `00:17–00:27　10 s`.
+   - **Narration** is what is spoken in this beat, and may be several sentences. Number the sentences in order through the whole film; one sentence is one subtitle. Write them as described in the "Write for the ear" section of [Voice script](script.md).
+   - Fill in the last column only when something appears or disappears on the same base image, such as what shows up in the firelight and what is left after it goes out.
+4. The people, places and objects to prepare, listed by beat, with the beat where each first appears.
+5. Three paragraphs: the source text you checked against (which edition, which places follow the source text, which are picture choices); the rules for picture and subtitles; the exclusions for the whole film.
 
-例：《卖火柴的小女孩》82 秒八拍，其中一行：
+Example: a fairy tale told in eight beats and under a minute and a half. One row of it:
 
 ```text
-03 第一根 · 火炉｜00:17–00:27　10 秒｜第 1 页第 4 段后半｜她擦亮一根火柴，眼前多了个大铁炉。她刚把脚伸过去，火就灭了。｜她对着墙，手指拢着一根火柴。光收尽后，脚还伸在那儿。｜炉门里的炭红起来，她笑了，伸出脚。
+03 First match · the stove｜00:17–00:27　10 s｜Page 1, second half of paragraph 4｜She struck a match, and a big iron stove appeared before her. She had just stretched out her feet when the flame went out.｜She faces the wall, fingers cupped around a match. After the light is gone, her feet are still stretched out there.｜The coals inside the stove door glow red; she smiles and stretches out her feet.
 ```
 
-后面的设计和独立复核，凡是要那几张表和备料清单的地方，都拿节拍表和表下的备料代替，沿用拍号和句号。人物、场所各画一张设定图，最难一拍照做看法清单，见 [设定、画风与画稿单](picture-stills.md) 和 [每场设计与分镜](storyboard.md)。先出无声字幕版，录音回来再按停顿重排时间。
+In the later design work and the independent audit, wherever those tables and the asset list are called for, use the beat sheet and the preparation list below it instead, keeping the beat numbers and line numbers. Draw one design image for each person and place, and still make a list of options for the hardest beat; see [Still illustration](picture-stills.md) and [Scene design and storyboard](storyboard.md). Make a silent version with subtitles first; when the recording comes back, re-time it by the pauses.
 
-**验**：没有镜头表，`prep.py check` 和 `need` 用不上，自洽靠自己逐拍核。
+**Check**: `prep.py` does not read the beat sheet. Without the other tables `check` has nothing to look at, so its zero errors mean nothing, and `need` stops because there is no shot list. Check consistency yourself, beat by beat.
 
-## 改编方案：请用户定的一页
+## Adaptation plan: the one page the user decides
 
-**因为**越晚改越贵（事实 8），口味和方向只有用户能定（前提）。
+**Because** the later a change, the more it costs (Fact 8), and only the user can decide taste and direction (the Premise).
 
-**所以** `plan.md` 写这些，停在目标这一层，不展开细节：
+**Before writing, ask the user once for ideas of their own.** Ideas about the story are the user's alone (the Premise): changing the ending, having someone else tell it, adding a scene the original does not have, dropping a line of the story. If one comes up after the plan is approved, the voice script and the storyboard have to be rewritten (Fact 8). So ask once, after the two readings and the core card and before writing `plan.md`. Ask everything together and do not press:
 
-1. 片长和预算。`python3 -B "$S/scripts/prep.py" -p "$P" budget --minutes 9` 给句数、镜数、场数的起点。其中自述和对白七三开（经验值），取自一部第一人称的成片；有信、日记、第三人称旁白这些层的，句量按实读另估。
-2. 一句串起全片的冲突。谁在讲，站在什么时候讲。
-3. 分几场，每场一句。重场在哪里，最安静的地方在哪里。
-4. 前 30 秒给观众什么。结尾停在哪个画面。首尾靠什么呼应。
-5. 贯穿全片的物件，各自的埋、变、收落在哪三处；多于三次的，其余照记。
-6. 结局立场：照原著，还是改写。必须在这里定，不留到出图后。
-7. 相对原著的改动，只列动了核心事件或意义的。
-8. 五个复述题（约定）：观众看完应当答得出什么。试片就用这五题。
-9. 去处：自己和朋友看，还是公开发。它定了版权要查到多严，也定了在世作者的画能用到哪一步，见 [设定、画风与画稿单](picture-stills.md)。公用设置里有默认的，直接列为已定，不再请用户选；没有的才请他定，他没定的按公开发做。
+- What do you most want people to remember from this story?
+- Is there anything you want to change: the ending, who tells it, a scene added, a line of the story taken out?
+- Is there a sentence or a scene that must stay?
 
-要用户选的几项（片长、结局立场、相对原著的改动、去处）默认各写三样（设置项：请示写法）：建议，定了要做什么，以后想改的代价。复述题和已经定下的事直接列，不必写三样。用户认可的记 `--decision`，没回答的记 `--open`。
+If the user says there is nothing, or says to follow your recommendation, go on from the core card and record that with `--decision`. If they do have ideas, write them down in their own words and do not enlarge on them; which scene each one lands in goes into item 7 below. If an idea changes a core event, handle it as described in "Treat a what-if adaptation as a different film" at the end of this file.
 
-**验**：没读过的人看完，能说出谁、选了什么、付出什么，还能说出一个仍想追问的问题。
+**So** `plan.md` contains the following, staying at the level of goals and not going into detail:
 
-## 交出去之前自己查一遍
+1. Running time and budget. `python3 -B "$S/scripts/prep.py" -p "$P" budget --minutes 9` gives a starting point for the number of lines, shots and scenes. Its lines and shots per minute come from one film of 9 min 20 s (observed). It splits narration and dialogue 70/30 (observed), taken from one first-person film in Chinese. For a film in English it also says that its line-length figures have not been tested by reading aloud. For works with layers such as letters, diaries or a third-person narrator, estimate the amount of lines separately from an actual read-aloud.
+2. The conflict that runs through the whole film, in one sentence. Who is telling it, and at what point in time.
+3. How many scenes, with one sentence each. Where the major scenes are, and where the quietest place is.
+4. What the first 30 seconds give the audience. Which picture the ending stops on. What makes the opening and the ending echo each other.
+5. The objects that run through the whole film, and the three places where each is planted, changes and pays off. If there are more than three, still record the rest.
+6. The position the ending takes: follow the original, or rewrite it. This must be decided here, not left until after images are made.
+7. Changes from the original, listing only those that touch core events or meaning. The ideas the user gave before writing go here in their own words, each with the scene it lands in; for any that was not used, write why.
+8. Five retelling questions (convention): what the audience should be able to answer after watching. The test screening uses these five.
+9. Release scope: private (self and friends) or public. It sets how strictly copyright must be checked, and how far the work of living artists may be used; see [Still illustration](picture-stills.md). If the shared settings hold a default, list it as already decided and do not ask the user to choose again. Ask only when there is none; if the user has not decided, work as for public release.
 
-把各节的“验”过一遍。有事件表的再跑；走轻档的没有这张表，逐拍自己核：
+By default, for each item the user must choose (running time, position of the ending, changes from the original, release scope), write three things (setting: Decision format): your recommendation, what has to be done once it is decided, and what it costs to change later. List the retelling questions and anything already decided directly, without the three things. Record what the user approves with `--decision`, and what the user has not answered with `--open`.
+
+**Check**: someone who has not read the book can say, after reading the plan, who it is about, what they choose and what it costs them, and can also name one question they still want to ask.
+
+## Check it yourself before handing over
+
+Go through the "Check" of every section. If there is an event table, also run the command below; the light track has no such table, so check beat by beat yourself:
 
 ```sh
 python3 -B "$S/scripts/prep.py" -p "$P" check
 ```
 
-`check` 只查表里填的东西是否自洽：主链有没有断、前因后果有没有只填一头、核心事件有没有被删、删了有没有写损失。其中只填一头、主链断开、核心事件被删是提醒，不拦；删了主链上的事件、删了没写损失才报错。主链它只查连不连得上，方向对不对靠上面念的那一遍。意义对不对靠各节的“验”和用户的判断。方法的出处见 [方法依据](basis.md)，只在用户问为什么这样做时打开。
+What to write in each column is set out in "Event table" above. The command compares what you filled in; it does not read the book.
 
-## IF 改编当成另一部片
+- **What the script reports as errors**: a missing or duplicated column; a missing or repeated event number; a value other than the fixed ones in Category, Main chain or Handling; a Cause or Effect that points to an event that does not exist or to the event itself; an event on the main chain marked `cut`; a cut with no Loss if cut. Once the scene list exists, also a main chain event marked `keep` or `merge` that is in no scene.
+- **What it reports as warnings, which do not block**: a link filled in at only one end; a main chain event with no Cause or no Effect (the first and the last are exempt); a main chain that cannot be followed through its links; a core event with no Choice or no Road not taken; a core event that has been cut.
+- **What a person has to look at**: whether each link runs in the right direction, whether the cause is really the cause, whether the category is right. This rests on the read-through described above, on the "Check" of each section, and on the user's judgment.
 
-**因为**推演不是原著事实（事实 4），观众又不能回看（事实 1）。
+The summary at the end names the tables as `Checked` (at least one row was read), `Empty` (a header and no rows), `Unreadable` or `Not created`. Only those under `Checked` were looked at, so read that line before trusting a zero.
 
-**所以**标出分叉点，分别推演后果，不写成原著事实。分叉前的句子、底图和镜号两版完全相同。假设线从第一镜起常驻“IF 假设”标识到片尾，标识是假设版自己的字层，单独成片发布。假设版另开一个工程目录，共用段的句号和镜号照抄。
+For where the method comes from, see [Basis for the method](basis.md); open it only when the user asks why it is done this way.
 
-**验**：只属于原著线的东西，假设线没有调用。
+## Treat a what-if adaptation as a different film
+
+**Because** speculation is not a fact of the original (Fact 4), and the audience cannot look back (Fact 1).
+
+**So** mark the point where the story branches, work out the consequences of each branch separately, and do not write them as facts of the original. Before the branch, the lines, base images and shot numbers are identical in both versions. From its first shot to the end of the film, the hypothetical line permanently shows an "IF hypothesis" label; the label is a text layer belonging to the hypothetical version, which is released as a separate film. Give the hypothetical version its own project folder, and copy the line numbers and shot numbers of the shared part exactly.
+
+**Check**: the hypothetical line uses nothing that belongs only to the original line.

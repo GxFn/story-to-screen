@@ -1,17 +1,19 @@
-# 语言：英文
+# Language: English
 
-成片语言是设置项（设置项：成片语言）。这一份是语言为英文时读的，和 [声音稿](script.md)、[录音与合稿](voice.md)、[排片、字幕、修订与交付](finish.md) 一起用。
+The film language is a setting (setting: Film language). Read this file when the language is English, together with [Voice script](script.md), [Recording and assembling the voice master](voice.md) and [Timeline and delivery](finish.md).
 
-**这一份是空架子。** 这套技能做完的片子都是中文的，没有哪一部英文片照它做过。下面只写得出脚本现在怎样算，和哪些地方要自己试。做第一部英文片时，把试出来的添到这里和个人设置的 `tools.md`。
+**This file is an empty frame.** Every film made with this skill so far is in Chinese; no English film has been made with it. All that can be written below is what the scripts do today and which parts you have to test yourself. When you make the first English film, add what you find out here and to `tools.md` in personal settings.
 
-## 脚本现在怎样算
+## What the scripts do today
 
-- 成片语言是 `en` 时，`prep.py` 按词数句子的长度。默认每句上限 24 词，估时按每秒 2.5 词。这两个数是起点（约定），没有实读验过；试音以后用 `check --max-chars` 和 `--chars-per-sec` 改。
-- `record.py` 把语言名换成 `english` 交给引擎，没有实录过。
-- 各张表的栏名是中文的，脚本认的就是这些栏名，现在换不了。表里的内容用英文写。
+- When the film language is `en`, `prep.py` measures line length in words. By default `budget` suggests 10–18 words per line, the limit is 24 words, and time is estimated at 2.5 words per second. These three figures are starting points (convention) and have not been tested by reading aloud, which `budget` also says; after a test recording, change them with `check --max-chars` and `--chars-per-sec`.
+- Words are counted by spaces and punctuation: contractions and hyphenated words count as one, and so do words with accented letters, such as `Naïve` or `café`.
+- The lines-per-minute and shots-per-minute defaults, and the 70/30 split between narration and dialogue, come from one first-person film in Chinese. They are not English figures either.
+- `record.py` passes the language name to the engine as `english`. This has not been tested with an actual recording.
+- Column names, JSON keys and fixed values are accepted in English, and the scripts print in English. The English forms were checked against test tables only; no film has been planned with them.
 
-## 要自己试的
+## What you have to test yourself
 
-- 写给耳朵：[声音稿](script.md) 里换了语言也成立的规矩照做（一句只说一件事，先说人再说事，给动作留停顿）。英文口语里哪些书面词要换、一句多长听着不累，没有试过。
-- 录音：哪些词引擎会读错、怎样改，没有试过。
-- 字幕：一行放多少个词、用什么字体和字号，没有试过。[中文](lang-zh.md) 那一份的字号是按汉字定的，不能照搬。
+- Writing for the ear: follow the rules in [Voice script](script.md) that stand in any language (one line says one thing, name the person before what happens, leave pauses for action). Which written words need replacing in spoken English, and how long a line can be before it tires the listener, have not been tested.
+- Recording: which words the engine misreads, and how to correct them, have not been tested.
+- Subtitles: how many words go on a line, and which typeface and size to use, have not been tested. The type size in [Chinese](lang-zh.md) was set for Chinese characters and cannot be carried over.

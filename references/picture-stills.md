@@ -1,327 +1,347 @@
-# 设定、画风与画稿单
+# Design, style and image briefs
 
-- **依的事实**：不给具体的锚，就落在最常见的样子上（事实 6）；模型不记得上一张（事实 5）；原文是唯一的事实来源（事实 4）；改得越晚越贵（事实 8）；做的人看不见自己省掉的步骤（事实 9）。另有前提：口味和方向只有用户能定。
-- **做成什么**：只属于这本书的画法，一本设定册，一段走通的小样。设定都放 `work/design/`。
-- **怎样算做完**：清单上的都建了行，入画的都有采用图（全片不入画的道具不用出图）；画风、小样、全片开工，用户各点过头。
+- **Facts this rests on**: without a specific anchor, the result lands on the most common look (Fact 6); the model does not remember the previous image (Fact 5); the source text is the only source of facts (Fact 4); the later a change, the more it costs (Fact 8); whoever does the work cannot see the steps they skipped (Fact 9). There is also the Premise: only the user can decide taste and direction.
+- **What you produce**: a way of drawing that belongs to this book alone, one design bible, and one sample scene that runs all the way through. All design files go in `work/design/`.
+- **Done when**: everything on the asset list has a row, and everything that appears in the picture has an approved image (props that never appear on screen anywhere in the film need no image); the style and the sample scene have each been audited; the sample scene has been watched and heard at normal speed, its motion and on-screen text checked; the user has said yes separately to the style, the sample scene and the full production go-ahead.
 
-镜定料，料定图（事实 8），所以粗分镜排完、`prep.py need` 出了备料清单再做这一步；走轻档的，拿节拍表和表下列的备料代替。清单上有的才建，出现最多的先做。先定画法，把画法收住，再建设定，然后才成批出图；这一份照这个先后排。
+Shots decide the assets, and assets decide the images (Fact 8), so start this step only after the rough board is laid out and `prep.py need` has produced the asset list. On the light track, use the beat sheet and the assets listed under it instead. Build only what is on the list, and start with what appears most often. Settle the way of drawing first and hold it, then build the design bible, and only then generate images in batches. This file follows that order.
 
-这一步有守有放。人物、空间、物件状态和原著事实要守，一张都不能走样（事实 5、4）。画风、各层的画法、最难一镜、自由镜要放，一次出几种差别大的给用户挑（事实 6）。两头别混：该守的地方不发散，该放的地方不求稳。
+This step has things to hold and things to let go. People, spaces, object states and facts from the source text must be held; not one image may drift from them (Facts 5 and 4). The style, the way each layer is drawn, the hardest shot and the free shots should be let go: produce several widely different options at a time for the user to choose from (Fact 6). Do not mix the two. Do not diverge where you should hold, and do not play safe where you should let go.
 
-## 离开最常见的样子
+## Move away from the most common look
 
-不给具体的锚，就落到最常见的样子（事实 6）。主张和参照是锚，比较稿验它起没起作用。
+Without a specific anchor, the result lands on the most common look (Fact 6). The visual thesis and the references are the anchors; the comparison drafts test whether they worked.
 
-### 先写一句视觉主张
+### Write one sentence of visual thesis first
 
-回答一个问题：这本书的画为什么非这样画不可。从底卡里推：谁在看，用什么语气讲，母题是什么，哪里留白。写成一句话，后面跟三个“所以”，放 `work/design/look.md`。
+**Before writing, ask the user once what they see in their head.** Ideas about how the film looks are the user's alone (the Premise): a picture they already have in mind, a line they want remembered, what the whole film should feel like. On the films made so far, the user's corrections fell mostly on the first impression and on "what kind of person this is" (observed); asking first turns a correction afterwards into a starting point. At this step the voice script has been revised and nothing has been drawn, so an answer can be used at once (Fact 8). Ask everything together and do not press:
+
+- What do you want this film to look like? It can be a painting, a film, or how something feels to the touch.
+- Is there a picture you already have in mind, for the opening, the ending or some moment in between?
+- What kind of person is each main character to you, in one sentence each?
+
+If the user says there is nothing, work it out from the core card. If they do say something, record their own words in `look.md`, and the thesis sentence has to carry them; for any it cannot carry, write which one was not used and why, and ask the user to decide. For a character they said nothing about, write one sentence yourself and have the user read it; it is needed again before the voice audition.
+
+Then answer one question: why must the pictures for this book be drawn this way and no other? Derive the answer from the core card: who is looking, in what tone the story is told, what the motifs are, where things are left unsaid. Write it as one sentence followed by three "so" lines, and put it in `work/design/look.md`.
 
 ```text
-主张：（一句话）
-所以画材和笔触：
-所以颜色怎样走：
-所以镜头站在谁的高度、离多远：
-各层的画法：先分眼前和不在眼前两种，哪一层非单列不可再单列。各用什么，靠什么让人一眼看出换了层
-底子：从哪几路当代的画学来，学了哪几样，落在什么材料上
-细节：年代、器物、纹样从哪里考据来
+Thesis: (one sentence)
+So the medium and brushwork:
+So how colour moves through the film:
+So whose eye height the camera takes, and how far away it stands:
+How each layer is drawn: first split into two, what is in front of us and what is not; give a layer its own entry only when it cannot do without one. What each uses, and what lets the viewer see at a glance that the layer has switched
+Base style: which strands of contemporary illustration it learns from, which qualities it takes, which material it lands on
+Details: where the period, objects and patterns are researched
 ```
 
-- 主张那一句和“镜头站在谁的高度”先写定；这里定的是从谁的眼睛看，第一轮各案的具体机位仍各自试。画材和颜色这两个“所以”，在第一轮比较稿之前只写成假设，各案可以各赌一种；用户挑定以后回填，正式出图照回填后的做。
-- 新书可提出适合故事的风格。上一部的画风不沿用，除非这本书自己推得出同一句主张。
+- Fix the thesis sentence and the line "whose eye height the camera takes" first. What is fixed here is whose eyes we see through; the exact camera position of each option in round one is still tried separately. Before the round-one comparison drafts, write the medium and colour "so" lines only as hypotheses, and each option may bet on a different one. Fill them in after the user has chosen, and make the final images from the filled-in version.
+- For a new book you may propose any style that suits the story. Do not carry over the previous film's style unless this book, on its own, leads to the same thesis.
 
-**验**：换一本书，这句话还成立，就是没说出东西。“温暖治愈的手绘风”放在哪本书上都行。
+**Check**: if the sentence still holds for a different book, it says nothing. "A warm, healing hand-drawn style" fits any book at all.
 
-### 底子从今天的画里找，细节从考据里来
+### Base style from today's illustration, details from period research
 
-因为只写“绘本风”“插画感”“电影感”，出来的是平均值；只拿老画定画风，出来的是仿古的复制品。所以画风的底子默认去当代插画里找，公版的老画和馆藏管细节（设置项：画风底子的来处）。底子的主要来处是社交平台、作品集网站和出版社页面上在世作者的画。
+Because writing only "picture-book style", "illustrated feel" or "cinematic feel" gives you the average, and setting the style from old paintings alone gives you an antique reproduction, by default look for the base style (the overall way of drawing that everything else sits on) in contemporary illustration, and let public-domain paintings and museum collections govern the details (setting: Source of the base style). The base style comes mainly from work by living artists on social platforms, portfolio sites and publishers' pages.
 
-- 每种候选的底子写明三样：从哪几张学来的；学了哪几样，形怎么概括、用几个颜色、颜色之间什么关系、什么材料的质感、留多少空、画到多细、怎样换层；落在哪一种材料上，如水粉平涂、孔版印刷、剪纸拼贴。
-- 一种底子至少从两三位作者身上学（约定）。只照一位学，出来的是那个人的画。
-- 细节照考据画进底子里：炉子、头巾、工具、信封都用这一种底子的画法画，不另起一种旧的质感。
-- 老画也可以当底子，但要视觉主张推得出，比如这本书讲的就是那一路画。不因为没有版权麻烦就选它。
-- 参照要进到图里才算借。只列一条出处，图还是平均值。
+- For each candidate base style, write down three things: which images it is learned from; which qualities it takes (how shapes are simplified, how many colours are used, how the colours relate, what material the texture comes from, how much is left empty, how fine the drawing goes, how layers are switched); and which one material it lands on, such as flat gouache, risograph printing or cut-paper collage.
+- Learn each base style from at least two or three artists (convention). Learn from one alone and you get that person's pictures.
+- Draw the researched details into the base style: stoves, headscarves, tools and envelopes are all drawn the way this base style draws, without bringing in a separate antique texture.
+- An old painting may also serve as the base style, but only if the visual thesis leads there, for example when the book is about that very school of painting. Do not choose it just because it raises no copyright trouble.
+- A reference counts as borrowed only when it gets into the image. If you only list it as a source, the image is still the average.
 
-### 找参照
+### Finding references
 
-联网看不会让模型学会什么，只帮你把要借的说清楚，或拿到一张能用的参考图。给画风找底子、看难题别人怎样解，照下面三条线，出比较稿之前做完；考据另见下一大节。
+Looking online does not teach the model anything. It only helps you say clearly what you want to borrow, or gives you a reference image you can use. To find a base style for the film, and to see how others solved a hard problem, follow the three lines below and finish before making comparison drafts. Period research is covered separately in the next main section.
 
-来源有三种，各答一个问题，分开记：
+There are three kinds of source. Each answers a different question, so record them separately:
 
-| 来源 | 答什么 | 哪里找 | 记在哪 |
+| Source | What it answers | Where to look | Where to record it |
 | --- | --- | --- | --- |
-| 人画的当代作品 | 这本书该长什么样 | 插画作者的主页、出版社、展览，用户许可的平台 | `refs.md` |
-| 带提示词的成图 | 这个样子用什么词叫得出来 | 别的出图工具的公开图库，带提示词和风格码的图库 | `cases.md`，提示词和风格码原样记 |
-| 画材的实拍和教程 | 每种表面近看是什么样 | 做这种画材的人自己写的、拍的 | `cases.md` |
+| Contemporary work drawn by people | What this book should look like | Illustrators' own sites, publishers, exhibitions, platforms the user has permitted | `refs.md` |
+| Finished images published with their prompts | Which words call up this look | Galleries that carry prompts, in three kinds; see below the table | `cases.md`, with prompts and style codes recorded verbatim |
+| Photographs and tutorials of the medium | What each surface looks like up close | Written and photographed by people who work in the medium: makers' process posts, technique pages of paint and material makers, museum notes on conservation and craft. Prompts seldom describe a surface clearly, so do not look for materials in prompt galleries | `cases.md` |
 
-第二种是唯一能直接看到“哪个词出哪种图”的地方（事实 6）。可是换一个绘图工具，同一个词对应的最常见的样子就不一样，所以搬来的词只是候选：先拿同一镜新旧各出一张比过，再用。别人生成的图不当底子，也不当出处。下面三条线说的是第一种；后两种在挑定画风以后查，见“先查这种画材”。
+The second kind is the only place where you can see directly which word produces which image (Fact 6). But in a different image tool the same word maps to a different most common look. So sort these galleries by how far they are from the image tool used here, and borrow from each in its own way:
 
-**一、要离开最常见的样子，所以锚要够多、够不同（事实 6）。**
+- **Galleries of the same family as the image tool used here.** Their wording can be borrowed most directly.
+- **Style dictionaries of other tools** (style codes, style names sorted by technique and school). Look through them when choosing the base style, to see what strands there are and what each is called; the user can also use them when making images in that tool. Do not copy the wording across.
+- **Large galleries that mix many models.** Use them to see whether anyone has achieved this look; most of the wording will have to be rewritten.
 
-- 先广后窄。为底子至少看过五路不同的当代画法，跨开地域和媒介：绘本、书封、编辑插画、海报、动画美术、漫画、版画都算。其中至少一半不是一开始就想到的（都是约定）。细节另找，不算在这五路里。
-- 换着找。换关键词；原著的语言、英文、中文各搜一遍；从找到的一件顺着作者、同一派、同一处馆藏往外走两步（约定）。每一步都要回答这部片子的一个问题，答不上的不收，不算一路。
-- 每个具体的难题单独找一次：梦怎样和眼前的事分开，最难的一镜别人是怎样看的。
-- 优先留能换掉空间、造型或颜色的参照。只换表面质感的，几案最后还是会撞在一起。
-- 找回来的自己归成两三种差别大的底子，拿去出第一轮。
+Which sites belong to each kind is recorded on the cases page in personal settings (`_shared/cases/readme.md`, under "Where to look"; "去哪里查" on a Chinese page), not here, because sites change. Words brought over from any of the three are only candidates: make the same shot once with the old wording and once with the new, compare, and only then use them. Images other people generated are neither a base style nor a style source. The three lines below concern the first kind of source; look up the other two after the style is chosen, see "Research this medium first".
 
-**二、够不够不由自己说，所以记下来、报出数（事实 9）。** 每案配上一条出处，不算找过。
+**1. You are trying to leave the most common look, so the anchors must be many enough and different enough (Fact 6).**
 
-- 开找之前，先记下一开始就想到的几件。“一半是后找到的”拿这份单子算。
-- 查到的记进 `work/design/refs.md`，考据的也记，一行一条。拿不准的格子写待核，不空着。没用上的也记，写一句为什么没用。
+- Go wide first, then narrow. For the base style, look at no fewer than five different contemporary ways of drawing, spread across regions and media: picture books, book covers, editorial illustration, posters, animation art, comics and printmaking all count. At least half of them must be ones you did not think of at the start (both numbers are convention). Details are researched separately and do not count towards the five.
+- Vary the way you search. Change the keywords; search once each in the language of the source text, in English and in Chinese; from something you found, follow the artist, the same school or the same collection two steps outward (convention). Every step must answer a question about this film. If it answers none, do not keep it, and do not count it as one of the five.
+- Search separately for each specific problem: how to set a dream apart from what is happening in front of us, how others have looked at the hardest shot.
+- Prefer references that would change the space, the figure design or the colour. If they change only the surface texture, the options will end up colliding with each other.
+- Sort what you found into two or three widely different base styles yourself, and take those into round one.
 
-```text
-来源链接｜是什么、谁的、哪一年｜页面上的权利标注｜作者在世与否｜用作：底子、细节，或解法｜借它哪一样｜怎么用的：当参考图、写了名字，或只学成字｜用在哪一案哪一镜｜取用日期
-```
+**2. You are not the one to say whether it is enough, so write it down and report the numbers (Fact 9).** Attaching one source to each option does not count as having searched.
 
-- 参照表和比较稿一起交，每件带出处、权利状况和一句“学它哪一样”。分开标：哪些是画法的来历，哪些只是给某一镜查姿势、查器物的；后一种不算画法的路数。
-- 自己建议用哪几件，其中至少一半要来自后找到的路（约定）。还是一开始想到的那几件，就写明为什么新找到的都不如它们。
-- 交稿时报数：看了多少件，几路，用了哪几件。
-
-**三、渠道和去处由用户定（前提）。**
-
-- 用户许可了的渠道都用上，不以“公版的已经够用”为由省掉。觉得哪一处不必看，说明理由，由他定，不自己跳过。
-- 能不能当参考图、写作者名，看“去处”那张表。要当参考图的那几张单独存，记下链接。
-- 不让用户替你挑来源；他说要先看参照表再出图的，照他说的。
-- 检索词只写要找的东西，不带用户的名字和工程里的内容。
-
-### 比较稿第一轮：拉开
-
-因为共用的话越多，几案越像。所以这一轮只求真的不一样：出三到五案，出自两三种底子，每种底子至少一案（约定）。画同一刻，挑全片最要紧或最难的那一刻。
-
-- 一案一张单幅。不让模型在一张图里画几格，格子一小，画材的差别就磨平了。
-- 各案共用的只有一句话：这一刻发生了什么。构图、机位、人物造型、颜色、空间，各案自己定。镜头表里写好的景别机位，这一轮不用。
-- 每案动笔前写三样，各案之间每一样都要拉开：人物怎么造型，写实、简化还是变形；用几个颜色，哪几个；空间怎么摆，深还是平，分几层，从哪里看。再写它的底子是从哪里学来的，和它赌的是什么。
-- 提示词里，这一案自己的话要比共用的话多。“克制”“安静”“精致”这类气质词不放进共用的部分，会把几案拉回同一处。
-- 至少一案是把握不大的。每案都稳妥，等于没有比。
-
-例：《万卡》最早一轮，四案共用的场面描述五百多个词，各案画风才一百多，又是一案一张四格，出来只换了表面。
-
-**验**：交给用户之前自己验三样，一样不过就重出，不交。
-
-1. 几张缩到邮票大小、去掉标签，还能不能一眼分开。
-2. 每案说的赌注兑现了没有。说了不画眼睛，图上就不能有眼睛。
-3. 和它学的那几张并排看：说要学的那几样学到了没有；是不是只像其中一位。
-
-发散用图，不用字：出图便宜，用户看图的时间贵。凡是发散出来给用户挑的图，这一轮和后面最难的一镜、自由镜、片头片尾都一样：单幅拼成一张联系表，每张下面写一句它赌的是什么，先缩到手机大小自己看一遍再交。
-
-### 比较稿第二轮：考验
-
-因为毛病到成批以后才露出来就贵了（事实 8）。所以用户挑出一两案以后，再让它面对几样困难：一个难表达的情绪、一处强光空间、一场多人关系和一个暗场，可合并。这一轮才用镜头表里的机位。
-
-## 挑定以后收住
-
-模型不记得上一张，再放就各走各的（事实 5）；一个词在它那里又只对应一种最常见的样子（事实 6）。所以挑中以后，别的图照设定出，不再发散。画法靠三样留住：写成一段固定的话，出图时带着出处，出完对回出处。
-
-### 记下挑中的，定下画材管什么
-
-- 记录用户选中的原文件与具体部位，分开记脸、构图、颜色、纹理。确认图和路径一起留下，只记“第几组”容易找错。落选的留着不删。
-- 画材自己可以讲一部分故事，不只靠换颜色：如圈外薄涂见底纸、圈里厚涂；十年的磨损画在颈窝那串钻石上。定画法时一并定下，哪种厚薄、颗粒或留白对应故事里的哪种状态。
-- 冷暖不要用单一颜色通道的高低去卡，那样会把画面压成一片蓝。
-- 值得放开的只有这几处：画风，各层的画法，最难的一镜，自由镜，片头和片尾。后三处的做法见 [每场设计与分镜](storyboard.md)。
-
-### 按表面写，不按画风写
-
-因为一个词在模型那里对应一种最常见的样子（事实 6）。只给一个总的画风词，如“毛毡质感”“油性粉彩的笔触”，它就拿这个词最常见的那种花纹盖满全图：脸、头发、衣服、桌面是同一种纹、同一个密度，不跟着形走。这层花纹就是脏，也是一眼认得出的机器味。出处的原作不是这样：大面是平的，痕迹一道是一道，数得出，不同的材料各是各的。所以把画面拆成几种表面，每一种当成一样实物单独写。写完以后，管全图的质感词一个不留：“可见笔触”“纸纹”“颗粒”“纤维有触感”这类，留一个就又铺满。
-
-**先查这种画材。** 要把每种表面当实物写，得先知道实物近看是什么样、别人写它时哪一句管用（事实 6）。所以用户挑定以后、写画法段之前，为这一种画风查一次，记进 `work/design/cases.md`。
-
-- 查三样：做这种画材的人怎样说自己的材料和表面；别人用这种画风出图的提示和成图，只留成图干净的；这种画风常出的毛病和别人的解法。
-- 一行一条，只收答得了这部片子一个具体问题的，五到八条够了（约定）。要留的图存到本地，记下来源。检索照“找参照”里的规矩。
+- Before searching, write down the few pieces that came to mind at the start. "Half were found later" is counted against this list.
+- Record what you find in `work/design/refs.md`, period research included, one entry per line. Where you are not sure of a field, write "to be verified"; do not leave it blank. Record what you did not use as well, with a sentence on why not.
 
 ```text
-来源链接｜取用日期｜是什么、谁的｜答哪一个问题｜学它哪一样｜试过没有、结果
+Source link | What it is, whose, which year | Rights statement on the page | Artist living or not | Used as: base style, detail or solution | Which quality it lends | How it was used: as a reference image, by naming the artist, or only learned and put into words | Used in which option and which shot | Date accessed
 ```
 
-- 案例不是出处。别人生成的图只学写法，不当参考图，也不拿来对画风；尺子仍是出处。用户自己跑出来又挑中的图不在此列，见“和用户配合着出图”。
-- 案例里的说法多半没有对照。要用哪一句，先拿同一镜新旧各出一张比过，再写进画法段。提示只学写法，不照抄。
-- 同一种画材下一部还用得上：另按画材攒一份公用的，路径看公用设置（`_shared/settings.md`）；那里没写就问一次，问到的写回去，问不到先只记在本片。
+- Hand over the reference table together with the comparison drafts. Each piece carries its source, its rights status and one sentence on "which quality to learn from it". Mark separately which pieces are where the way of drawing comes from, and which were only looked up for a pose or an object in one shot; the latter do not count as ways of drawing.
+- Recommend which pieces to use yourself. At least half must come from the strands you found later (convention). If it is still the few you thought of at the start, state why nothing newly found is as good.
+- Report the numbers when you hand over: how many pieces you looked at, how many strands, which ones you used.
 
-写成固定的一段，叫画法段，放 `look.md`：一种表面一小段，对着出处的那几张原作写，每种表面注明是从哪一张学的。不抄当初的提示词。以后每张正式图原样粘贴，不临场改写。要改一个词，先拿同一镜新旧各出一张比过。画法段只写画材和表面，这一场才有的东西写在画稿单的场景那一段：夹带了场所，它会跟着画法段进到每一场去（经验值）。
+**3. The user decides the channels and the release scope (the Premise).**
 
-**每种表面写五样。** 先列出这部片子有哪几种表面：脸和手，头发，每种衣料，墙和地，常出现的物件，天或背景。每种一小段。
+- Use every channel the user has permitted. Do not skip one on the grounds that "the public-domain ones are enough". If you think a place is not worth looking at, give the reason and let the user decide; do not skip it on your own.
+- Whether a piece may be used as a reference image, or its artist named, depends on the table in "Release scope: how much of a reference may go in". Store the ones that will be used as reference images separately and record their links.
+- Do not ask the user to pick sources for you. If the user says they want to see the reference table before any image is made, do as they say.
+- Search terms contain only what you are looking for, never the user's name or anything from the project.
 
-1. 是什么做的。写到材料和做法：压平的桃色毛毡；一股一股的粗毛线；水粉平涂，上面压几道油性粉彩。
-2. 实物多大。人偶的头三厘米宽；整张画四十厘米高，粉彩笔头一厘米宽。有了尺寸，一根纤维、一道笔触该多粗才有依据。
-3. 光怎样落在上面。平平地吃光，还是有一道高光；透不透；影子是一块实色，还是慢慢晕开。
-4. 细处在哪几处，有多少。写成数得出的：袖口三针红线，天上五六道斜的宽笔，毛边只在轮廓一圈。别处写明是平的。
-5. 最怕变成什么。点这种表面会出的错：纤维画成虫纹，笔触铺成满脸的短线，塑料皮。
+### Comparison drafts, round one: spread apart
 
-例：《万卡》A 版。一句“针毡羊毛，纤维有触感”管了脸、头发、衬衫和桌面，近景里男孩的脸爬满弯曲的纤维纹。出处那张真毛毡里，娃娃的脸是光的，看得见的只有花边、缝线和木珠，各数得出几针几颗。
+Because the more wording the options share, the more alike they come out, this round aims only at real difference: make three to five options from two or three base styles, with at least one option per base style (convention). All draw the same moment, the most important or the hardest one in the film.
 
-例：一段写实人像的提示，皮肤、虹膜、嘴唇、头发、金饰、宝石各占一段，细处都带位置，给了镜头和焦点，末尾排了优先级。同一个绘图工具、同样的像素数，出来的皮肤是干净的。
+- One option, one single image. Do not let the model draw several panels in one image; once the panels are small, the differences between media are worn away.
+- The options share one sentence only: what happens at this moment. Composition, camera position, figure design, colour and space are decided by each option for itself. The framing already written in the shot list is not used in this round.
+- Before starting each option, write down three things, and pull the options apart on every one of them: how the figures are designed (realistic, simplified or distorted); how many colours are used, and which; how the space is arranged (deep or flat, how many planes, seen from where). Then write where its base style was learned from and what it bets on.
+- In the prompt, the option's own wording must outweigh the shared wording. Keep mood words such as "restrained", "quiet" and "refined" out of the shared part; they pull the options back to the same place.
+- At least one option must be one you are unsure of. If every option is safe, nothing has been compared.
 
-**验**：放大到原像素，随手指一处痕迹，问“这是哪一下留下的”。答不出就是花纹。再从出处里裁同样大小的一块并排。然后缩到手机大小眯眼看：明暗归得成两三大块，最细的只在这一镜要看的那一处（事实 1）。
+Example: in the earliest round for one film, the four options shared a scene description of more than five hundred words, while each option's own style wording was only a little over a hundred, and each option was one image with four panels. Only the surface changed.
 
-### 出图时带着出处
+**Check**: before giving them to the user, check three things yourself. If any one fails, remake the image; do not hand it over.
 
-- 画风的参考图一直是出处的那几张原作，逐张编号、说明只取哪一样，并写明图里的人和景不入画。用户挑中的那张也带上，只取人物造型和几样借法怎样合在一起。后面生出来的图不再当画风参考。
-- 出处那几张的路径和“学它哪一样”写进 `look.md`，每张单子的画法那一段都带上。
-- 当参考图的出处图存页面上拿得到的最大尺寸，记下像素。缩略图只带得进配色和布局，带不进笔触。
-- 去处是公开发的，在世作者的图不进输入，只拿来并排对照。
-- 换出处、加出处只有用户能定。换了，画法段跟着重写，已出的图对新出处再过一遍。
+1. With the images shrunk to postage-stamp size and the labels removed, can you still tell them apart at a glance?
+2. Did each option deliver the bet it stated? If it said no eyes would be drawn, there can be no eyes in the image.
+3. Put it side by side with the images it learned from: did it pick up the qualities it said it would, and does it resemble only one of the artists?
 
-### 尺子是出处
+Diverge with images, not words: images are cheap to make, and the user's time for looking at them is expensive. This holds for every set of divergent images the user chooses from, in this round and later for the hardest shot, the free shots, the opening and the ending: assemble the single images into one contact sheet, write under each one sentence on what it bets on, and look at it yourself at phone size before handing it over.
 
-**尺子是出处，不是出的第一张图。** 因为模型不记得上一张（事实 5），每张都偏一点。用户挑中的那张也是生成的，已经离出处一步；拿它或者拿上一张当尺子，偏差就一层一层攒下去。所以画风对出处：这一案学的那几张原作，各学哪一样，照 `refs.md` 记的。挑中的那张只管这部片子把它们合成什么样。人物对各自的采用图。
+### Comparison drafts, round two: stress test
 
-- 每出一张，和出处并排缩到手机大小，照 `refs.md` 逐样对：从这一张学的那一样，新图上还在不在，走没走样。再一种表面一种表面看：出处里它是平的还是有痕，痕有多少、多粗；新图上是不是一样。
-- 有一样偏了就重出这一张。不拿偏了的图当下一张的参考，也不回头改画法段去迁就它。
-- 每出十张（约定），把这十张和出处拼成一张联系表看一次。单张看不出的慢慢滑走，排在一起才看得见。几张朝同一个方向偏，毛病在画法段：改它，照上面说的先拿同一镜新旧各出一张比过，不一张一张去补。
+Because a fault that shows up only after batching is expensive (Fact 8), once the user has picked one or two options, put them up against several difficulties: an emotion that is hard to express, a space in strong light, a scene with several people in relation to each other, and a dark scene. These may be combined. Only in this round do you use the camera positions from the shot list.
 
-## 让每一张都是同一个人、同一间屋
+## Once chosen, hold it
 
-模型不记得上一张（事实 5），所以由表替它记，出图照表，出完对表。表里填什么：故事里的事以原文为准（事实 4），年代和器物以考据为准。
+The model does not remember the previous image, so if you keep letting go, each image goes its own way (Fact 5); and to the model a word maps to only one most common look (Fact 6). So once a style is chosen, all other images follow the design and no longer diverge. Three things hold the way of drawing in place: it is written as a fixed passage, the style sources (the originals the style learns from) go into every image, and every finished image is checked back against the style sources.
 
-### 细节以考据为准
+### Record the choice and fix what the medium governs
 
-因为器物、衣服、建筑、交通、邮政，模型最容易凭印象画错，把现代物件带进过去。所以建年代单和设定之前先查。
+- Record the original file the user chose and the specific parts they chose it for, noting face, composition, colour and texture separately. Keep the confirmed image together with its path; recording only "group so-and-so" makes it easy to pick up the wrong one. Keep the rejected images; do not delete them.
+- The medium itself can tell part of the story, not only through colour changes: for example, thin paint with the paper showing outside the circle and thick paint inside it, or ten years of wear drawn on the string of diamonds at the hollow of the neck. When you fix the way of drawing, also fix which thickness, grain or empty space corresponds to which state in the story.
+- Do not control warm and cool by the level of a single colour channel; that flattens the picture into a sheet of blue.
+- Only these places are worth letting go: the style, the way each layer is drawn, the hardest shot, the free shots, and the opening and ending. For how to do the last three, see [Scene design and storyboard](storyboard.md).
 
-- 优先看有实物、有年代标注的来源：博物馆藏品，档案馆的老照片，当年的商品目录和报刊插图。查不到就写没查到；拿相近年代的顶替时写明。
-- 博物馆的开放馆藏和公版插画主要管细节：器物、衣服纹样、建筑、当年的印刷物。逐件看页面上的权利标注，标明公版或 CC0 的，才算公版。存下来当参考图时写明只借哪一样。
-- 写一张短的年代单，列可用物和禁用物：灯具、衣扣、车、电话、玻璃。
-- 画面选择不是原著事实。原文写约十位来客，画里取八位；两盏白灯、背影居中，都是美术设定。它们记在这里，不写回事件表，也不写进台词。
+### Write by surface, not by style
 
-**验**：同一样东西对两个来源。
+Because to the model a word maps to one most common look (Fact 6), if you give it only one overall style phrase, such as "felt texture" (毛毡质感) or "oil pastel strokes" (油性粉彩的笔触), it covers the whole image with the pattern most common for that phrase: face, hair, clothes and tabletop all carry the same grain at the same density, and the grain does not follow the form. That layer of pattern is what makes the image muddy, and it is a machine look you can recognise at a glance. The originals among the style sources are not like this: large areas are flat, marks are separate and countable, and each material is its own. So break the picture into its kinds of surface and describe each one separately, as if it were a real object. When you have finished, leave no texture word that governs the whole image: with even one of the kind "visible brushstrokes", "paper grain", "grain" or "fibres you can feel" left in, the pattern spreads over everything again.
 
-### 设定册：人、地方、东西各一张表
+**Research this medium first.** To describe each surface as a real object, you must first know what the object looks like up close, and which sentence works when others describe it (Fact 6). So after the user has chosen, and before you write the technique block (the fixed passage that describes how this film is drawn), do one round of research for this style and record it in `work/design/cases.md`.
 
-三张表的表头固定，`采用图`填相对工程根的路径。
+- Look up three things: how people who work in this medium describe their materials and surfaces; prompts and finished images by others who used this style, keeping only those whose images are clean; the faults this style often shows and how others solved them.
+- One entry per line. Keep only what answers a specific question about this film; five to eight entries are enough (convention). Save the images you want to keep locally and record where they came from. Search by the rules in "Finding references".
 
-- `people.csv`：`名,造型,关系,固定描述,不可变特征,服装,采用图,首次镜`
-- `places.csv`：`名,来历,平面关系,门窗外,机位,光源,各时段光,采用图`
-- `props.csv`：`名,外形,归属,状态变化,母题,采用图`
+```text
+Source link | Date accessed | What it is, whose | Which question it answers | Which quality to learn from it | Tried or not, and the result
+```
 
-**人物。** 每个常驻角色留正侧脸、背影、身高参照、发际线、胡须、衣领和服装状态。配角也要建，只在两场出现的人最容易换脸。
+- A case is not a style source. From images other people generated, learn only the wording; do not use them as reference images, and do not check the style against them. The ruler is still the style sources. Images the user ran and picked themselves are not included here; see "Making images together with the user".
+- Most claims in these cases were never tested side by side. Before using a sentence from one, make the same shot once with the old wording and once with the new, compare, and only then write it into the technique block. Learn how prompts are written; do not copy them.
+- The next film in the same medium can use this too: keep a separate shared copy organised by medium. It is `_shared/cases/` in personal settings, one file per medium, unless the shared settings name another place. If the folder is not there, the personal settings were not fully created: run `setup.py init --lang` again with the working language, which adds what is missing, and do not ask the user for a path.
 
-- `固定描述`是一段每次原样粘贴的话，不临场改写。`不可变特征`写三四样一眼能认的：圆脸、灰白小胡子、寸头。
-- 一人有几套造型就写几行，`造型`填舞会、十年后这样的短名，只有一套的留空，有几套的每行都填；各行的`不可变特征`一字不差，换的只是`服装`、`固定描述`里的年纪和`采用图`；`首次镜`按这一套造型第一次出现的镜填。镜头表里用 `名/造型` 指到行。几套造型并排对齐眼、鼻和下颌，要认得出是同一个人。
+Write it as one fixed passage, the technique block, and put it in `look.md`: one short paragraph per surface, written while looking at the originals among the style sources, noting for each surface which image it was learned from. Do not copy the original prompt. From then on, paste it verbatim for every final image and do not reword it on the spot. To change a word, first make the same shot once with the old wording and once with the new, and compare. The technique block describes only the medium and the surfaces; anything that belongs to one scene goes in the Scene part of the image brief. If a location slips in, it follows the technique block into every scene (observed).
 
-**场所。** 为每处要回来的空间留一张没有人的全景，看得清门窗、出入口、光源和家具。
+**Write five things for each surface.** First list the kinds of surface in this film: faces and hands, hair, each kind of cloth, walls and floors, objects that appear often, sky or background. One short paragraph each.
 
-- `来历`写这是谁家的、什么做的、哪里旧了破了，并定一处每张都要对上的记号，如拱下第五皮砖缺了左上角。
-- `平面关系`写门在哪面墙、窗朝哪里、床和桌的位置。`门窗外`写门外接什么、窗外看得见什么。牢房门外是走廊还是院子，不留给每张画自己猜。
-- `机位`列这个地方用得上的三四个站位并起名，如正向全景、镜前过肩、桌面俯拍，镜头表只从里面挑。
-- `各时段光`写它在片中每个钟点各是什么光；一个地方在几个时段出现，就各存一种光。
+1. What it is made of. Go down to the material and how it is worked: peach-coloured felt pressed flat; coarse yarn, strand by strand; flat gouache with a few oil pastel strokes on top.
+2. How big the real thing is. The puppet's head is three centimetres wide; the whole painting is forty centimetres high and the tip of the pastel stick is one centimetre wide. Only with sizes is there a basis for how thick one fibre or one stroke should be.
+3. How light falls on it. Does it take the light evenly or carry a highlight; does light pass through it; is its shadow one solid patch of colour or a slow gradation?
+4. Where the fine detail is, and how much of it. Write it so that it can be counted: three red stitches at the cuff, five or six broad slanting strokes in the sky, fuzzy edges only around the outline. State that everywhere else is flat.
+5. What it must not turn into. Name the errors this surface tends to produce: fibres drawn as worm tracks, strokes spread into short lines all over the face, plastic skin.
 
-**道具。** 为手持物标左右手和交接前后。`状态变化`写它在哪一场变了样；镜头表里标了“见”的每一种状态，`状态变化`里都要有。`母题`栏只给承担母题的东西填，写它管什么，别的留空。承担母题的东西写清每次出现的样子，如杯口的深色边、碟子的红。
+Example: one option in felt. One phrase, "needle-felted wool, fibres you can feel", governed the face, the hair, the shirt and the tabletop, and in close-up the boy's face was covered in curling fibre lines. In the real felt piece among the style sources, the doll's face is smooth; the only things you can see are the lace, the stitches and the wooden beads, and you can count the stitches and the beads.
 
-**回填。** 一张图被采用，就把图里实际的样子写回 `固定描述`。提示词写着没胡子，采用的图却有胡子，下一张必然换脸。图和 `不可变特征` 对不上的，先定是改设定还是重出这张图；改设定就把这个人每一行的 `不可变特征` 一起改，并回看已采用的旧图。哪些镜用到它，跑 `prep.py need --name 名` 查。
+Example: a prompt for a realistic portrait gave skin, irises, lips, hair, gold jewellery and gemstones a paragraph each, gave a position for every fine detail, specified the lens and the focus, and ended with an order of priority. In the same image tool, at the same pixel count, the skin came out clean.
 
-### 分层保存
+**Check**: enlarge to actual pixels, point at any mark, and ask "which stroke left this?" If you cannot answer, it is pattern. Then crop a piece of the same size from the style sources and put the two side by side. Then shrink the image to phone size and squint: light and dark should fall into two or three large masses, and the finest detail should be only at the place this shot is about (Fact 1).
 
-因为重画就会走样。所以背景、前景、角色关键姿态、受光变化和字层分开保存。只在确实要独立移动或遮挡时拆开人物与景物。需要人物调度时按真实动作补关键姿态、接触和遮挡，用镜内切换或逐帧动画连接。避免拿整幅静图做肢体扭曲。
+### Carry the style sources into every image
 
-## 出每一张图
+- The style reference images are always the originals among the style sources. Number them one by one, state the single quality to take from each, and state that the people and scenery in them do not enter the picture. Bring the image the user chose as well, taking from it only the figure design and how the borrowed qualities are combined. Images generated later never serve as style references.
+- Write the paths of the style sources and "which quality to learn from it" into `look.md`, and include them in the Technique part of every image brief.
+- For style sources used as reference images, save the largest size available on the page and record its pixel dimensions. A thumbnail can carry only the palette and the layout, not the brushwork.
+- If the release scope is public, images by living artists do not go into the input; use them only for side-by-side comparison.
+- Only the user can decide to change or add a style source. When one changes, rewrite the technique block to match and check the images already made against the new style sources.
 
-### 画稿单
+### The ruler is the style sources
 
-因为单子没说的，模型就自己编。所以每张图一张单子，用完整的句子，不堆关键词。分九段写，每段起个名；一段只说一件事，改的时候只动那一段。
+**The ruler is the style sources, not the first image you made.** Because the model does not remember the previous image (Fact 5), every image drifts a little. The image the user chose is also generated, so it is already one step away from the style sources; use it, or the previous image, as the ruler and the drift builds up layer by layer. So check the style against the style sources: the originals this option learned from, each for the quality recorded in `refs.md`. The chosen image governs only how this film combines them. Check people against their own approved images.
 
-1. **画法。** 先给参考图编号并说明各取什么：出处的几张各取哪一样画法；被采用的图当这个人、这间屋、这样东西的实际参考，图一只取脸，图二只取这间屋子，图三只取这只杯子。然后原样粘贴画法段。绘图工具一次带得进几张参考图有上限，数在共用夹的工具页。先把图位分好：出处占几张，采用图占几张，随镜的留一张；不够，就把几张拼成一页当一张带，拼的时候每张标上号。
-2. **场景。** 年代和地方；机位、焦距感，前中后景各放什么。
-3. **人物。** 主角是谁，原样粘贴设定表里的固定描述。人数写明，并逐个点出位置。
-4. **这一镜的动作。** 按下快门的一瞬；角色眼线和双手各在做什么。手只做一件简单的事，或者入袖、出画。
-5. **远近和虚实。** 离多远看，哪里清楚、哪里松。写镜头和距离，或者写主体占画面多大；再写这个距离上各种表面看得见什么，如“脸占半张画，这个距离看不见单根纤维，脸是一块平的暖色”。焦点落在这一镜要看的那样东西上，别处松一些（事实 1）。远近一变，这一句就重写：花纹的粗细跟着像素走，不跟着东西走，远景里像细布的纹，到近景就成了脸上的虫纹。
-6. **光和颜色。** 光向、钟点、主色。
-7. **位置和留空。** 关键东西的位置按画面的百分比写：眼睛在哪，手在哪，留空在哪。为介绍卡和对白留的地方也写成位置：“人物在右三分之一，左侧是低对比的暗墙”。要留空，写那里是什么、多暗多平；不写“留出百分之多少素面”，那样会长出一条色带（经验值）。
-8. **约束。** 需与前镜完全相同的部分。写要什么，少写不要什么；排除项只留短单：无文字、无水印、无现代物件。各种表面最怕出的错写在画法段里，不在这里重复。
-9. **优先级。** 末尾一行排出先后：哪一样必须对，哪一样可以让。
+- For every image you make, put it beside the style sources at phone size and go through `refs.md` quality by quality: is the quality learned from this source still there in the new image, and has it drifted? Then go surface by surface: in the source, is it flat or marked, how many marks, how thick; is it the same in the new image?
+- If any one quality has drifted, remake this image. Do not use a drifted image as a reference for the next one, and do not go back and change the technique block to accommodate it.
+- After every ten images (convention), put those ten and the style sources on one contact sheet and look at them once. A slow slide that no single image shows becomes visible only when they are laid out together. If several images drift in the same direction, the fault is in the technique block: change it, first making the same shot once with the old wording and once with the new to compare, as described above. Do not patch images one by one.
 
-- 改图从已通过的原图出发，一次只改一处，并写明其余不变。连改几次走了样，就回到原图重来。
-- 底图不生成文字。书信、招牌、字幕、介绍卡全部后期叠加。
-- 使用可用的绘图与图像编辑工具，遵守其素材与编辑要求。每次只带本镜、出处和必要的身份参照进对话。
+## Keep every image the same person, the same room
 
-例：《局外人》第 6 镜的修订单。
+The model does not remember the previous image (Fact 5), so the tables remember for it: generate from the tables, and check against the tables afterwards. As for what goes in the tables: for matters of the story, the source text decides (Fact 4); for the period and its objects, period research decides.
 
-> 第 06 镜。以现有棺盖图为机位参照，横幅独立无字画。手从左侧伸入，粗呢袖口、深色木纹和铜螺钉留在原处。四指朝右，拇指沿掌侧单独张开，手指停在螺钉旁。右上让出门房介绍卡，画面下缘留给旁白。保留手背纹理和棕褐色印刷颗粒。只改手，验收时连看母亲、铜扣、门房反应三镜。
+### Details follow period research
 
-### 每张图进表之前
+Because objects, clothes, buildings, transport and postal matters are what the model most easily gets wrong by going on impression, bringing modern things into the past, do the research before writing the period list and the design bible.
 
-**验**：把新图和设定图、上一镜、下一镜并排看，画风照“尺子是出处”对回出处。任何一条不过就重做，不带病进片。
+- Prefer sources with real objects and dates: museum collections, old photographs in archives, trade catalogues and newspaper illustrations of the time. If you cannot find it, write that you could not; if you substitute something from a nearby period, say so.
+- Museums' open collections and public-domain illustrations mainly govern details: objects, clothing patterns, buildings, printed matter of the time. Read the rights statement on the page for each item; it counts as public domain only if marked public domain or CC0. When you save one as a reference image, state the single quality to borrow.
+- Write a short period list of things that may and may not appear: lamps, buttons, vehicles, telephones, glass.
+- A choice made for the picture is not a fact of the source text. The text says about ten visitors and the picture uses eight; two white lamps and a figure seen from behind in the centre are both art direction. Record them here; do not write them back into the event table or into the lines.
 
-| 查什么 | 怎么查 |
+**Check**: check each object against two sources.
+
+### Design bible: one table each for people, places, props
+
+The headers of the three tables are fixed. In `Approved image`, enter the path relative to the project root.
+
+- `people.csv`: `Name,Look,Relation,Fixed description,Invariants,Costume,Approved image,First shot` (Chinese headers are accepted too)
+- `places.csv`: `Name,Provenance,Floor plan,Beyond doors and windows,Camera positions,Light sources,Light by time,Approved image` (Chinese headers are accepted too)
+- `props.csv`: `Name,Form,Owner,State changes,Motif,Approved image` (Chinese headers are accepted too)
+
+**People.** For every recurring character, keep the front and side of the face, the back view, a height reference, and the state of hairline, beard, collar and clothing. Build supporting characters too; people who appear in only two scenes are the ones whose faces change most easily.
+
+- `Fixed description` is a passage pasted verbatim every time and never reworded on the spot. `Invariants` lists three or four things recognisable at a glance: round face, small grey-white beard, cropped hair.
+- A person with several looks gets one row per look. In `Look`, enter a short name such as "ball" or "ten years later"; leave it empty if there is only one look, and fill it in on every row if there are several. `Invariants` is identical, word for word, on every row; only `Costume`, the age in `Fixed description`, and `Approved image` change. `First shot` is the shot where this particular look first appears. The shot list points to a row with `Name/Look`. Put the looks side by side and align the eyes, nose and jaw: they must be recognisable as the same person.
+
+**Places.** For every space the film returns to, keep a wide view with no people in it, showing clearly the doors and windows, the ways in and out, the light sources and the furniture.
+
+- `Provenance` says whose place this is, what it is made of, and where it is worn or broken. Also fix one mark that every image must match, such as the missing top-left corner of the brick in the fifth course under the arch.
+- `Floor plan` says which wall the door is in, which way the window faces, and where the bed and table stand. `Beyond doors and windows` says what the door leads to and what can be seen through the window. Whether a corridor or a yard lies outside the cell door is not left for each image to guess.
+- `Camera positions` lists the three or four positions this place needs and names them, such as frontal wide, over the shoulder at the mirror, or top-down on the table. The shot list chooses only from these.
+- `Light by time` says what the light is at each hour the place appears in the film; if a place appears at several times of day, keep one light for each.
+
+**Props.** For handheld objects, mark left or right hand, and before and after a handover. `State changes` lists every state the object goes through and in which scene it changes, one item per state, separated by semicolons: `clasped; lost in scene 3`, or `scene 3=lost`. Commas, slashes and arrows (`→`, `->`) also separate items, so `full→empty` is two states; keep these signs out of a state's name, and describe how the object looks in `Form`. Every state marked `seen` in the shot list must be one of these items, in the same words. `check` compares whole items, leaving out only a scene mark at either end, such as `in scene 3`, `(scene 4)` or `第3场后`, so `unopened` does not stand for `open`. When the word is in the cell but only as part of a longer item, it warns `State cannot be matched exactly`; that is not a pass, so look yourself or rewrite the cell. Fill in `Motif` only for objects that carry a motif, saying what it stands for, and leave it empty for the rest. For an object that carries a motif, write clearly how it looks each time it appears, such as the dark rim of the cup or the red of the saucer.
+
+**Writing back.** When an image is approved, write what is actually in the image back into `Fixed description`. If the prompt says no beard but the approved image has one, the face is bound to change in the next image. If the image does not match `Invariants`, first decide whether to change the design or remake the image. If you change the design, change `Invariants` on every row for that person, and look again at the images already approved. To find which shots use the person, run `prep.py need --name Name`.
+
+### Save in layers
+
+Because redrawing causes drift, save the background, the foreground, the key poses of characters, the lighting changes and the text layer separately. Split people from scenery only when something really has to move or be occluded independently. When people need to move through the scene, add key poses, contact and occlusion according to the real action, and connect them with switches inside the shot or frame-by-frame animation. Avoid warping limbs on a whole still image.
+
+## Making each image
+
+### Image brief
+
+Because the model makes up whatever the brief does not say, every image gets its own brief, written in full sentences, not piles of keywords. Write it in nine parts and give each part a name. Each part covers one thing only; when you revise, touch only that part.
+
+1. **Technique.** First number the reference images and say what to take from each: which quality of drawing to take from each of the style sources; approved images serve as the actual reference for this person, this room, this object, so image one gives only the face, image two only this room, image three only this cup. Then paste the technique block verbatim. The image tool can take only so many reference images at once; the number is on the tools page in personal settings (`tools.md`). Allocate the slots first: how many for the style sources, how many for the approved images, and one left for whatever this shot needs. If there are not enough, combine several images on one page and bring it as one, numbering each image on the page.
+2. **Scene.** Period and place; camera position, the feel of the focal length, and what stands in the foreground, middle ground and background.
+3. **People.** Who the main figure is, with the fixed description from the design tables pasted verbatim. State the number of people and give each one's position.
+4. **Action in this shot.** The instant the shutter is pressed; what the character's gaze and each hand are doing. A hand does one simple thing only, or it is in a sleeve or out of frame.
+5. **Distance and focus.** How far away we look from, what is sharp and what is loose. Write the lens and the distance, or how much of the picture the subject fills; then write what can be seen of each surface at this distance, for example "the face fills half the picture; at this distance no single fibre is visible, and the face is one flat warm colour". Focus falls on what this shot is about, and the rest is looser (Fact 1). Whenever the distance changes, rewrite this sentence: the coarseness of a pattern follows the pixels, not the object, and a grain that looks like fine cloth in a wide shot becomes worm tracks on the face in a close-up.
+6. **Light and colour.** Direction of light, time of day, main colours.
+7. **Placement and empty space.** Give the positions of the key things as percentages of the picture: where the eyes are, where the hands are, where the empty space is. Space kept for character introduction cards and dialogue is also written as a position: "the figure is in the right third; the left side is a low-contrast dark wall". To get empty space, write what is there, how dark and how flat it is. Do not write "leave so many percent plain"; that grows a band of colour (observed).
+8. **Constraints.** What must be exactly the same as in the previous shot. Write what you want and little of what you do not want; keep the exclusions to a short list: no text, no watermark, no modern objects. The errors each surface tends to produce are in the technique block; do not repeat them here.
+9. **Priority.** One closing line that sets the order: what must be right, and what can give way.
+
+- To revise an image, start from the original that passed, change one thing at a time, and state that everything else stays the same. If several edits in a row have made it drift, go back to the original and start again.
+- Do not generate text in the base image. Letters, signs, subtitles and character introduction cards are all overlaid afterwards.
+- Use the image generation and image editing tools available and follow their requirements for source images and editing. Each time, bring only this shot, the style sources and the necessary identity references into the conversation.
+
+Example: the revision brief for one shot, a hand stopping at a coffin lid.
+
+> Shot 06. Use the existing coffin-lid image as the reference for camera position; a separate landscape image with no text. The hand reaches in from the left; the coarse wool cuff, the dark wood grain and the brass screws stay where they are. The four fingers point right, the thumb is spread apart on its own along the side of the palm, and the fingers stop beside a screw. Leave the upper right clear for the caretaker's character introduction card, and the lower edge of the picture for the narration. Keep the texture on the back of the hand and the brown printed grain. Change only the hand; when checking, look at three shots in a row: the mother, the brass fastener, the caretaker's reaction.
+
+### Before an image enters the tables
+
+**Check**: put the new image side by side with the design images, the previous shot and the next shot, and check the style back against the style sources as described in "The ruler is the style sources". If any one item fails, redo the image; do not let it into the film with a fault.
+
+| What to check | How to check |
 | --- | --- |
-| 是不是同一个人 | 对设定图看脸型、发际线、胡子、年龄、衣领。是不是这一镜该穿的那套造型。 |
-| 这一镜的禁项 | 对镜头表的禁项和物件状态逐条查。标了不见的东西，连影子和反光也不许有。 |
-| 手和肢体 | 逐只数手指。查拇指、指节、手腕到肩的连通，查手和物体的接触。数人头。 |
-| 空间 | 对场所表查左右、门轴、门后是什么、窗外是什么、遮挡和透视。那处记号的形状和位置对不对。 |
-| 时间和光 | 对场次表查钟点、主光方向、影子。再对这一镜的台词。 |
-| 年代 | 对年代单逐件查。放大查书页、招牌、钟面有没有乱字。 |
-| 留空 | 叠上字幕和介绍卡的安全区，不压脸、手和关键物。 |
-| 清晰度 | 在实际最大裁切下看眼睛、织纹和小字。 |
-| 是不是这部片子的画 | 对视觉主张的三个“所以”逐条看。遮住内容只看质感，放进别的片子也不违和，就是出成了平均值。 |
-| 偏没偏离出处 | 照“尺子是出处”的办法和出处并排对。出处里平的面，新图上起了纹；出处里数得出的痕，新图上铺成一片；暗处比出处浑了，都算走样。 |
+| Is it the same person | Against the design images, check face shape, hairline, beard, age, collar. Is it the look this person should have in this shot? |
+| This shot's exclusions | Go through the exclusions and object states in the shot list one by one. Something marked `unseen` may not appear even as a shadow or a reflection. |
+| Hands and limbs | Count the fingers on each hand. Check the thumb, the knuckles and the connection from wrist to shoulder, and the contact between hand and object. Count the heads. |
+| Space | Against the places table, check left and right, the door hinge, what is behind the door, what is outside the window, occlusion and perspective. Are the shape and position of the fixed mark right? |
+| Time and light | Against the scene list, check the time of day, the direction of the key light and the shadows. Then check against the lines of this shot. |
+| Period | Check item by item against the period list. Enlarge and look for garbled characters on book pages, signs and clock faces. |
+| Empty space | Overlay the safe areas for subtitles and character introduction cards; they must not cover faces, hands or key objects. |
+| Sharpness | At the tightest crop actually used, look at eyes, weave and small text. |
+| Does it belong to this film | Go through the three "so" lines of the visual thesis one by one. Cover the content and look only at the texture: if it would not look out of place in another film, it has come out as the average. |
+| Has it drifted from the style sources | Put it beside the style sources and compare as described in "The ruler is the style sources". A surface that is flat in the source has grown a pattern in the new image; marks that can be counted in the source have spread into a mass; darks are muddier than in the source: all of these count as drift. |
 
-## 先试再成批
+## Test before batching
 
-越晚改越贵（事实 8），所以成批出图之前先试。
+The later a change, the more it costs (Fact 8), so test before generating images in batches.
 
-**算像素账。** 正式镜头逐张出独幅图。出图前先算：成片画幅是多少，这一镜最大裁切后还剩多少有效像素，够不够不放大直接用。预留运动裁切余量，记录原生尺寸和放大情况。尺寸是工具的参数，提示里写像素数和“最高分辨率”改不了它，按工具实际给的算。
+**Do the pixel arithmetic.** Final shots are made one at a time, each as a separate image. Work it out before generating: what the frame size of the finished film is, how many effective pixels remain after this shot's tightest crop, and whether that is enough to use without enlarging. Allow a margin for motion crops, and record the native size and any enlargement. Size is a parameter of the tool; writing a pixel count or "highest resolution" in the prompt does not change it, so calculate with what the tool actually delivers.
 
-**试装。** 每次只回答一个问题，开工前写下三样：要回答什么，怎样算过，不过怎么办。如“镜里和镜外的手能不能同步：单帧前进，触点不悬空算过；不过就让镜子出画”。先用色块、剪影和临时字幕试，只做这几镜用得到的造型和状态。
+**Fit test.** Each fit test answers one question only. Before starting, write down three things: what it is to answer, what counts as passing, and what to do if it fails. For example: "Can the hand in the mirror and the hand outside it stay in sync? It passes if, stepping frame by frame, the contact point never floats; if it fails, take the mirror out of frame." Test first with colour blocks, silhouettes and temporary subtitles, and make only the looks and states these few shots need.
 
-**小样。** 挑一处人物关系、一处动作交接、一处情绪转折，把台词、画面、声音、字幕走通成一个能播的小样。双人对话和连续动作这两种，小样里没测到哪一种，就补试哪一种，才好估全片要返工多少。片子里有自由镜的，小样带上一处换层。全片最快的一处运动和结尾的过渡也带进来：这两处的毛病只有连着看才看得出（经验值）。
+**Sample scene.** Pick one relationship between people, one handover of action and one emotional turn, and take lines, picture, sound and subtitles all the way through into a sample that plays. Of the two types, two-person dialogue and continuous action, run an extra test of whichever the sample scene did not cover; only then can you estimate how much rework the whole film will need. If the film has free shots, include one layer switch in the sample. Also bring in the fastest motion in the film, whether a push in, a pull out or a pan, and the transition at the ending: faults in these two places show only when you watch it through (observed).
 
-**成片的参数在这里定。** 定晚了全片重渲（事实 8），所以小样交稿时写明四样，请用户定：成片的尺寸，帧率，画里纸面上的字留不留、怎样做，片尾有没有字幕。试装时为别的目的用过的尺寸和帧率，比如为留推近的余量缩小过，不自动带进小样和成片；带了就写明，请他定（经验值）。
+**The finished film's parameters are fixed here.** Fixing them late means rendering the whole film again (Fact 8), so when you hand over the sample scene, state four things and ask the user to decide: the size of the finished film; the frame rate; whether writing on paper inside the picture is kept, and how it is made; and whether the ending has subtitles. A size or frame rate used in a fit test for some other purpose, such as shrinking the image to leave room for a push-in, does not carry over automatically into the sample scene or the finished film; if you do carry it over, say so and ask the user to decide (observed).
 
-**验**：在手机上照原速看一遍，照 [制作与核验](finish.md) 的“连着看，连着听”查那四样，并请用户也在手机上看。有人可找时，请没读过原著的人看，记下他第一次看懂动作的时刻；有换层的，看观众分不分得清。
+**Check**: motion and text are settled in the sample scene, so check them here and do not wait for the finished film (Fact 8).
 
-## 由用户定的
+- Watch it once on a phone at normal speed. Does the fastest push in, pull out or pan stutter? Measure how far the picture shifts between two neighbouring frames.
+- Go through it shot by shot: do subtitles or cards cover faces, hands or key objects? Does small writing on distant paper stay?
+- The sample scene has sound and cuts, so make cut strips for it too, with `sheet.py cuts --movie`, giving the sample scene's own timeline with `--plan`. For how to read them, see "Lock picture to the voice master" in [Scene design and storyboard](storyboard.md).
+- Ask the user to watch it on a phone too. If someone is available, ask a person who has not read the source text to watch, and note the moment they first understand the action; if there is a layer switch, see whether the viewer can tell the layers apart.
 
-口味和方向只有用户能定（前提）。去处和账号两段，找参照之前就要看。
+## What the user decides
 
-**两次定案。** 画风和小样各自请用户定，各自记 `--decision`。小样过了，再请他批准全片开工；认可小样不等于批准开工，要他明说。哪张好看由他定。
+Only the user can decide taste and direction (the Premise). Read the two parts on release scope and on the user's account before you start looking for references.
 
-### 用户的眼睛
+**Two decisions.** Ask the user to decide the style and the sample scene separately, and record each with its own `--decision`. Once the sample scene has passed, ask the user to approve the full production go-ahead; accepting the sample scene is not the same as approving the go-ahead, and the user has to say so explicitly. Which image looks good is the user's decision.
 
-用户看图时说过的喜欢和不喜欢，攒成一页，跨片子用。路径看公用设置；那里没写就问一次，问到的写回去，问不到先建在 `work/design/eye.md`，下一部开工时带过去。
+### The user's eye
 
-- 只记他亲口说的话，和他挑了哪张、没挑哪张、他说的为什么。照原话，带日期和图号；对来源图说的也记。每次他挑完，添一两句。
-- 不替他归纳成规律，也不把一句话扩大。他说某一张的颜色不好看，不等于以后不许用这种颜色。
-- 自己的理解另起一栏，标明没核过，用之前先问他。
-- 出比较稿之前读一遍。交稿时说明哪几张是照着它靠近或避开的，哪一张是有意去试它没说过的方向。只照已知的喜好出，他永远看不到新的东西。
+What the user has said they like and dislike when looking at images is collected on one page and used across films. It is `_shared/eye.md` in personal settings, unless the shared settings name another place. If the page is not there, run `setup.py init --lang` again with the working language, which adds what is missing; do not ask the user for a path and do not start a second page inside the film.
 
-### 去处：参照能带进去多少
+- Record only what the user actually said, which image they chose, which they did not, and the reason they gave. Keep their own words, with the date and the image number; record what they said about source images too. Add a sentence or two each time they choose.
+- Do not generalise it into rules on the user's behalf, and do not stretch a remark. If they say the colour of one image does not look good, that does not mean the colour can never be used again.
+- Keep your own interpretation in a separate column, marked as unverified, and ask the user before using it.
+- Read the page once before making comparison drafts. When you hand over, say which images move towards or away from what is on it, and which one deliberately tries a direction the user has not spoken about. If you follow only known preferences, the user will never see anything new.
 
-去处在改编方案里定，默认分两档（设置项：去处的分档）。方案里没定的看公用设置里的默认，那里也没有就按公开发做。
+### Release scope: how much of a reference may go in
 
-| 去处 | 在世作者的图 | 公版或 CC0 的图 |
+The release scope is decided in the adaptation plan. By default there are two levels (setting: Release scope levels). If the plan does not decide it, use the default in the shared settings; if there is none there either, treat the film as public.
+
+| Release scope | Images by living artists | Public-domain or CC0 images |
 | --- | --- | --- |
-| 自己和朋友看 | 可以存下来当风格参考图，可以把作者名写进提示。只取风格，不照搬构图、人物和哪一张具体的图 | 可以当参考图，名字和作品名直接写 |
-| 公开发 | 只看只学，学到的写成字再用。不当参考图，不写作者名。来源的小图只进参照表给人对照，不进出图的输入 | 可以当参考图，名字和作品名直接写 |
+| private (self and friends) | May be saved and used as style reference images, and the artist's name may be written in the prompt. Take only the style; do not copy the composition, the figures or any particular image | May be used as reference images; artist and work may be named directly |
+| public | Look and learn only; put what you learned into words before using it. Not used as reference images, and the artist is not named. Small images from the source go only into the reference table for people to compare, not into the image-generation input | May be used as reference images; artist and work may be named directly |
 
-在世作者的作品，哪一档都不照搬构图、人物和具体的某一张图。用了谁的哪几张，逐条记进 `refs.md`：以后从朋友看改成公开发，凡是拿在世作者的图当参考、或在提示里写了在世作者名字出的，都要重出。
+For work by living artists, neither level permits copying the composition, the figures or any particular image. Record in `refs.md`, entry by entry, whose images you used and which ones: if the film later changes from private to public, every image made with a living artist's image as a reference, or with a living artist's name in the prompt, must be remade.
 
-### 用用户的账号看
+### Browsing with the user's account
 
-要登录的平台，默认用户许可了才用他已经登录的浏览器去看（设置项：平台的许可）。许可记在公用设置里，一个平台一行。
+For platforms that require a login, by default use the browser the user is already logged into only after the user has permitted it (setting: Platform permissions). Permissions are recorded in the shared settings, one platform per line.
 
-- 那里记了可以用的，照记的范围用，不再问。
-- 没记的，第一次要用时问用户一次：这个平台他在浏览器里登录了没有，许不许用。把原话和日期记进公用设置。他没答之前先走公开渠道，参照表里写明这个平台没看。
-- 几个工程共用一个账号的，用之前在共用夹的 `in-use.md` 添一行：哪个平台，哪部片，几点开始，查什么；用完在那一行补上结束。看到别的片写了开始、没写结束，先走公开渠道，回头再看。
+- If a platform is recorded there as permitted, use it within the recorded scope and do not ask again.
+- If it is not recorded, ask the user once, the first time you need it: are they logged into this platform in the browser, and may you use it? Record their own words and the date in the shared settings. Until they answer, use public channels and note in the reference table that this platform was not looked at.
+- If several projects share one account, add a line to `in-use.md` in the personal settings folder (`_shared/`) before using it: which platform, which film, what time you started, what you are looking up; when finished, add the end to that line. If you see that another film has written a start but no end, use public channels first and come back later.
 
-用的时候：
+While using it:
 
-- 只搜索和浏览。不点赞、不关注、不收藏、不评论、不发消息，不打开私信和通知，不改任何设置。
-- 一次只为一个问题找，照人的速度看，看到至少三种不同的解法再停（约定）。不批量下载，不用脚本抓。
-- 碰到登录页、验证码或异常提示，停下来交给用户。
-- 候选截成小图拼联系表，每张带链接和一句“学它哪一样”，随比较稿一起交，可以和参照表拼在同一页。候选之间差别要大。
-- 换几个检索词和入口。只翻一个话题页的头几排、照页面顺序全收，不算找过。优先看有署名、出过书或参过展的插画作者。看着像机器生成的不收，拿不准的标出来。
+- Permission to browse is not permission to upload. Sending the manuscript, images or audio to an outside service is asked about in person, every time.
+- Only search and browse. Do not like, follow, save, comment or send messages; do not open direct messages or notifications; do not change any setting.
+- Search for one question at a time, browse at human speed, and do not stop until you have seen at least three different solutions (convention). Do not download in bulk, and do not scrape with scripts.
+- If you meet a login page, a CAPTCHA or an unusual warning, stop and hand it to the user.
+- Capture the candidates as small images on a contact sheet, each with its link and one sentence on "which quality to learn from it", and hand it over with the comparison drafts; it may share a page with the reference table. The candidates should differ widely from each other.
+- Try several search terms and entry points. Going through only the first few rows of one topic page and taking everything in page order does not count as having searched. Prefer illustrators who sign their work and have published books or exhibited. Do not keep anything that looks machine-generated, and mark the ones you are unsure of.
 
-### 和用户配合着出图
+### Making images together with the user
 
-用户手上有别的出图工具时，如 Midjourney，画风可以由他在那边出，在这边接着做。那一类工具给得出更多、更敢的样子；这边的绘图工具更听单子的话，守得住同一个人。两边各用所长（经验值，只做过一部）。他有没有、是哪一档，看公用设置；没记的问一次记下。他没有，就不走这条路。
+If the user has another image tool, such as Midjourney, the style can be produced by them over there and continued here. That kind of tool gives more looks, and bolder ones; the image tool this session draws with follows a brief more closely and can keep the same person the same. Each side does what it is good at (observed on one film only, with the tools used then; another pair of tools may differ). Whether the user has such a tool, and on which plan, is in the shared settings; if it is not recorded, ask once and record it. If they have none, do not take this route.
 
-- 那个工具默认不由程序去操作（设置项：别的出图工具由谁操作）：不替他点，不用脚本调。有的工具条款不许程序操作，改这一项之前先看它的条款。公开的图库和风格码页可以看。
-- 你做的：从图库里挑两三个贴着视觉主张的风格码或写法，写成三到五条可以直接粘贴的提示词（约定），每条带画幅，各写一句它赌的是什么、和别的几条差在哪。几条画同一刻、同一句内容，只换画风，才比得出来。
-- 他做的：自己跑，把挑中的图放进 `work/design/mj/`，说一句为什么挑它。照原话记进他那一页“眼睛”。
-- 接过来以后，他挑中的那几张算出处。照“记下挑中的，定下画材管什么”和“按表面写，不按画风写”对着它写画法段，出图时带着它，写明只取画法，图里的人和景不入画。风格码和原提示词记进 `look.md`，以后要补图，他还能照着跑。
-- 这边出的第一张先和他那一张并排，照“尺子是出处”比过，再往下做。两个工具差在哪里，这一步就露出来。
+- By default that tool is not operated by a program (setting: Who operates other image tools): do not click for the user and do not call it from a script. Some tools' terms forbid operation by a program, so read the tool's terms before changing this setting. Public galleries and style-code pages may be viewed.
+- Your part: from the galleries, pick two or three style codes or ways of wording that fit the visual thesis, and write three to five prompts that can be pasted directly (convention). Each carries the aspect ratio and one sentence on what it bets on and how it differs from the others. All of them draw the same moment with the same sentence of content and change only the style; only then can they be compared.
+- The user's part: run them, put the chosen images in `work/design/mj/`, and say in a sentence why they chose them. Record it in their own words on their eye page (`eye.md`).
+- Once you take over, the images the user chose count as style sources. Follow "Record the choice and fix what the medium governs" and "Write by surface, not by style" to write the technique block from them, and bring them along when generating, stating that only the way of drawing is taken and that the people and scenery in them do not enter the picture. Record the style codes and the original prompts in `look.md`, so that if more images are needed later the user can run them again.
+- Put the first image made here side by side with the user's image and compare them as described in "The ruler is the style sources" before going further. This step shows where the two tools differ.
 
-## 看见的问题
+## Problems you can see
 
-| 看见的问题 | 下一个动作 |
+| Problem you see | Next action |
 | --- | --- |
-| 伸手、交接、开门别扭 | 改机位，试动作前一瞬或完成后一瞬。能用一只手说明就减少交叠。 |
-| 跨镜换脸或空间错乱 | 并看首次出场、当前镜和下一镜。只重做受影响区域。改完回填设定。 |
-| 高清图进片变糊 | 先核源图像素，再查重复缩放、压缩和播放器预览。少量局部放大时披露，明显不足就重画。 |
-| 图发脏，或者机器味重 | 先对画法段：是不是一种表面一段、原样粘贴的。再看这一镜的单子里“远近和虚实”那一段写了没有。改一样，同一镜重出一张，放大到原像素和出处并排比。 |
+| Reaching, handing over or opening a door looks awkward | Change the camera position, or try the instant before the action or the instant after it is complete. If one hand can explain it, reduce the overlap. |
+| Faces change or space is confused across shots | Look at the first appearance, the current shot and the next shot together. Redo only the affected area. Write the change back into the design bible. |
+| A high-resolution image turns soft in the film | Check the source image's pixels first, then look for repeated scaling, compression and player preview. Disclose a small local enlargement; if it is clearly short of pixels, redraw it. |
+| The image is muddy, or has a strong machine look | Check the technique block first: is it one paragraph per surface, pasted verbatim? Then see whether the "Distance and focus" part of this shot's brief was written. Change one thing, remake the same shot, enlarge to actual pixels and compare it side by side with the style sources. |

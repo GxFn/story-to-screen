@@ -1,22 +1,22 @@
-# 语言：中文
+# Language: Chinese
 
-成片语言是设置项（设置项：成片语言）。这一份是语言为中文时读的，和 [声音稿](script.md)、[录音与合稿](voice.md)、[排片、字幕、修订与交付](finish.md) 一起用：那三份讲换了语言也成立的规矩，这里只放中文才有的规矩和数。
+The film language is a setting (setting: Film language). Read this file when the language is Chinese, together with [Voice script](script.md), [Recording and assembling the voice master](voice.md) and [Timeline and delivery](finish.md): those three hold the rules that stand in any language, and this one holds only the rules and figures specific to Chinese.
 
-`prep.py` 从公用设置读“成片语言”，没填就按英文算，所以做中文片要先填上，或在子命令前面加 `--lang zh`。语言是中文时，脚本估时默认按每秒 3.8 个汉字，试音实测出来不一样，用 `check --chars-per-sec` 改。
+`prep.py` reads "Film language" from the shared settings and calculates as English when it is not filled in, so for a Chinese film fill it in first, or add `--lang zh`, as in `prep.py -p "$P" --lang zh check`. When the language is Chinese, the script estimates time at 3.8 Chinese characters per second by default; if a test recording measures differently, change it with `check --chars-per-sec`.
 
-## 写给耳朵
+## Write for the ear
 
-- 一句常用 8–14 字（约定），超过 16 字先拆句（取自字幕一行的字数规范，见 [方法依据](basis.md)）。`check` 默认按 16 字报超长，可用 `--max-chars` 改。
-- 长定语拆开。“那个穿着黑大衣站在门口的男人”改成“门口站着个男人，穿黑大衣”。
-- 清掉译文腔。“当……的时候”改成按先后说；“做出决定”改成“决定”；“被”能改主动就改；一句里两个以上的“的”就拆。
-- 同音会听岔的词换掉，单字词能换成双字词就换。
+- A line is usually 8–14 characters (convention); above 16 characters, split it (taken from the standard for the number of characters in one subtitle line, see [Basis for the method](basis.md)). `check` reports lines over 16 characters by default; change this with `--max-chars`.
+- Break up long modifiers. Change “那个穿着黑大衣站在门口的男人” (the man wearing a black overcoat standing in the doorway) to “门口站着个男人，穿黑大衣” (a man stood in the doorway, in a black overcoat).
+- Clear out translationese. Change “当……的时候” (at the time when …) to telling things in the order they happened; change “做出决定” (make a decision) to “决定” (decide); turn “被” (the passive marker) into the active wherever you can; split a line that has two or more “的” (the modifier particle).
+- Replace words that are easily misheard because they sound like others. Where a two-character word can replace a single-character one, use it.
 
-## 录音
+## Recording
 
-- 表演提示里写明用普通话，写法见 [接法：千问](engine-qwen-mlx.md) 的例子。
-- 多音字和读错的字，先改口语措辞、标点或表演提示，再试听相邻语意一起补录。
+- State in the performance direction that Mandarin is to be used; for the wording see the example in [Engine: Qwen3-TTS](engine-qwen-mlx.md).
+- For characters with several readings and characters that are misread, first adjust the spoken wording, the punctuation or the performance direction, then try it and re-record it together with the neighbouring lines of the same meaning.
 
-## 字幕
+## Subtitles
 
-- 一条字幕就是一句，字数照上面“写给耳朵”的 8–14 字，上限 16 字。
-- 1080p 的参考值：自述 53 px 粗宋体，配描边与贴字阴影（经验值）。
+- One subtitle is one line, with the length given under "Write for the ear" above: 8–14 characters, limit 16.
+- Reference values for 1080p: narration in 53 px bold Song typeface, with an outline and a shadow close to the characters (observed on one film).

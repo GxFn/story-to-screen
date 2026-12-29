@@ -1,36 +1,38 @@
-# 录音与合稿
+# Recording and assembling the voice master
 
-- **依的事实**：每段声音都是独立生成的，不给约束就像换了一个人（事实 5），所以一人一张卡、一把声音演到底，后面的录音拿稳定的样段比对，首条确认以后可以接着它录。不给具体的锚，配音会念平（事实 6），所以每段写明在哪里、对谁说、想让他做什么。画面的时长由声音定（事实 7），所以全稿录完合成一条母带，分句表就是后面所有工序的钟。
-- **做成什么**：声音卡、候选、定稿表 `picks.json`、母带和分句表。
-- **怎样算做完**：用户认可试声；全稿合稿以后按 [省上下文的复听](review.md) 消项。在那之前不锁画面。
+- **Facts it rests on**: every piece of sound is generated independently, and without constraints it sounds like a different person (Fact 5), so each person has one card and one voice carries them to the end; later recordings are compared against a stable reference take, and once the first take is confirmed you can record on from it. Without a concrete anchor the voice reads flat (Fact 6), so for every segment write where it happens, who is being addressed and what the speaker wants them to do. The length of the picture is set by the sound (Fact 7), so once the whole script is recorded it is assembled into one voice master, and the cue sheet is the clock for every step after it. The later a change, the more it costs (Fact 8), so whatever is wrong in the sound is found here and not in the finished film.
+- **What it makes**: the locked voice script, voice cards, takes, the picks file `picks.json`, the voice master and the cue sheet.
+- **What counts as done**: the voice audition has been audited, the user has approved it, and the script is locked; after the whole script is assembled, every item is cleared as described in [Re-listening without burning context](review.md), and the voice master has been listened to once from start to end in playback order. Do not lock the picture before that.
 
-引擎路径和预设名跟着机器和引擎走，见所用引擎的那一份接法；合稿脚本的硬要求和默认值照下文。
+Engine paths and preset names depend on the machine and the engine; see the file for the engine you use. The assembly script's hard requirements and defaults are given below.
 
-## 先判断哪一把声音能演完整本
+## First decide which voice can carry the whole piece
 
-试声之前，把每个主要人物是什么人写成一句话，请用户看过再录（前提）。这个人是什么人只有他能定；录完才发现方向错，一轮试声白做（经验：《老人与海》的老人先录成了苍老的声音，用户说他是勇敢的渔民）。
+The audition needs only a **revised** script, one that has been through its four passes; see "Script lock" in [Voice script](script.md). Before it, write one sentence for each main character on what kind of person they are, and have the user read it before you record (the Premise). If the user already gave these sentences before the visual thesis was written, use those in `work/design/look.md`. Only the user can decide what kind of person this is. If the direction turns out wrong after recording, a whole audition round is wasted (observed: an old fisherman was first recorded with a frail, aged voice, and the user said he is a brave man).
 
-为每人写一张短卡。记录角色、年龄感、与听者的距离、语速、停连、最常见的句尾、绝不使用的腔调、演员预设、稳定试音和极端情绪试音。为每段另写“在哪里，对谁说，想让他做什么，哪一个字要收住”。力度 1–5 只在本场比较，避免机械换算成音量。
+Write a short card for each person. Record the character, the sense of age, the distance from the listener, speaking rate, pauses and links, the most common sentence ending, the manner never to be used, the actor preset, a stable audition take and an audition take at an emotional extreme. For each segment also write "where it happens, who is being addressed, what the speaker wants them to do, which word has to be held back". Force 1–5 is compared only within the scene; do not convert it mechanically into volume.
 
-先试三种关系。私下问答听潜台词，自述接公开答话听声线，冲突平息听演员能否恢复原来的说话方式。用相同台词和画面，在听感音量接近时盲听候选。第一人称的片子，选定主角后，他的自述和他自己的对白共用同一角色名、预设及稳定样段。第三人称的旁白另选一把声音，不和哪个角色共用。现场话改变对象、呼吸和力度。配角分别设计，避免清一色播音腔。
+Try three relationships first. A private question and answer, to hear the subtext. Narration running into a public reply, to hear the voice itself. A conflict dying down, to hear whether the actor can return to the original way of speaking. Use the same lines and the same picture, and listen to the candidates blind with perceived loudness close to equal. For a first-person film, once the protagonist is chosen, their narration and their own dialogue share one character name, one preset and one reference take. A third-person narrator gets a separate voice, shared with no character. Lines spoken on the spot change the person addressed, the breath and the force. Design each supporting role separately, and avoid giving everyone the same announcer's delivery.
 
-每本书按人物另选声音。已有片子的特殊混声、导演指令和选条以原工程为准。
+Choose voices afresh for each book, according to its people. For an existing film, its special mixing, directing instructions and chosen takes follow the original project.
 
-## 录音
+## Recording
 
-先查用户指定的工具和现有环境。随技能带的只有一种引擎的接法，见 [接法：千问](engine-qwen-mlx.md)。用别的引擎，照下面的规矩自己接，录出的 WAV 和同名 JSON 放进 `work/voice/takes/`，合稿和复听的脚本照常用。没有能用的引擎，仍可用已有 WAV 做合稿和复审。换服务涉及外传、付费或换声时先确认范围。
+First check the tool the user named and the existing environment. The skill comes with wiring for one engine only, see [Engine: Qwen3-TTS](engine-qwen-mlx.md). To use another engine, wire it yourself by the rules below, and put the recorded WAV files and the JSON files of the same name into `work/voice/takes/`; the assembly and re-listening scripts then work as usual. If no engine is available, you can still assemble and review existing WAV files. Paying, sending the manuscript, images or audio to an outside service, and creating a persistent voice are each asked about in person, every time. Changing the voice of a character is also the user's decision.
 
-- 一人一张卡，同一个人的录音都照它。
-- 把同一人的连续语意按段录，一段可以包含几句。编号带上它盖住的条号和第几次录，如 `s001-002a`。问答转人、听者变化或大动作处切段。一段放得下几句、多长会截尾，跟着引擎走，数在共用夹的工具页。先试录再按章安排批次。
-- 每段写明在哪里、对谁说、想让他做什么，放进表演提示。表演提示不读出来，读出来的只有台词。
-- 保留已选文件，补录用新编号。改变参数、种子或另取候选时保留对照。
-- 录完逐条听。固定同人基础语气和音量距离。首句、末句、易读错的人名、数字和角色切换优先听。遇到读音、重音、停连、换嗓问题，先改口语措辞、标点或表演提示，再试听相邻语意一起补录。某种语言特有的读错，见这部片的语言那一份。
+Record the whole script only after the user has approved the audition and the script is locked.
 
-## 合成可复听的对白母带
+- One person, one card, and every recording of that person follows it.
+- Record one person's continuous meaning segment by segment; a segment can contain several lines. The number carries the line numbers it covers and which attempt it is, such as `s001-002a`. Cut the segment where a question and its answer change speakers, where the listener changes, or at a large action. A question and answer spoken by one person stay together. How many lines fit in a segment, and the length at which the ending gets cut off, depend on the engine; the figures are on the tools page in personal settings. Make a trial recording first, then schedule batches by chapter.
+- For every segment write where it happens, who is being addressed and what the speaker wants them to do, and put it in the performance direction. The performance direction is not read aloud; only the lines are.
+- Keep the files already chosen, and use a new number for re-recordings. When you change parameters or the seed, or take another candidate, keep the old one for comparison.
+- After recording, listen to every take. Hold the same person's basic tone and volume distance steady. Listen first to the first line, the last line, easily misread names, numbers, and switches between characters. For a problem with pronunciation, stress, pauses or a changed voice, first adjust the spoken wording, the punctuation or the performance direction, then try it and re-record it together with the neighbouring lines of the same meaning. For misreadings peculiar to one language, see the file for this film's language.
 
-按源 WAV 实听确认起音、尾音、内部停顿，先安排呼吸再调整增益。为每段选条，记录来源、剪点、整体增益和段后空白。剪点留出辅音和气口。全段有轻微响度差可用 `gain_db`，严重漂移优先重录。多人叠说另用多轨工程，分别给干声建复听表。
+## Assemble a voice master you can re-listen to
 
-`work/voice/picks.json` 示例中的时间仅示意。文件相对定稿表，`start/end` 及每句 `a/b` 都从该条源 WAV 的第 0 秒起算。`end` 可略去以用到文件尾。`gap` 只加在整段之后。一个 take 里可列多句，保留中间自然呼吸。要在两句中间留出一段空白给画面，就在气口处拆成两条 take，前一条加 `gap`。下例取自 [接法：千问](engine-qwen-mlx.md) 任务例子里的 `s001-002a` 那一段。
+Confirm the onset, the tail and the internal pauses by actually listening to the source WAV; arrange the breathing first and adjust gain afterwards. Choose a take for each segment, and record its source, cut points, overall gain and the silence after it. Leave room for consonants and breaths at the cut points. A slight loudness difference across a whole segment can be fixed with `gain_db`; for serious drift, prefer re-recording. When several people talk over each other, use a separate multitrack project and build a re-listening index for each dry voice.
+
+The example below picks up the two takes recorded in [Engine: Qwen3-TTS](engine-qwen-mlx.md): the same numbers, the same speaker, the same Chinese lines. In English, line 1 is "That day, the rain had just stopped.", line 2 "In the station, only the two of us were left.", line 3 "The last bus was still forty minutes away." The times and the sixteen characters at the end of each file name are illustrative; use your own.
 
 ```json
 {
@@ -38,12 +40,22 @@
   "takes":[
     {"file":"takes/s001-002a-4f1c9a2b7d3e8f60.wav","start":0.04,"end":4.86,"gain_db":-0.5,"gap":0.65,
      "cues":[
-       {"i":1,"ch":1,"who":"叙述者","role":"自述","a":0.12,"b":1.85,"line":"那天，雨刚停。"},
-       {"i":2,"ch":1,"who":"叙述者","role":"自述","a":2.14,"b":4.70,"line":"车站里，只剩下我们两个人。"}
+       {"i":1,"ch":1,"who":"Lin An","role":"narration","a":0.12,"b":1.85,"line":"那天，雨刚停。"},
+       {"i":2,"ch":1,"who":"Lin An","role":"narration","a":2.14,"b":4.70,"line":"车站里，只剩下我们两个人。"}
+     ]},
+    {"file":"takes/s003a-90b7e25d1c64fa38.wav","start":0.05,"end":3.10,"gap":1.13,
+     "cues":[
+       {"i":3,"ch":1,"who":"Lin An","role":"narration","a":0.15,"b":2.75,"line":"末班车还要等四十分钟。"}
      ]}
   ]
 }
 ```
+
+What to write in `work/voice/picks.json`:
+
+- File paths are relative to the picks file. `start/end` and each line's `a/b` are counted from second 0 of that take's source WAV. `end` can be omitted to use the file to its end.
+- `gap` is added only after the whole segment. One take can list several lines and keeps the natural breaths between them. To leave a stretch of silence for the picture between two lines, split at the breath into two takes and give the first one a `gap`.
+- `i` is the line number in the voice script, a positive integer written without quotes, used once. `ch`, `who` and `line` cannot be empty, and `role` is `narration` or `dialogue` (or `自述`, `对白`) and nothing else. The script stops at the first entry that breaks these rules. It cannot tell whether the times and the words are right; that takes listening.
 
 ```sh
 python3 -B "$S/scripts/mix.py" -p "$P" --plan "$P/work/voice/picks.json" --name v01
@@ -51,6 +63,20 @@ M="$P/work/voice/mix/v01"
 python3 -B "$S/scripts/review.py" -p "$P" index --wav "$M/master.wav" --cues "$M/cues.json"
 ```
 
-输出 48 kHz 双声道居中 PCM16、母带秒数分句表和 `measure.json`。每段只做剪点约 3 ms 淡化与指定增益，整轨按响度和真峰值上限取一次总增益。响度与峰值有冲突时优先保峰值。单句之间的平衡由选条和听审决定。《局外人》全片人声实测约 −18.7 LUFS、−2.6 dBTP，可作参照。慎加声音，先让纯人声和有意义的安静成立。保留干声母带。加环境或音乐时单列轨道，另查最终混音。
+With the example above, the voice master is 10 seconds long and its `cues.json` puts line 1 at 0.43–2.16 seconds, line 2 at 2.45–5.01 and line 3 at 5.92–8.52. These are the seconds used when locking the picture; the timeline made from them is in [Timeline and delivery](finish.md).
 
-先按复听流程消除问题再锁画面。不同版本用新目录，保留上版的 WAV 和分句表，以便 A/B 对照。
+The output is 48 kHz two-channel centred PCM16, a cue sheet in voice master seconds, and `measure.json`. Each segment gets only a fade of about 3 ms at the cut points and the gain you specified; the whole track gets one overall gain, set by the loudness target and the true-peak ceiling. When loudness and peak conflict, protect the peak first. Balance between individual lines is decided by choosing takes and by listening. The voices across one whole film came to about −18.7 LUFS and −2.6 dBTP (observed), which can serve as a reference. Be cautious about adding sound; first make the voices alone, and silence that means something, hold up. Keep the dry voice master. If you add ambience or music, put it on its own track and check the final mix separately.
+
+Clear the problems through the re-listening process before you lock the picture. Use a new folder for each version, and keep the previous version's WAV and cue sheet for A/B comparison.
+
+## Listen to the voice master once from start to end
+
+Whether one person sounds like the same person throughout is settled the moment the voice master is assembled, and has nothing to do with the picture. The later a change, the more it costs (Fact 8), so check it here and do not wait for the finished film. Line-by-line re-listening plays one line and its neighbours at a time; it cannot let you hear distance and timbre drifting across dozens of lines (Fact 9). So before locking the picture, listen to the voice master once from start to end, in playback order.
+
+- First fix one reference for each person who speaks: the stretch the user approved at the audition.
+- Listen to one person's lines back to back in playback order, and compare every line with that reference for distance, timbre and loudness. Do not sample. For the ways of listening and how to record where you have got to, see "Pick one way of listening first" in [Re-listening without burning context](review.md).
+- Register misread words, clipped tails and cut-off sentence endings in the same pass.
+- Where there is a problem, re-record and reassemble through the re-listening process, and listen again to the lines affected. Lock the picture only when all are cleared.
+- If the current session cannot hear audio, mark this `unchecked` in the acceptance checklist and say so when handing over to the user. Do not let loudness figures stand in for it.
+
+A narrator's voice that drifts near and far has been found only after a film was handed over, and most of the lines then had to be changed (observed). The fault was already in the voice master.

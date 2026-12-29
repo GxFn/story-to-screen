@@ -1,35 +1,45 @@
-# 排片、字幕、修订与交付
+# Timeline, subtitles, revisions and delivery
 
-- **依的事实**：画面的时长由声音定（事实 7），所以母带和分句表是钟，每个切点、每条字幕都从它算到帧。画、声音、字幕三路同时进来（事实 1），所以字不压脸、手和关键物，长句按意群分开。做的人看不见自己省掉的（事实 9），所以技术核验过了，仍要看过、听过，并照本片的验收表逐项过。三路的毛病多半出在它们合起来的那一刻，静止的表和联系表查不出，所以成片要从头连着看、连着听。会话会断（事实 10），所以每版另存，修订留前后对照。
-- **做成什么**：排片表 `work/timeline.json`、带字画面、封装好的成片、核验报告、`release/readme.md`。
-- **怎样算做完**：技术核验、感官检查和本片验收表都过。命令跑通不等于过；没看过实物的照实留“未检查”，有未检查的不说全过。
+- **Facts it rests on**: the length of the picture is set by the sound (Fact 7), so the voice master and the cue sheet are the clock, and every cut point and every subtitle is calculated from them down to the frame. Picture, sound and subtitles arrive together (Fact 1), so text does not cover faces, hands or key objects, and long lines are split by sense group. The maker cannot see what they left out (Fact 9), so after technical verification passes you still have to watch, listen, and go through this film's acceptance checklist item by item. The faults that exist only in time have each been checked at an earlier step, the first one where they exist (Fact 8), so the finished film is checked only for whether it was put together as decided, and then watched once from the start as the audience would. Sessions break off (Fact 10), so save every version separately and keep before-and-after comparisons of revisions.
+- **What it makes**: the timeline `work/timeline.json`, the picture with text, the muxed finished film, the verification report, and `release/readme.md`.
+- **What counts as done**: technical verification, the check that the mux follows what was decided, and this film's acceptance checklist all pass; the film has been watched once from the start; the release has been audited. A command that runs without error is not a pass; anything whose real output nobody has looked at stays honestly marked `unchecked`, and while anything is unchecked, do not say everything passed.
 
-尺寸是一部成片用过的（经验值），字号和字体见这部片的语言那一份，中文的是 [语言：中文](lang-zh.md)；帧率和编码是脚本的默认做法。
+The dimensions are ones used on one film made so far (observed). For type size and typeface see the file for this film's language; for Chinese it is [Chinese](lang-zh.md). The frame rate and encoding are the scripts' default behaviour.
 
-## 从母带排到帧
+## From the voice master down to frames
 
-1. 以已选母带和 `cues.json` 为时钟。尺寸和帧率是用户在小样那个停点定的（见 [设定、画风与画稿单](picture-stills.md) 的“先试再成批”），照他定的排。他没定过的，从 1920×1080、24 fps、16:9 起，并在交稿时写明这是默认值，不是他定的。有推拉、平移的片子，帧率按全片最快的一段定：量相邻两帧画面移了多少像素，看得出一顿一顿，就加帧率或放慢运动（数见共用夹的工具页）。既有片沿用批准的尺寸、时钟、节奏和排版。母带零点与开画的差值记为 `offset` 秒。每个声音边界独立计算 `round((秒数 + offset) × fps)`，避免逐句累加舍入误差。保留足够片尾。声音已含片头时用零偏移。
-2. 对照条号给动作和反应留时间。镜头尽量切在呼吸间。《局外人》一次交枪动作，上一句在 211.84 秒结束，212.000 秒切镜，下一句在 212.255 秒开口。把动词、落点和新信息分清。远景与近景变化要有因果。
-3. `work/timeline.json` 保存连续帧区间，`a` 含、`b` 不含。外部给出含首尾的 745–812 时转换成 `[745,813)`。`chapters` 和 `shots` 从 0 连续覆盖到 `frames`。字幕、人物卡独立定时。`voiceA/voiceB` 是含片头的视频秒数。`subs` 的 `tag` 是字幕上显示的署名：自述句写自述，对白写说话人的名字，声音稿里有 `tag` 的接在后面，如 `雷蒙 · 画外`。`shots` 的 `path` 新工程一律相对工程根。`film.py` 读尺寸、帧率、`offset`、章名、镜号和各段的帧区间；`sheet.py board` 另从镜头表的底图栏取图。`shots` 的 `path`、`cast` 和 `subs` 里的字是留给本片渲染工程的：按帧取图、叠字幕和人物卡都在那里做，技能里没有随附渲染器。示意数据如下。
-   
+1. Use the chosen voice master and `cues.json` as the clock. The dimensions and frame rate were decided by the user at the sample scene gate (see the "Test before batching" section of [Still illustration](picture-stills.md)); lay out the timeline to that decision. If the user has not decided, start from 1920×1080, 24 fps, 16:9, and state at handover that this is the default and not the user's decision. For a film whose camera moves, set the frame rate by the fastest push in, pull out or pan in the whole film: measure how many pixels the picture shifts between two neighbouring frames, and if you can see it stutter, raise the frame rate or slow the move (figures are on the tools page in personal settings). An existing film keeps its approved dimensions, clock, rhythm and layout. Record the difference between the voice master's zero point and the first picture as `offset`, in seconds. Calculate `round((seconds + offset) × fps)` independently for every sound boundary, so that rounding errors do not accumulate line by line. Leave enough tail at the end. When the sound already includes the opening sequence, use zero offset.
+2. Going by line numbers, leave time for actions and reactions. Cut between breaths wherever possible. In one film, where a gun is handed over, the previous line ends at 211.84 seconds, the cut comes at 212.000 seconds, and the next line starts at 212.255 seconds. Keep the verb, the landing point and the new information distinct. A change between wide and close needs a cause.
+3. `work/timeline.json` stores continuous frame intervals, `a` inclusive and `b` exclusive. When an outside source gives 745–812 with both ends included, convert it to `[745,813)`. `chapters` and `shots` cover continuously from 0 to `frames`. In a new project the `path` in `shots` is always relative to the project root.
+   - `voiceA/voiceB` are video seconds including the opening sequence: cue sheet seconds plus `offset`. They say when the voice sounds. `a/b` in `subs` say when the subtitle is on screen. The two are separate: the example gives them the same start and end, but a subtitle may come up a few frames early or stay a few frames longer. Character introduction cards are timed independently too.
+   - Everything the audience will read is in the film language: `label`, `name` and `role` in `cast`, `tag` and `line`. `who` is not shown; it is the speaker's name exactly as in the voice script. `tag` is the credit on the subtitle: for narration write the word for narration, for dialogue the speaker's name, and where the voice script has a `tag`, append it, such as `Raymond · off-screen` in an English film.
+   - `film.py` reads the dimensions, the frame rate, `offset`, chapter names, shot numbers and the frame intervals; of `cast` and `subs` it checks only that the times fit the film and that no `i` is repeated. `sheet.py cuts` reads the cuts, the lines and, unless `--movie` is given, the image in `path`; `sheet.py board` takes its images from the Base image column of the shot list instead. `cast` and the subtitle text are there for this film's own render project: fetching images by frame and overlaying subtitles and cards are all done there, and the skill does not ship a renderer.
+
+The example carries on from the voice master in [Recording and assembling the voice master](voice.md): the same three lines and the same speaker, one second of opening sequence before the sound, 24 frames a second. Both cuts fall in the gap between two lines.
+
 ```json
 {
- "width":1920,"height":1080,"fps":24,"frames":192,"offset":1,
- "chapters":[{"a":0,"b":192,"label":"上 · 一　车站"}],
- "shots":[{"id":1,"a":0,"b":96,"path":"work/art/01.png"},{"id":2,"a":96,"b":192,"path":"work/art/02.png"}],
- "cast":[{"a":24,"b":85,"name":"林安","role":"站长的女儿"}],
- "subs":[{"i":1,"a":39,"b":87,"voiceA":1.7,"voiceB":3.45,"who":"林安","tag":"自述","line":"那天，雨刚停。"}]
+ "width":1920,"height":1080,"fps":24,"frames":264,"offset":1,
+ "chapters":[{"a":0,"b":264,"label":"第一部·一　车站"}],
+ "shots":[{"id":1,"a":0,"b":79,"path":"work/art/01.png"},{"id":2,"a":79,"b":155,"path":"work/art/02.png"},{"id":3,"a":155,"b":264,"path":"work/art/03.png"}],
+ "cast":[{"a":24,"b":76,"name":"林安","role":"站长的儿子"}],
+ "subs":[
+  {"i":1,"a":34,"b":76,"voiceA":1.43,"voiceB":3.16,"who":"Lin An","tag":"自述","line":"那天，雨刚停。"},
+  {"i":2,"a":83,"b":144,"voiceA":3.45,"voiceB":6.01,"who":"Lin An","tag":"自述","line":"车站里，只剩下我们两个人。"},
+  {"i":3,"a":166,"b":228,"voiceA":6.92,"voiceB":9.52,"who":"Lin An","tag":"自述","line":"末班车还要等四十分钟。"}]
 }
 ```
 
-## 合成有字画面
+In English, the chapter label is "Part One · I  The Station", the card reads "Lin An, the stationmaster's son", and the credit is "narration".
 
-用工程已有的合成工具或为本片生成可重跑的逐帧渲染工程。新工程把素材路径、帧表、字体、运动和版本存在本书目录。先做开场、复杂对白、暗场和日夜转场的短测，再出全片。
+## Compositing the picture with text
 
-- 按帧号取镜头，`u=(f-a)/max(1,b-a-1)`。从原始分辨率直接裁到输出画幅，控制最大裁切。按底图、人物和动作、受光或记忆层、渐变、章名与介绍卡、对白与自述的顺序合成。日夜变化只作用在场景层。阴影跟随角色运动。新人物先给能认出脸的近景，卡上写姓名和关系。
-- 旁白在底部，人物台词放说话者一侧署名，画外另标。逐镜确定卡片位置，避开眼睛、手、关键物和其他文字。长句按意群分开。章号与标题按实际字形边界量间距。先看手机缩图再看原尺寸。
-- 1080p 的参考值：章号到章名可见空隙 34 px；自述的字号和字体见这部片的语言那一份。含自述的整镜固定底部 212 px 渐变，最深 44%，只有文字按句淡入淡出。纯对白镜不加该底层。遇重要物件局部减淡。避免逐句开关造成闪烁。
-- 用本片渲染器输出连续无损帧或高质量带字画面。可将从 0 开始的已合成 sRGB 帧序列编码为中间片。核对实际颜色管理与 BT.709 转换，避免重复变换。以下例子假定全范围 RGB 的高清成片帧，色彩转换按实际输入调整。
+Use the project's existing compositing tool, or generate a frame-by-frame render project for this film that can be run again. A new project keeps asset paths, the frame table, typefaces, motion and versions in this book's folder. First make short tests of the opening, complex dialogue, a dark scene and a day-to-night transition, then render the whole film.
+
+- Pick the shot by frame number, with `u=(f-a)/max(1,b-a-1)`. Crop directly from the original resolution to the output frame, and control the maximum crop. Composite in this order: base image, people and action, lighting or memory layer, gradient, chapter names and character introduction cards, dialogue and narration. Day and night changes act only on the scene layer. Shadows follow the character's movement. Give a new character a closer shot first, where the face can be recognised, with their name and relation on the character introduction card.
+- Voice-over goes at the bottom. A character's lines go on the speaker's side with a credit, and off-screen lines are marked separately. Decide the card position shot by shot, clear of eyes, hands, key objects and other text. Split long lines by sense group. Measure the spacing between chapter number and title by the actual glyph edges. Look at a phone-sized thumbnail first, then at original size.
+- Reference values for 1080p: the visible gap between chapter number and chapter name is 34 px; for the type size and typeface of narration see the file for this film's language. A shot containing narration keeps a fixed 212 px gradient at the bottom for the whole shot, 44% at its darkest, and only the text fades in and out line by line. Shots with dialogue only do not get this underlay. Lighten it locally where it meets an important object. Avoid flicker caused by switching it on and off line by line.
+- Use this film's renderer to output a continuous lossless frame sequence or a high-quality picture with text. You can encode a composited sRGB frame sequence starting from 0 into an intermediate file. Check the actual colour management and BT.709 conversion, and avoid converting twice. The example below assumes full-range RGB high-definition finished frames; adjust the colour conversion to the actual input.
 
 ```sh
 ffmpeg -nostdin -v error -framerate 24 -start_number 0 -i "$P/work/frames/%06d.png" \
@@ -37,47 +47,44 @@ ffmpeg -nostdin -v error -framerate 24 -start_number 0 -i "$P/work/frames/%06d.p
   -c:v libx264 -crf 0 -preset veryfast -an "$P/work/picture-v01.mp4"
 ```
 
-## 封装和检查
+## Mux and check
 
-`film.py mux` 接收已经合成好的带字画面。它按时间表在声音前后补静音、嵌章名、编码音频，常规模式用 H.264 yuv420p、CRF 15、无 B 帧，镜头开始处强制关键帧。脚本面向整帧率和一条主音轨。若只换声，已核实画面时长和所有切点不变时加 `--copy-video`，这时 `--picture` 要指向已核验的上一版正片，不指向无损中间片，输出和报告另起名，并按原画面检查视频包。录音变长时先重排受影响区间，检查所有后续章点、嘴边对白和片尾。
+`film.py mux` takes a picture that already has its text composited. Following the timeline, it delays the sound by `offset` and pads silence before and after it, embeds chapter names and encodes the audio. The normal mode uses H.264 yuv420p, CRF 15, no B-frames, and forces a keyframe at the start of every shot. The script is meant for whole-number frame rates and one main audio track. If you are only replacing the sound, and have confirmed that the picture duration and all cut points are unchanged, add `--copy-video`; in that case `--picture` must point to the previous verified finished film and not to the lossless intermediate, the output and the report get new names, and the video packets are checked against the original picture. When a recording gets longer, re-lay the affected interval first, and check every later chapter point, lines spoken on camera and the ending.
 
 ```sh
 F="$S/scripts/film.py"
 L="$P/work/timeline.json"
-M="$P/work/voice/mix/v01"    # 当前这一版的合稿目录
+M="$P/work/voice/mix/v01"    # assembly folder of the current version
 python3 -B "$F" --plan "$L" --report "$P/work/verify-v01.json" mux \
   --picture "$P/work/picture-v01.mp4" --audio "$M/master.wav" --out "$P/release/film-v01.mp4"
 ```
 
-先核查输出参数、解码、时间戳、关键帧、章点和音轨长度，再按下面顺序看听。核验通过仍要检查镜头内容和听感。
+First verify the output parameters, decoding, timestamps, keyframes, chapter points and audio track length, then watch and listen in the order below. Verification covers the file, not the sense: it does not look at the pictures, and it cannot tell whether the voice and the subtitles in the real film arrive together. Those have to be watched and heard.
 
-- 取每镜首、中、尾及切点前后帧，自动落本地联系表，按章只看当前一小组。完整命令在 SKILL.md，都要带 `--plan` 和 `--movie`。`film` 加 `--points three --shots 1-10` 出一章的三帧联系表，三帧各让开镜头两端两三帧；要看切点本身，用 `zoom --shots 6 --frame b` 和 `zoom --shots 7 --frame a` 取相邻两镜的末帧和首帧。`zoom --shots 6,13` 放大可疑的几镜。图在 `work/log/sheets/`。疑点回到成片原尺寸。对着设定表和场次表查，不凭印象。再按 `work/accept.csv` 逐项过，结果写回表里，没看过实物的留未检查。核对人物年龄和手、道具左右、房间内外、时段、稳定文字和渐变。与原画同一区域比清晰度。
-- 听首尾、连续对白、最响最轻处与切点。在电脑和窄屏检查字距、换行、遮挡。既有视频复审按用户要求审完全片或指定范围。全片通听须从实际封装的声音检查，母带与 AAC 结果分开记。
-- 纯画面修订先标准许改动的帧和区域。保留旧底图与原音轨，在可以独立解码的边界局部重做，复用其他编码包。记录上一镜、改动镜、下一镜前后对照。跨 GOP 或全片重编码不能直接承诺包相同。全局改字幕只比较整条音频、章点与视频时码。指定可变范围时再加 `--ranges`，这里首尾都含。
+- Look at frames on local contact sheets, only the current small group, chapter by chapter. The full commands are in SKILL.md; `film` and `zoom` need `--plan` and `--movie`. `film` with `--points three --shots 1-10` gives the first, middle and last frame of each shot in a chapter, each kept two or three frames clear of the ends. `zoom --shots 6,13` enlarges the few shots you doubt. For the frames on either side of each cut, use `cuts --movie`; add `--shots` to see only the cuts leading into certain shots. If the movie and the timeline differ in length by more than a second, the command stops, because it would be taking frames from the wrong version; add `--allow-mismatch` only when you know why they differ. The images are in `work/log/sheets/`, in a new folder each time; a name you give with `--name` is never overwritten. Take doubts back to the finished film at original size. Check against the design tables and the scene list, not from memory. Then go through `work/accept.csv` item by item and write the results back into the table; leave `unchecked` where nobody has looked at the real output. Check people's ages and hands, left and right for props, inside and outside of rooms, time of day, stable text and gradients. Compare sharpness against the same area of the original image.
+- Listen to the opening and the ending, continuous dialogue, the loudest and quietest places, and the cut points. Check letter spacing, line breaks and covering on a computer and on a narrow screen. Re-review of an existing video covers the whole film or the range the user specified. A full listen-through must check the sound as actually muxed, and results for the voice master and for the AAC are recorded separately.
+- For a picture-only revision, first mark the frames and areas allowed to change. Keep the old base image and the original audio track, redo locally at boundaries that can be decoded independently, and reuse the other encoded packets. Record before-and-after comparisons of the previous shot, the changed shot and the next shot. When a revision crosses a GOP or re-encodes the whole film, you cannot promise outright that the packets are identical. When subtitles change across the whole film, compare only the whole audio track, the chapter points and the video timecode. Add `--ranges` only when you are naming a range that may change; it needs `--before`, and both ends are included here.
 
 ```sh
 python3 -B "$F" --plan "$L" --report "$P/work/swap-check-v02.json" check "$NEW" \
   --before "$OLD" --ranges 745-812,1872-2151
 ```
 
-`check` 比较包的时间和数据摘要，同时完整解码新版。`--before` 用于音轨保持不变的修订。无 `--ranges` 时不比画面字节。另核对外置字幕、人物卡和对白框的内容与时空位置。失败时如实报告差异。
+`check` compares the file with the timeline and decodes it in full. With `--before` it also compares packet times and the digests of the audio packets with the old version, and with `--ranges` the digests of the picture packets too. `--before` is for revisions where the audio track stays unchanged. Without `--ranges` it does not compare the picture bytes. Check the content and the position in time and space of external subtitles, character cards and dialogue boxes separately. When it fails, report the differences as they are.
 
-## 连着看，连着听
+## Three checks on the finished film
 
-因为画、声音、字幕同时进来（事实 1），时长由声音定（事实 7），有四样毛病只在时间里才有。联系表一镜一格，是静止的，查不出它们；做过的几部片，交片以后的重出几乎都出在这四样上。所以封装以后、交给复核之前，从头照原速过一遍。小样也一样。
+The later a change, the more it costs (Fact 8). The faults that exist only in time are there well before the finished film, and each is checked at the step where it first exists: whether one voice is steady, on the voice master ("Listen to the voice master once from start to end" in [Recording and assembling the voice master](voice.md)); whether the picture has arrived when the words do, and whether two shots join, at picture lock ("Lock picture to the voice master" in [Scene design and storyboard](storyboard.md)); motion and text, in the sample scene ("Test before batching" in [Still illustration](picture-stills.md)). When these were left until the finished film, each one found meant issuing the whole film again (observed). So only three checks remain here.
 
-| 查什么 | 怎么查 | 出过的事 |
-| --- | --- | --- |
-| 话到了，画到没到 | 每个切点取前一镜的末帧和后一镜的首帧，旁边写上这一刻正在说的那一句，从头排成一长条，叫切点条。话里说到的人和东西，这时画上有没有；切得早了还是晚了 | 《竹林中》第三版改了 19 处 |
-| 动作接不接得上 | 有动作的镜看开始、接触、放手三帧，连上一镜和下一镜看手腕、视线、东西从哪一边进来。不只数手指 | 《万卡》投信的手翻了腕；《人间椅子》的手从画顶伸进来 |
-| 同一把声音稳不稳 | 把同一个人的句子按播放的先后挨着听，每一句都跟同一条参照比远近、音色和响度，不抽样 | 《孔乙己》旁白忽远忽近，102 条动了 83 条 |
-| 运动和字 | 最快的一段推拉，量相邻两帧移了多少；逐镜看字幕压没压脸、手和关键物；远处纸面上的小字留不留 | 《万卡》24 帧发卡；《孔乙己》9 镜字幕压物 |
+| What to check | How to check |
+| --- | --- |
+| Was it put together as decided? | Compare ten subtitles with the voice script. Go through the contact sheets shot by shot for subtitles covering faces, hands or key objects. Are the ending and the closing titles there? Are the size and frame rate the ones decided at the sample scene? Then make cut strips from the finished film with `sheet.py cuts --movie`: these carry the subtitles, the camera moves and the crops, so look at whether each subtitle is the line spoken at that moment, and whether a crop has cut out something the words name |
+| Watched once from the start, as the audience would | Ask the user to watch it on a phone at normal speed. Whether the rhythm is tiring and whether it is understood in one viewing show only when it is watched through, and only the user can judge them (the Premise). If they have not watched it yet, say so in the delivery note |
+| The places that were changed | After each revision, check again only the stretch that was touched, using the check from the step where it belongs: for a new recording, listen again to those lines and the ones around them; for a new image or a moved cut, make new cut strips for those shots |
 
-- 切点条现在没有现成的命令：用 `zoom --frame b` 和 `--frame a` 逐个取，或在本片工程里写一个能重跑的。
-- 四样里能量的就量：每句话实际从第几秒开始，对镜头的起点和字幕；逐句的响度；相邻帧的位移。量法和哪几种试过，记在共用夹的工具页。量过不等于看过、听过，分开报。
-- 然后请用户在手机上照原速看一遍。观感只有他能判（前提）。他还没看的，交付说明里写明。
-- 哪一样没做，验收表里留未检查。
+- If one of the earlier checks was not done, do not make up for it with a quick pass here. Go back and do it at its own step, or leave it `unchecked` in the acceptance checklist.
+- Measure whatever can be measured: displacement between neighbouring frames, loudness line by line. How to measure, and which methods have been tried, are recorded on the tools page in personal settings. Measured is not the same as watched or heard; report them separately.
 
-## 交付
+## Delivery
 
-交付目录分为 `release/` 和 `work/`。前者放清楚命名的版本及按需提供的播放器、字幕，烧录版避免自动叠加同名字幕。后者保留原画、声音稿、演员卡、候选与定稿、WAV、时码、渲染工程、修订记录、前后图和核验。`release/readme.md` 简述应看哪一版、源材料、如何重做、改动范围、检查结论和遗留问题。
+The delivery folder is divided into `release/` and `work/`. The first holds clearly named versions, plus a player and subtitles if requested; with a burned-in version, avoid having subtitles of the same name overlaid automatically. The second keeps the original images, voice script, actor cards, takes and picks, WAV files, timecodes, render project, revision records, before-and-after images and verification. `release/readme.md` briefly states which version to watch, the source material, how to remake it, what was changed, the check results and the remaining problems.

@@ -1,34 +1,46 @@
-# 接法：千问 Qwen3-TTS（Apple 芯片，mlx-audio）
+# Engine: Qwen3-TTS on Apple silicon (mlx-audio)
 
-这是随技能带的唯一一种配音引擎接法，`scripts/record.py` 只认它。引擎装在哪，由使用者在公用设置里写（设置项：配音引擎路径），下文记作 `E`。脚本不下载模型。
+This is the only voice engine wiring that comes with the skill, and the only one `scripts/record.py` recognises. The user writes where the engine is installed in the shared settings (setting: Voice engine); it is written as `E` below. The script does not download models.
 
-用别的引擎，照 [录音与合稿](voice.md) 的规矩自己接。录出的 WAV 和同名 JSON 放进 `work/voice/takes/` 以后，合稿和复听的脚本照常用。
+To use another engine, wire it yourself by the rules in [Recording and assembling the voice master](voice.md). Once the recorded WAV files and the JSON files of the same name are in `work/voice/takes/`, the assembly and re-listening scripts work as usual.
 
-## 环境
+## Environment
 
-确认可信的 `venv/bin/python3`、Apple Metal、`mlx-audio 0.6.13` 和 `Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit` 在位，`venv` 和模型夹都放在 `E` 下面。只复用该环境与模型，输出写到新书。平台不匹配，仍可用已有 WAV 做合稿和复审。
+Confirm that a trusted `venv/bin/python3`, Apple Metal, `mlx-audio 0.6.13` and `Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit` are in place, with both `venv` and the model folder under `E`. Only reuse that environment and model; write the output to the new book. If the platform does not match, you can still assemble and review existing WAV files.
 
-`record.py` 按公用设置里的成片语言告诉模型用哪种语言，也可以加 `--lang zh` 指定。中文是做完的片子实录过的；英文只是把语言名换成了 `english`，没有实录过，头一次用先试一句。
+`record.py` tells the model which language to use: the one given with `--lang`, or else the film language in the shared settings, or English if that is unanswered. The language goes into each take's fingerprint and its JSON file, so the same job recorded in another language is a new take. Older takes whose JSON names no language stay on disk but are not reused: run the whole jobs file again and every one of them is recorded anew under a new file name. The same happens when the engine, the model or `record.py` itself has changed. To record only a few lines of such a film, name them with `--only`. Chinese has been recorded for real on the films made so far. For English, only the language name was changed to `english`, and it has not been tested with an actual recording, so try one line before first use.
 
-`voice` 填预设音色名，如 `Ryan`。填了没有的名字，脚本会列出本机有哪些。通用脚本只覆盖预设和同人试音承接。
+Fill `voice` with a preset voice name, such as `Ryan`. If you give a name that does not exist, the script lists the ones available on this machine. The general script covers only preset voices and anchoring to an audition take of the same person.
 
-## 写任务，录音
+## Write jobs, record
 
-把同一人的连续语意按段放进 `work/voice/jobs.json`，怎样分段、怎样编号见 [录音与合稿](voice.md) 的“录音”一节。同一批里一条报错，后面的会停，先查停在哪一条，从那一条接着录。把角色说明放在 `direction`，只有 `text` 会读出来。
+Put one person's continuous meaning into `work/voice/jobs.json` segment by segment; for how to divide and number segments, see the "Recording" section of [Recording and assembling the voice master](voice.md). When one job in a batch fails, the ones after it stop; first find out which one it stopped at, then continue recording from there. Put the description of the character in `direction`; only `text` is read aloud.
+
+The example is a Chinese film told in the first person, so the speaker is the character's own name, `Lin An`. The same two takes, lines and speaker carry on through [Recording and assembling the voice master](voice.md), [Re-listening without burning context](review.md) and [Timeline and delivery](finish.md).
 
 ```json
 [
-  {"id":"s001-002a","who":"叙述者","voice":"Ryan","text":"那天，雨刚停。车站里，只剩下我们两个人。","direction":"用普通话安静地回忆，简短自然。把最后几个字说轻。","seed":21},
-  {"id":"s003a","who":"叙述者","voice":"Ryan","text":"末班车还要等四十分钟。","direction":"延续原来的近讲距离，平平地报出时间。","seed":21}
+  {"id":"s001-002a","who":"Lin An","voice":"Ryan","text":"那天，雨刚停。车站里，只剩下我们两个人。","direction":"用普通话安静地回忆，简短自然。把最后几个字说轻。","seed":21},
+  {"id":"s003a","who":"Lin An","voice":"Ryan","text":"末班车还要等四十分钟。","direction":"延续原来的近讲距离，平平地报出时间。","seed":21}
 ]
 ```
 
+`text` is what the model reads aloud, so it stays in the film language. In English the two jobs say:
+
+- `s001-002a`, text: "That day, the rain had just stopped. In the station, only the two of us were left." Direction: "Recall quietly in Mandarin, brief and natural. Say the last few words lightly."
+- `s003a`, text: "The last bus was still forty minutes away." Direction: "Keep the same close-to-the-microphone distance and state the time flatly."
+
+The commands name the language, because these lines are Chinese and an unanswered setting would record them as English:
+
 ```sh
 J="$P/work/voice/jobs.json"
-"$E/venv/bin/python3" -B "$S/scripts/record.py" -p "$P" --engine "$E" --jobs "$J" --plan
-"$E/venv/bin/python3" -B "$S/scripts/record.py" -p "$P" --engine "$E" --jobs "$J" --only s001-002a
+"$E/venv/bin/python3" -B "$S/scripts/record.py" -p "$P" --lang zh --engine "$E" --jobs "$J" --plan
+"$E/venv/bin/python3" -B "$S/scripts/record.py" -p "$P" --lang zh --engine "$E" --jobs "$J" --only s001-002a
+"$E/venv/bin/python3" -B "$S/scripts/record.py" -p "$P" --lang zh --engine "$E" --jobs "$J"
 ```
 
-- 录音进入 `work/voice/takes/`。同名 JSON 记下生成条件和音频摘要。补录时先在任务里加一条新编号，如改过表演提示的 `s003b`，再 `--only s003b`；点了任务里没有的编号，整批会被拒绝。去掉 `--only` 就顺录所有缺少的段。沿用前检查输入、模型、脚本版本及 WAV 完整性。详细过程只看 `work/voice/record.log` 的末几行。
-- 确认第一条样音的文字和表演后，可在同一演员后续任务添加 `anchor`，值为本工程该候选的实际文件名去掉 `.wav`。限 0.2–10 秒的同人同预设自产试音，旧文件原样保留。脚本把音频和相应文字一起提供给模型，导出续说的部分。核对是否串进前句、开头空太久或尾音少字。这个方式只能帮助稳定表演，仍需听审。
-- `limit` 默认 160，接近上限时查截尾。缓存复用保证的是已有文件原样保留。
+The first command only lists what would be recorded, the second records one take to listen to, and the third records everything still missing.
+
+- Recordings go into `work/voice/takes/`. A JSON file of the same name records the generation conditions and the audio digest. To re-record, first add a job with a new number, such as `s003b` with a changed performance direction, then run `--only s003b`; naming a number that is not in the jobs file gets the whole batch refused. Without `--only`, it records every missing segment in order. Before reusing a recording, it checks the input, the language, the model, the script version and the integrity of the WAV. For the detailed process, look only at the last few lines of `work/voice/record.log`.
+- Once you have confirmed the words and the performance of the first sample, you can add `anchor` to later jobs of the same actor; its value is the actual file name of that take in this project, without `.wav`. It is limited to self-made audition takes of 0.2–10 seconds, by the same person with the same preset, and the old file is kept as it was. The script gives the model the audio together with its text and exports the part that continues from it. Check whether the previous line has leaked in, whether the silence at the start is too long, and whether words are missing at the tail. This method only helps to steady the performance; you still have to listen.
+- `limit` is 160 by default; when a take comes close to the limit, check for a cut-off ending. What cache reuse guarantees is that existing files are kept as they are.

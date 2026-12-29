@@ -1,5 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
-# 个人设置和各片工程只在使用者自己的机器上，不进仓库
+# Personal settings and film projects stay on the user's own machine
 _shared/

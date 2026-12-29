@@ -1,4 +1,4 @@
-"""本机逐句索引和听审。状态只由明确的听后记录改变。"""
+"""Line-by-line index and re-listening on this machine. A status changes only when you log a verdict after listening."""
 from project import (argparse, clock, dump, folder, hashlib, load, lock, Path, project_arg,
                      rel, run, sha, short, signature)
 import datetime as dt
@@ -6,36 +6,130 @@ import csv, json, math, statistics, wave, os, tempfile, re
 from collections import Counter
 from contextlib import closing
 
-LABEL={"todo":"待听","ok":"通过","fix":"待修","hold":"待定","again":"变更重听"}
+LABEL={"todo":"to listen","ok":"passed","fix":"to fix","hold":"on hold","again":"changed, re-listen"}
+
+# Roles are read in either language and handled in English.
+ROLES={"自述":"narration","对白":"dialogue"}
+# Signatures keep the Chinese spelling, so verdicts logged on earlier Chinese cue sheets stay valid.
+SIGNED={en:zh for zh,en in ROLES.items()}
+# Column names of the older cue table, in the order of the fields i, ch, who, role, code, a, b, line.
+FIELDS=("i","ch","who","role","code","a","b","line")
+COLUMNS=(("条号","部与章","人物","类型","选条","开口","收声","稿件"),
+         ("Line","Part and chapter","Speaker","Type","Take","Start","End","Text"))
+HEADS=dict(zip(FIELDS,zip(COLUMNS[1],COLUMNS[0])))
+# Every spelling of a third-person narrator is one speaker when looking someone up by name.
+NARRATOR=("narrator","旁白","叙述者")
+# Automatic flags are stored as codes. Each code: the English shown, then the Chinese wording found in older indexes.
+FLAGS={"clipping":("clipping","触顶"),
+       "near_silent":("very faint or silent","极弱或静音"),
+       "long_pause":("long pause inside the line","句内停顿较长"),
+       "level_off":("level off for this speaker and type","同角同类电平偏离"),
+       "same_speaker_switch":("same speaker, narration/dialogue switch","同人转叙述或对白"),
+       "tone_jump":("tone jump between lines","相邻频段差较大"),
+       "level_jump":("level jump between lines","相邻电平差较大"),
+       "tight_reply":("very tight pickup","接话很紧")}
+OLD_FLAGS={text:key for key,texts in FLAGS.items() for text in texts}
+
+def norm_role(value):
+    text=str(value)
+    key=text.strip()
+    key=ROLES.get(key,key.lower())
+    return key if key in SIGNED else text
+
+def norm_who(value):
+    key=str(value).strip().lower()
+    return NARRATOR[0] if key in NARRATOR else key
+
+def flag_text(row):
+    return ", ".join(FLAGS[k][0] if k in FLAGS else k for k in row["flags"])
+
+def load_index(path,default=None):
+    """An index as stored, with flags written out in words by an older version turned into codes."""
+    idx=load(path,default)
+    for r in idx.get("rows",[]):r["flags"]=[OLD_FLAGS.get(x,x) for x in r["flags"]]
+    return idx
 
 def seconds(value):
     t=0.
     for num in str(value).replace(",",".").split(":"):
         t=t*60+float(num)
-    if not math.isfinite(t) or t<0:raise ValueError("无效秒数")
+    if not math.isfinite(t) or t<0:raise ValueError("Invalid number of seconds")
     return t
 
-def read_cues(path):
-    if path.suffix.lower()==".csv":
+def table_columns(head,name):
+    """Which column holds which field. English, Chinese and internal names may be mixed."""
+    keys=[" ".join(c.split()).lower() for c in head]
+    alias={k:k for k in FIELDS if k!="line"}
+    for k,names in HEADS.items():alias.update((x.lower(),k) for x in names)
+    # "line" is the line number in the English header and the text among the internal names.
+    # It is the text only next to an "i" column and when no other column holds the text.
+    if "i" in keys and not any(x.lower() in keys for x in HEADS["line"]):alias["line"]="line"
+    found={}
+    for j,key in enumerate(keys):
+        k=alias.get(key)
+        if k is None:continue
+        if k in found:raise ValueError(f"{name}: Duplicate column: {HEADS[k][0]} ({HEADS[k][1]}): {head[found[k]]!r} and {head[j]!r}")
+        found[k]=j
+    lost=[f"{HEADS[k][0]} ({HEADS[k][1]})" for k in FIELDS if k!="code" and k not in found]
+    if lost:raise ValueError(f"{name}: Missing column: "+", ".join(lost))
+    return found
+
+def read_table(path):
+    try:
         with path.open(encoding="utf-8-sig",newline="") as f:
-            data=list(csv.DictReader(f))
+            data=[r for r in csv.reader(f) if r]
+    except csv.Error as e:raise ValueError(f"{path.name}: not a readable CSV: {e}")
+    if not data:return []
+    where=table_columns(data[0],path.name)
+    return [{k:r[j] if j<len(r) else "" for k,j in where.items()} for r in data[1:]]
+
+def check_cue(x,place,ids,table=False):
+    """Line number, speaker, role, text and chapter of one cue. Nothing is guessed or rounded.
+    `ids` collects the numbers already seen; `table` allows the number to be text, as every CSV cell is."""
+    if not isinstance(x,dict):raise ValueError(f"{place}: not an object with fields")
+    lost=[k for k in ("i","ch","who","role","line") if k not in x]
+    if lost:raise ValueError(f"{place}: missing "+", ".join(lost))
+    shown=lambda k:HEADS[k][0] if table else k      # name the field the way the file does
+    rid=x["i"]
+    if table and re.fullmatch("[0-9]+",rid.strip()):rid=int(rid)
+    if type(rid) is not int or rid<=0:raise ValueError(f"{place}: the line number must be a positive integer, not {short(json.dumps(rid,ensure_ascii=False),40)}")
+    if rid in ids:raise ValueError(f"{place}: line number {rid} is used twice")
+    ids.add(rid)
+    row=dict(i=rid)
+    for k in ("ch","who","role","line"):
+        v=x[k]
+        if k=="ch" and type(v) is int:v=str(v)      # chapters are plain numbers in script.json
+        if not isinstance(v,str) or not v.strip():
+            raise ValueError(f"{place}, line {rid}: {shown(k)} must be non-empty text"+(" or a whole number" if k=="ch" else "")+f", not {short(json.dumps(v,ensure_ascii=False),40)}")
+        row[k]=v
+    row["role"]=norm_role(row["role"])
+    if row["role"] not in SIGNED:
+        raise ValueError(f"{place}, line {rid}: {shown('role')} must be narration or dialogue (自述 or 对白), not {short(x['role'],40)!r}")
+    return row
+
+def read_cues(path):
+    table=path.suffix.lower()==".csv"
+    if table:data=read_table(path)
     else:
         doc=load(path)
         if isinstance(doc,dict) and "subs" in doc and "rows" not in doc:
-            raise ValueError("这是视频帧表。索引声音请使用母带对应的 cues.json 或逐句核听.csv。")
+            raise ValueError("This is a table of video frames. To index sound, use the cues.json that belongs to the voice master, or a line-by-line listening CSV.")
         data=doc["rows"] if isinstance(doc,dict) else doc
-    if not isinstance(data,list) or not data:raise ValueError("需要非空分句表")
+    if not isinstance(data,list) or not data:raise ValueError("The cue sheet must not be empty")
     ids=set()
-    for x in data:
-        if "条号" in x:
-            x=dict(i=x["条号"],ch=x["部与章"],who=x["人物"],role=x["类型"],code=x["选条"],
-                   a=x["开口"],b=x["收声"],line=x["稿件"])
-        rid=int(x["i"]);a=seconds(x["a"]);b=seconds(x["b"])
-        if rid in ids or rid<=0 or b<=a:raise ValueError(f"条号或时间无效 {rid}")
-        ids.add(rid)
-        row=dict(i=rid,ch=str(x["ch"]),who=str(x["who"]),role=str(x["role"]),line=str(x["line"]),
-                 code=str(x.get("code","")),a=a,b=b)
-        if any(not row[k].strip() for k in ("who","role","line","ch")):raise ValueError(f"缺少分句内容 {rid}")
+    for n,x in enumerate(data,1):
+        for names in COLUMNS:
+            if isinstance(x,dict) and names[0] in x:
+                x={k:x[name] for k,name in zip(FIELDS,names) if name in x}
+                break
+        row=check_cue(x,f"{path.name}, entry {n}",ids,table)
+        times=[]
+        for k in ("a","b"):
+            try:times.append(seconds(x.get(k)))
+            except ValueError:raise ValueError(f'{path.name}, entry {n}, line {row["i"]}: {HEADS[k][0] if table else k} is not a time in seconds: {short(x.get(k),40)}')
+        a,b=times
+        if b<=a:raise ValueError(f'{path.name}, entry {n}, line {row["i"]}: the end must come after the start')
+        row.update(code=str(x.get("code","")),a=a,b=b)
         yield row
 
 def measure(data,channels,hz):
@@ -50,9 +144,9 @@ def measure(data,channels,hz):
     active=e>max(float(np.max(e))*.001,1.e-9)
     log=lambda t:10*math.log10(max(1.e-12,float(t)))
     flags=[]
-    if peak>=.999:flags.append("触顶")
+    if peak>=.999:flags.append("clipping")
     if not active.any() or peak<.001:
-        return -120.,0.,0.,["极弱或静音"]+flags
+        return -120.,0.,0.,["near_silent"]+flags
     f=np.fft.rfftfreq(step,1/hz)
     spectrum=(np.abs(np.fft.rfft(parts[active]*np.hanning(step),axis=1))**2).sum(axis=0)
     band=lambda a,b:log(spectrum[(f>=a)&(f<b)].sum())
@@ -79,16 +173,16 @@ def analyze(wav,cues):
     with closing(wave.open(str(wav),"rb")) as fp:
         hz=fp.getframerate();ch=fp.getnchannels();n=fp.getnframes()
         if fp.getsampwidth()!=2 or ch not in (1,2) or hz<12000 or fp.getcomptype()!="NONE":
-            raise ValueError("请用至少 12 kHz 的单/双声道 PCM16 WAV 母带副本")
+            raise ValueError("Use a mono or stereo PCM16 WAV copy of the voice master, 12 kHz or higher")
         last=0
         for r in rows:
             a,b=[round(hz*r[k]) for k in ("a","b")]
             if a<last or b<=a or b>n:
-                raise ValueError(f'S{r["i"]} 与前句重叠、逆序或越出母带。核对秒数和零点，多轨须按独立人声分开建表。')
+                raise ValueError(f'S{r["i"]} overlaps the previous line, is out of order, or runs past the voice master. Check the seconds and the zero point. For several tracks, build a separate table for each voice.')
             fp.setpos(a); raw=fp.readframes(b-a)
-            if len(raw)!=2*ch*(b-a):raise ValueError("WAV 长度与采样不符")
+            if len(raw)!=2*ch*(b-a):raise ValueError("The WAV length does not match its samples")
             r["rms"],r["tilt"],r["sil"],r["flags"]=measure(raw,ch,hz)
-            r["own"]=signature([r[k] for k in ("i","ch","who","role","line","code")]+[hz,ch,hashlib.sha256(raw).hexdigest()])
+            r["own"]=signature([SIGNED.get(r[k],r[k]) if k=="role" else r[k] for k in ("i","ch","who","role","line","code")]+[hz,ch,hashlib.sha256(raw).hexdigest()])
             r["left"],r["right"]=a,b
             last=b
         groups={}
@@ -97,23 +191,24 @@ def analyze(wav,cues):
             notes=r["flags"]
             score=100*len(notes)
             if r["sil"]>=.9:
-                notes.append("句内停顿较长");score+=15
+                notes.append("long_pause");score+=15
             group=groups[r["who"],r["role"]]
             dev=abs(r["rms"]-statistics.median(group))
             if len(group)>=4 and dev>=3.5:
-                score+=20;notes.append("同角同类电平偏离")
+                score+=20;notes.append("level_off")
             if j:
                 p=rows[j-1]
                 if p["who"]==r["who"] and p["ch"]==r["ch"]:
                     if p["role"]!=r["role"]:
-                        score+=22;notes.append("同人转叙述或对白")
+                        score+=22;notes.append("same_speaker_switch")
                     if abs(p["tilt"]-r["tilt"])>=7:
-                        score+=12;notes.append("相邻频段差较大")
+                        score+=12;notes.append("tone_jump")
                     if abs(p["rms"]-r["rms"])>=4:
-                        score+=15;notes.append("相邻电平差较大")
+                        score+=15;notes.append("level_jump")
                 if p["ch"]==r["ch"] and r["a"]-p["b"]<.06:
-                    notes.append("接话很紧");score+=8
-            # 审核对象包含前后一句、相对间隔和接缝音频。整段平移不单独触发重听。
+                    notes.append("tight_reply");score+=8
+            # What is reviewed includes the line before and after, the gaps between them and the audio at the joins.
+            # Shifting a whole passage does not by itself trigger a re-listen.
             lo=rows[max(j-1,0)]["left"]; hi=rows[min(j+1,len(rows)-1)]["right"]
             h=hashlib.sha256()
             fp.setpos(lo)
@@ -126,17 +221,18 @@ def analyze(wav,cues):
 def index(base,args):
     root=base.parents[2]
     wav=args.wav.resolve();cues=args.cues.resolve()
-    if not (wav.is_file() and cues.is_file()):raise ValueError("找不到录音或分句表")
+    if not (wav.is_file() and cues.is_file()):raise ValueError("Recording or cue sheet not found")
     ws,cs=props(wav),props(cues)
     w,c=sha(wav),sha(cues)
-    prev=load(base/"current.json",{})
+    prev=load_index(base/"current.json",{})
     version=signature([w,c,"review-v1"])
     if prev.get("version")==version:
+        list(read_cues(cues))       # an index made by an older version may rest on cues that are no longer accepted
         idx=prev
     else:
         rows,n,hz,ch=analyze(wav,cues)
         idx=dict(version=version,wav_sha=w,cues_sha=c,hz=hz,n=n,channels=ch,rows=rows)
-    if (ws,cs)!=(props(wav),props(cues)):raise ValueError("输入正在更新，请等写入完成再建索引。")
+    if (ws,cs)!=(props(wav),props(cues)):raise ValueError("The input files are still changing. Wait until they are fully written, then index again.")
     idx.update(wav=rel(wav,root),cues=rel(cues,root),wav_stat=ws,cues_stat=cs)
     if prev and version!=prev["version"]:
         dump(base/"previous.json",prev)
@@ -156,54 +252,56 @@ def export(base,idx):
     rec=decisions(base)
     with tempfile.NamedTemporaryFile("w",dir=base,delete=False,encoding="utf-8-sig",newline="") as f:
         writer=csv.writer(f)
-        writer.writerow("条号 章 人物 类型 起秒 止秒 选条 状态 人工备注 自动提示 活动段均方根dBFS 高低频比dB 句内最长低电平秒".split())
+        writer.writerow(["Line","Chapter","Speaker","Type","Start s","End s","Take","Status","Listener note","Automatic flags","Active RMS dBFS","High/low band ratio dB","Longest quiet stretch s"])
         for r in idx["rows"]:
             st=state(r,rec);last=rec["items"].get(str(r["i"]),{})
-            note=("旧版意见 " if st=="again" else "")+last.get("note","")
-            cells=[r["i"],r["ch"],r["who"],role_name(r),r["a"],r["b"],r["code"]]+[LABEL[st],note,"、".join(r["flags"]),r["rms"],r["tilt"],r["sil"]]
+            note=("Earlier version: " if st=="again" else "")+last.get("note","")
+            cells=[r["i"],r["ch"],r["who"],role_name(r),r["a"],r["b"],r["code"]]+[LABEL[st],note,flag_text(r),r["rms"],r["tilt"],r["sil"]]
             writer.writerow(["'"+z if isinstance(z,str) and z.lstrip().startswith(("=","+","-","@")) else z for z in cells])
     os.replace(f.name,base/"todo.csv")
 
 def role_name(r):
-    return "对白" if r["role"]==r["who"] else r["role"]
+    return norm_role(r["role"])
 
 def queue(idx,record,who=None,ch=None,role=None,only=None):
+    role=role and norm_role(role)
+    who=who and norm_who(who)
     priority={"again":0,"todo":1,"fix":2,"hold":3,"ok":4}
     selected=[]
     for r in idx["rows"]:
         st=state(r,record)
-        if (who and who!=r["who"]) or (ch and ch!=r["ch"]) or (role and role not in (r["role"],role_name(r))):continue
+        if (who and who!=norm_who(r["who"])) or (ch and ch!=r["ch"]) or (role and role!=role_name(r)):continue
         if st not in ([only] if only else ["again","todo"]):continue
         selected.append(r)
     return sorted(selected,key=lambda r:(priority[state(r,record)],-r["score"],r["a"]))
 
 def brief(parent):
     base=parent/"review"
-    idx=load(base/"current.json")
+    idx=load_index(base/"current.json")
     if not fresh(base,idx):
-        print("母带或分句表有变更。请用 index 重新核对，不沿用旧统计。")
+        print("The voice master or cue sheet has changed. Run index again; the old counts no longer apply.")
         return
     rec=decisions(base);cnt=Counter(state(t,rec) for t in idx["rows"])
     top=queue(idx,rec)[:3]
-    print(f'复听 {len(idx["rows"])} 条 ｜ '+" · ".join(v+str(cnt[k]) for k,v in LABEL.items()))
-    print("优先听", " ".join(f'S{r["i"]:03d}' for r in top) or "无新项",
-          "｜ 待修", " ".join(f'S{r["i"]:03d}' for r in queue(idx,rec,only="fix")[:3]) or "无")
+    print(f'Re-listen, lines: {len(idx["rows"])} | '+" · ".join(f"{v} {cnt[k]}" for k,v in LABEL.items()))
+    print("Listen first:", " ".join(f'S{r["i"]:03d}' for r in top) or "nothing new",
+          "| To fix:", " ".join(f'S{r["i"]:03d}' for r in queue(idx,rec,only="fix")[:3]) or "none")
     pos=rec["walk"].get(idx["version"],0)
-    print(f'全程连听游标 {pos/idx["hz"]:.1f} / {idx["n"]/idx["hz"]:.1f} 秒。抽听与通听分开记录。')
+    print(f'Full listen-through: at {pos/idx["hz"]:.1f} of {idx["n"]/idx["hz"]:.1f} s. Spot checks and the full listen-through are logged separately.')
 
 
 def pick(idx,i):
     for pos,r in enumerate(idx["rows"]):
         if r["i"]==i:return pos,r
-    raise ValueError(f"没有条号 {i}")
+    raise ValueError(f"No line number {i}")
 
 def label(row,rec):
     s=state(row,rec)
-    flags="、".join(row["flags"]) or "常规"
+    flags=flag_text(row) or "no flags"
     note=rec["items"].get(str(row["i"]),{}).get("note","")
-    note=("（旧版）" if s=="again" else "")+note
+    note=("(earlier version) " if s=="again" else "")+note
     return (f'S{row["i"]:03d} {row["a"]:.2f}–{row["b"]:.2f}s '
-            f'{short(row["who"],12)}·{short(role_name(row),10)} {LABEL[s]} {short(flags,38)} '
+            f'{short(row["who"],12)}·{short(role_name(row),10)} {LABEL[s]} {short(flags,100)} '
             f'{short(row["line"],38)} '+short(note,38)).rstrip()
 
 def segment(idx,pos,seconds,offset):
@@ -212,7 +310,7 @@ def segment(idx,pos,seconds,offset):
     size=round(seconds*hz)
     if offset:
         lo=a+round(offset*hz)
-        if lo>=b:raise ValueError("偏移超过该句")
+        if lo>=b:raise ValueError("The offset is past the end of this line")
         return lo,min(idx["n"],lo+size)
     lo=max(0,(rows[pos-1]["left"] if pos else a)-round(.18*hz))
     hi=min(idx["n"],(rows[pos+1]["right"] if pos+1<len(rows) else b)+round(.25*hz))
@@ -229,7 +327,7 @@ def output_clip(base,idx,name,lo,hi):
     with closing(wave.open(str(wav),"rb")) as w:
         w.setpos(lo)
         pcm=w.readframes(hi-lo)
-    if len(pcm)!=2*idx["channels"]*(hi-lo):raise ValueError("读取片段不完整")
+    if len(pcm)!=2*idx["channels"]*(hi-lo):raise ValueError("The clip could not be read in full")
     with tempfile.NamedTemporaryFile(dir=path,delete=False) as f:
         with wave.open(f,"wb") as wr:
             wr.setparams((idx["channels"],2,idx["hz"],0,"NONE","NONE"))
@@ -241,13 +339,13 @@ def output_clip(base,idx,name,lo,hi):
 def listen(base,idx,rec,args):
     version=idx["version"]; hz=idx["hz"]
     if args.walk:
-        if args.ab or args.offset:raise ValueError("连听不可指定对照或偏移")
+        if args.ab or args.offset:raise ValueError("--walk cannot be combined with --ab or --offset")
         lo=rec["walk"].get(version,0)
         if lo>=idx["n"]:
-            print("本版已连听到最后一个采样。逐条意见另计。");return
+            print("This version has been listened through to the last sample. Verdicts on single lines are counted separately.");return
         hi=min(idx["n"],lo+hz*args.seconds)
         rows=[r for r in idx["rows"] if r["left"]<hi and r["right"]>lo]
-        print("连听覆盖",short(" ".join(f'S{r["i"]:03d}' for r in rows),95) or "停顿")
+        print("This stretch covers",short(" ".join(f'S{r["i"]:03d}' for r in rows),95) or "a pause")
         name="walk"
     else:
         pos,r=pick(idx,args.id)
@@ -255,47 +353,47 @@ def listen(base,idx,rec,args):
         for t in idx["rows"][max(0,pos-1):pos+2]:
             if t["left"]<hi and t["right"]>lo:
                 print(("▶ " if t is r else "  ")+label(t,rec))
-        if r["left"]<lo or r["right"]>hi:print("只含部分目标句。可用 --offset 分段，完整通过需连听覆盖。")
+        if r["left"]<lo or r["right"]>hi:print("This clip holds only part of the target line. Use --offset to hear it in parts; to pass the whole line, cover it with listen --walk.")
         if args.ab:
-            prev=load(base/"previous.json")
+            prev=load_index(base/"previous.json")
             p,old=pick(prev,args.id)
-            if any(old[k]!=r[k] for k in ("who","role","line")):
-                raise ValueError("上一版同号文本或角色不同，请分开核对。")
-            if not fresh(base,prev,True):raise ValueError("上版源文件已变更或缺失。不能据此对比。")
+            if any(norm_role(old[k])!=norm_role(r[k]) if k=="role" else old[k]!=r[k] for k in ("who","role","line")):
+                raise ValueError("In the previous version this line number has different text, speaker or role. Check the two separately.")
+            if not fresh(base,prev,True):raise ValueError("The source files of the previous version have changed or are missing, so they cannot be used for comparison.")
             l,h=segment(prev,p,args.seconds,args.offset)
-            print("A 上版")
+            print("A previous version")
             output_clip(base,prev,"a-"+prev["version"][:12]+f'-{l}-{h}',l,h)
-            print("B 本版")
+            print("B this version")
         name=f's{args.id:03d}'
     ticket=dict(version=version,i=args.id,lo=lo,hi=hi,walk=args.walk,
                 before=rec["items"].get(str(args.id),{}).get("time",""))
     token=signature(ticket)[:16]
     path=output_clip(base,idx,f"{name}-{token}",lo,hi)
     dump(path.with_suffix(".json"),ticket)
-    print("听后记录用 --ticket",token)
+    print("After listening, log it with --ticket",token)
 
 def record(base,idx,rec,args):
-    if not re.fullmatch(r"[0-9a-f]{16}",args.ticket):raise ValueError("无效片段编号")
+    if not re.fullmatch(r"[0-9a-f]{16}",args.ticket):raise ValueError("Invalid ticket")
     found=list((base/"clips").glob("*-"+args.ticket+".json"))
-    if len(found)!=1:raise ValueError("片段不存在，请重新取片")
+    if len(found)!=1:raise ValueError("No clip for this ticket. Run listen again.")
     t=load(found[0])
     if signature(t)[:16]!=args.ticket or idx["version"]!=t["version"]:
-        raise ValueError("片段已过期，请重新取片")
+        raise ValueError("This clip is out of date. Run listen again.")
     now=clock();version=idx["version"]
     if args.action=="heard":
         if not t["walk"] or rec["walk"].get(version,0)!=t["lo"]:
-            raise ValueError("需要当前连听游标对应的片段")
+            raise ValueError("This needs the clip at the current listen-through position")
         rec["walk"][version]=t["hi"]
         entry=dict(action="heard",lo=t["lo"],hi=t["hi"])
-        print(f'连听到 {t["hi"]/idx["hz"]:.3f} 秒')
+        print(f'Listened through to {t["hi"]/idx["hz"]:.3f} s')
     else:
-        if t["walk"] or t["i"]!=args.id:raise ValueError("片段和目标条号不匹配")
+        if t["walk"] or t["i"]!=args.id:raise ValueError("The clip does not match this line number")
         _,r=pick(idx,args.id)
         if t["before"]!=rec["items"].get(str(args.id),{}).get("time",""):
-            raise ValueError("意见已更新，请重新取片")
-        if args.state in ("fix","hold") and not args.note.strip():raise ValueError("请写下待修或待定的原因")
+            raise ValueError("The verdict on this line has changed since. Run listen again.")
+        if args.state in ("fix","hold") and not args.note.strip():raise ValueError("Give the reason for fix or hold in --note")
         if args.state=="ok" and (t["lo"]>r["left"] or t["hi"]<r["right"]) and rec["walk"].get(version,0)<r["right"]:
-            raise ValueError("片段未覆盖整句，先完整连听该段")
+            raise ValueError("The clip does not cover the whole line. Listen through this stretch in full first.")
         item=dict(i=args.id,context=r["context"],state=args.state,note=short(args.note,180),
                   time=dt.datetime.now().astimezone().isoformat(timespec="microseconds"))
         rec["items"][str(args.id)]=item
@@ -307,15 +405,16 @@ def record(base,idx,rec,args):
     if args.action=="mark":export(base,idx)
 
 def compare(base,idx,args):
-    rows=[r for r in idx["rows"] if r["who"]==args.who and
-          (not args.role or args.role in (r["role"],role_name(r)))]
+    role=args.role and norm_role(args.role)
+    rows=[r for r in idx["rows"] if norm_who(r["who"])==norm_who(args.who) and
+          (not role or role==role_name(r))]
     if args.ids:
-        if not 2<=len(set(args.ids))==len(args.ids)<=4:raise ValueError("请给 2–4 个不同条号")
+        if not 2<=len(set(args.ids))==len(args.ids)<=4:raise ValueError("Give 2–4 different line numbers")
         by_id={r["i"]:r for r in rows}
-        if not all(i in by_id for i in args.ids):raise ValueError("请核对人物、类型和条号。此操作只比较同一人物。")
+        if not all(i in by_id for i in args.ids):raise ValueError("Check the speaker, type and line numbers. This command compares lines of one speaker only.")
         rows=[by_id[i] for i in args.ids]
     else:
-        if len(rows)<2:raise ValueError("至少需要两条相同人物的录音")
+        if len(rows)<2:raise ValueError("At least two recorded lines by the same speaker are needed")
         rows=[rows[i] for i in sorted({0,(len(rows)-1)//2,len(rows)-1})]
     hz=idx["hz"];ch=idx["channels"];pad=round(.38*hz)
     def bounds(r):
@@ -325,7 +424,7 @@ def compare(base,idx,args):
         return max(lo,r["left"]-round(.07*hz)),min(hi,r["right"]+round(.12*hz))
     tail=round(.32*hz)
     n=sum(b-a for a,b in map(bounds,rows))+pad*(len(rows)-1)+tail
-    if n>20*hz:raise ValueError("超过 20 秒，请用 --ids 选较短的两三句")
+    if n>20*hz:raise ValueError("Longer than 20 seconds. Use --ids to pick two or three shorter lines.")
     pieces=[]
     with wave.open(str(paths(base,idx)[0]),"rb") as f:
         for r in rows:
@@ -340,7 +439,7 @@ def compare(base,idx,args):
             wr.setparams((ch,2,hz,0,"NONE","NONE"))
             wr.writeframes(bytes(pad*2*ch).join(pieces)+bytes(tail*2*ch))
     os.replace(f.name,out)
-    print(f"原电平串听 {n/hz:.2f}s，句间插入 0.38s。仅作音色对照，不计入连听。",out)
+    print(f"Back-to-back listen at original level: {n/hz:.2f}s, with 0.38s inserted between lines. For comparing voices only; it does not count towards the full listen-through.",out)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);project_arg(p)
@@ -373,13 +472,13 @@ def main():
     with lock(base):
         if args.action=="index":
             try:return index(base,args)
-            except (EOFError,wave.Error) as e:raise ValueError(f"WAV 不可读 {e}")
-        idx=load(base/"current.json");rec=decisions(base)
-        if not fresh(base,idx,args.action in ["mark","heard","listen","compare"]):raise ValueError("输入已变，请重新 index")
+            except (EOFError,wave.Error) as e:raise ValueError(f"Cannot read the WAV: {e}")
+        idx=load_index(base/"current.json");rec=decisions(base)
+        if not fresh(base,idx,args.action in ["mark","heard","listen","compare"]):raise ValueError("The input has changed. Run index again.")
         if args.action=="next":
             q=queue(idx,rec,args.who,args.chapter,args.role,args.state)
             for row in q[:args.limit]:print(label(row,rec))
-            print("本次筛选共",len(q),"条")
+            print("Lines matching this filter:",len(q))
         elif args.action=="compare":compare(base,idx,args)
         elif args.action=="listen":listen(base,idx,rec,args)
         else:record(base,idx,rec,args)
