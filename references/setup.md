@@ -8,7 +8,7 @@
 
 ## Explain first, then ask
 
-If `H/_shared/settings.md` does not exist, this is the first use. First tell the user, in the user's own language, what the passage below says. You need not recite it, but all four points must be covered:
+If `H/_shared/settings.md` does not exist, this is the first use. First tell the user, in the user's own language, what the passage below says. You need not recite it, but all five points must be covered:
 
 > This skill turns a story into a narrated short film that viewers can understand in a single viewing.
 >
@@ -18,7 +18,20 @@ If `H/_shared/settings.md` does not exist, this is the first use. First tell the
 >
 > **What it never does without asking.** Spending money; sending the manuscript, images or audio to an outside service; creating a voice that stays on after use; pushing to a code repository. I ask you in person every time for these four, and do not accept "it's always fine from now on". For platforms that need a login, I use your account only after you have said I may, and then only to search and browse.
 >
+> **What I will ask this app to allow.** Four things: reading and writing files in the project folder; running programs on this machine (Python, FFmpeg, and a voice engine if you have one); going online to look for references and check facts; and, only for platforms you have allowed, the browser you are logged in to. If you refuse one, I stop that step, tell you which step it is, and carry on only with what does not need it. I do not touch files outside the project folder, except the source material you point me to and the place you choose for a copy of the finished film. I do not open keys or change system settings.
+>
 > **Where your settings are kept.** I will now ask you a few questions. The answers are saved in `_shared/settings.md` on this machine. To change something later, edit that page directly or tell me.
+
+This passage only tells the user what to expect. The host's permission prompts are the user's to answer, and the skill sets no rules for the host. For each thing asked for, know what refusing it costs, so you can say so when it happens:
+
+| What is asked | When | If refused |
+| --- | --- | --- |
+| Read and write files under `H` | Throughout | Nothing can be done |
+| Run local programs: Python, FFmpeg, the voice engine | Checking tables, compositing, recording | Scripts can be written and images made; tables cannot be checked and the film cannot be assembled |
+| Network access | Finding references, period research, looking up a medium | Only the material the user provides is used |
+| The browser the user is logged in to | Platforms recorded as allowed, to search and browse only | Public pages only |
+
+When one is refused, stop the step that needs it and say which it is. Work that does not need it goes on. Do not reach the same end another way.
 
 ## Answer before starting
 
@@ -70,6 +83,7 @@ On the command line, `--lang` takes only `en` or `zh`.
 ### A first use that broke off, or an older page
 
 - **Broken off halfway.** The pages are there but some answers are not. Run `check` and ask only what it lists. Starting or resuming a project prints them in a line that begins `Open settings:` but does not stop you, so do not take a project that opens as proof that first use is finished.
+- **A settings page with no table at all.** A page written before this skill has the user's decisions in prose and no "Answer before starting" table, so every question reads as open, and an open Film language is treated as `en`: a Chinese film would be timed and recorded as English. Run `init --lang` with the language the page is in. It adds the table at the end of the page, unanswered, prints that it did, and changes nothing else. Fill it in from what the page already records in the user's own words, ask for what it does not record, then `check`.
 - **An older table with five rows.** It has no Working language. Run `init --lang` again with the language the pages are in: it adds the missing row, prints `Added row: Working language`, and leaves the existing answers, exact words and dates as they were. Ask that one question, fill it in, then `check`.
 - **Pages in the wrong language.** Run `init --lang` with the right one. Pages nobody has touched are replaced with that language's templates; pages with anything written in them stay as they are and are listed.
 
@@ -84,11 +98,13 @@ Ask these only at the step that needs them. Ask once and record the answer in th
 | Source of the base style | When the user has a different idea while the visual thesis is being written | Today's illustration as the base style; public-domain old paintings and period research govern the details |
 | Decision format | When the user finds the requests at the gates too long or too short | Three things for each item: the recommendation, what will be done once it is decided, what it would cost to change later |
 | File naming | When the user wants a different naming rule | Lowercase English letters, digits, hyphens. If changed, the scripts may not recognize the names |
+| Finished film copy | At the first delivery | None; the finished film stays only in `release/` |
+| Cover format | When the first cover is made | Portrait 3:4, 1080×1440; no landscape cover |
 | Size and frame rate of the finished film | When the sample scene of each film is handed over | 1920×1080, 24 fps; this one is recorded per film in that film's state file, not in the personal settings |
 
 ## Never stored
 
-Spending money; sending the manuscript, images or audio to an outside service; creating a persistent voice; pushing. These four never go into the personal settings. Ask in person every time, and each answer covers that one time only. A platform permission covers logging in, searching and browsing; it does not cover uploading.
+Spending money; sending the manuscript, images or audio to an outside service; creating a persistent voice; pushing. These four never go into the personal settings. Ask in person every time, and each answer covers that one time only. A platform permission covers searching and browsing in a browser the user is already logged in to. It does not cover logging in for them or uploading; at a login page, a captcha or a warning, stop and tell the user.
 
 ## What the personal settings folder holds
 

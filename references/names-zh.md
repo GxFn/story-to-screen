@@ -121,7 +121,7 @@ The scripts used to write Chinese names into some files. They now write English 
 | `cues.json` of a voice master | Values of `role`: `narration`, `dialogue` (`自述`, `对白`). Keys are unchanged |
 | `work/log/review/todo.csv` | Column names, status and automatic flags |
 | `work/log/review/current.json` | Values of `role`, and automatic flags, which are stored as codes such as `same_speaker_switch` |
-| `work/log/sheets/<name>/index.json` | Keys: `shot`, `frame`, `seconds` and the rest (`镜号`, `帧号`, `秒`). The index written by `cuts` is new and has only ever been in English |
+| `work/log/sheets/<name>/index.json` | Keys: `shot`, `frame`, `seconds` and the rest (`镜号`, `帧号`, `秒`). The index written by `cuts` had Chinese keys as well (`前镜`, `后镜`, `帧`, `秒`, `来源`) |
 
 What you or the user wrote, such as names, notes and listening remarks, is never translated.
 

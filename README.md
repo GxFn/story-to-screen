@@ -16,13 +16,30 @@ What ships today is one complete path: **a book or manuscript → a film of stil
 | 4 | Find a style, build the design tables, make one sample scene; check motion and on-screen text in the sample | **You pick the style**, approve the sample, then **give the go-ahead for full production** |
 | 5 | Cast voices, lock the script, record all of it; listen to the assembled voice from start to end | **You approve the voice audition** |
 | 6 | Lock picture to the recorded voice, make the remaining images; go through every cut with the words spoken there | |
-| 7 | Assemble, subtitle, verify, deliver; three checks are left for the finished film | You watch it on a phone |
+| 7 | Assemble, subtitle, verify, make the cover, deliver; three checks are left for the finished film | You watch it on a phone and **pick the cover** |
 
 Faults are looked for at the earliest step where they exist, because a late change costs more. The check on cuts has its own command, `sheet.py cuts`: for every cut it puts the last frame before and the first frame after side by side, with the words spoken at that moment underneath. It only lays them out; someone still has to look.
 
 ## What it never does without asking
 
 Spend money. Send your manuscript, images or audio to an outside service. Create a voice that persists after use. Push to a repository. It asks each time, and one yes does not carry over to the next. Platforms that need a login are used only after you say so, and only to search and browse; that permission does not cover uploading.
+
+## What it asks you to allow
+
+Your agent app decides what a skill may do, and its permission prompts are yours to answer. The skill sets no rules for the app. So that a prompt does not look like a fault, this is what it will ask for:
+
+| What | When | If you refuse |
+| --- | --- | --- |
+| Read and write files in the project folder | Throughout | Nothing can be done |
+| Run programs on your machine: Python, FFmpeg, a voice engine | Checking tables, compositing, recording | Scripts and images only; no checks, no assembled film |
+| Go online | Finding references, checking period facts | Only the material you provide is used |
+| The browser you are logged in to | Platforms you have allowed, to search and browse only | Public pages only |
+
+It does not touch files outside the project folder, except the source material you point it to and the place you choose for a copy of the finished film. It does not open keys or change system settings.
+
+## What you get
+
+Each film has its own folder. `release/` holds three things with fixed names: `<project>.mp4`, the version to watch now; `cover.png`, a cover painted for the film with the title set by program; and `readme.md`. Earlier versions are kept in `release/versions/`. Everything needed to remake the film stays in `work/`. If you want a copy of the finished film somewhere else, it asks once at the first delivery and remembers.
 
 ## Languages
 

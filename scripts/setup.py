@@ -1,6 +1,7 @@
 """First use: create the personal settings folder, and check whether the questions that must be
 answered before starting all have a usable answer. Pages someone has written in are left alone;
-the only thing added to them is a missing row in the "Answer before starting" table of settings.md."""
+the only things added to them are a missing row in the "Answer before starting" table of settings.md,
+or that whole table at the end of a settings.md that never had one."""
 import argparse, shutil, sys
 from pathlib import Path
 from project import CHOICES, SETTINGS, answer_table, answers, bare, cells, code, read_settings, run, setting_rows
@@ -68,6 +69,22 @@ def add_rows(page):
     page.write_bytes("".join(lines).encode("utf-8"))
     return [], missing
 
+def add_table(page, template):
+    """Append the template's "Answer before starting" section, heading to the line before the next heading,
+    to a settings page that has no such table. Nothing already on the page is touched."""
+    src = template.read_text(encoding="utf-8").splitlines(keepends=True)
+    table = answer_table(src)
+    if not table:
+        return False
+    heads = [i for i, x in enumerate(src) if x.startswith("## ")]
+    start = max([i for i in heads if i < table[0]], default=table[0])
+    stop = min([i for i in heads if i > table[0]], default=len(src))
+    text = page.read_bytes().decode("utf-8")
+    end = "\r\n" if "\r\n" in text else "\n"
+    section = "".join(src[start:stop]).rstrip("\n").replace("\n", end)
+    page.write_bytes((text.rstrip("\r\n") + end * 2 + section + end).encode("utf-8"))
+    return True
+
 def init(root, chosen):
     home = root / "_shared"
     page = home / "settings.md"
@@ -105,7 +122,9 @@ def init(root, chosen):
     absent, added = add_rows(page)
     for k in added:
         print("Added row: " + k)
-    if absent:
+    if absent and add_table(page, src[Path("settings.md")]):
+        print("settings.md had no \"Answer before starting\" table; added it at the end, unanswered. Nothing else on the page was changed.")
+    elif absent:
         print("No \"Answer before starting\" table in settings.md; rows not added: " + ", ".join(absent))
     todo = report(page)
     if todo:

@@ -18,5 +18,7 @@ The film language is a setting (setting: Film language). Read this file when the
 
 ## Subtitles
 
+- Words that go on screen are written in Chinese, not carried over from the English examples in the other references. The standing mark of a hypothesis line is “IF 假设”. The values of `tag` are 画外, 电话, 信中 (a letter being written), 来信 (a letter that has already arrived) and 默念; the subtitle credit then reads like `名字 · 信中`.
+
 - One subtitle is one line, with the length given under "Write for the ear" above: 8–14 characters, limit 16.
 - Reference values for 1080p: narration in 53 px bold Song typeface, with an outline and a shadow close to the characters (observed on one film).

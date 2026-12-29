@@ -69,6 +69,12 @@ The output is 48 kHz two-channel centred PCM16, a cue sheet in voice master seco
 
 Clear the problems through the re-listening process before you lock the picture. Use a new folder for each version, and keep the previous version's WAV and cue sheet for A/B comparison.
 
+## Record one reason for every take you drop
+
+The maker cannot see the steps they left out (Fact 9). If a take is dropped with no reason recorded, next time nobody knows whether to change the performance direction, change the phrasing, or change the voice. On films made so far, nearly half of the takes that were not used had no reason recorded; among those that had one, the most common was wrong tone (observed).
+
+So for every take dropped at the audition, in the full recording or in re-recording, write one line beside your picks or in the listening notes. Choose from these: clipped tail; misread; wrong tone; changed voice (does not sound like the same person as before); casting alternative; other (say what). Keep dropped takes out of `takes` in `picks.json`, because everything listed there is assembled. When the same reason has come up three times for the same person (convention), change that person's performance direction or phrasing first and then re-record. Do not try your luck take by take.
+
 ## Listen to the voice master once from start to end
 
 Whether one person sounds like the same person throughout is settled the moment the voice master is assembled, and has nothing to do with the picture. The later a change, the more it costs (Fact 8), so check it here and do not wait for the finished film. Line-by-line re-listening plays one line and its neighbours at a time; it cannot let you hear distance and timbre drifting across dozens of lines (Fact 9). So before locking the picture, listen to the voice master once from start to end, in playback order.

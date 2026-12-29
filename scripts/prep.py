@@ -121,19 +121,28 @@ def states(s):
 SCENE_AT=(r"[(（\[]?\s*(?:\b(?:(?:in|from|at|by|since|until|after|before|during)\s+)?(?:the\s+)?scenes?\s*\d+(?:\s*(?:[-–—~～]|to|and)\s*\d+)?(?:\s+onwards?)?(?![A-Za-z0-9])"
           r"|[在从自到至于]?\s*(?:第\s*[\d一二三四五六七八九十百]+|(?<!\d)\d+)\s*(?:[-–—~～至到]\s*第?\s*[\d一二三四五六七八九十百]+\s*)?场戏?(?:以后|之后|以前|之前|开始|[里中内时起后前末初])?)\s*[)）\]]?")
 SCENE_EDGE=re.compile(rf"^{SCENE_AT}|{SCENE_AT}$")
+# "shot 12", "镜 1–4", or a bare "02" or "104–110" in front of a state: which shots it holds in
+SHOT_NUMS=r"\d+(?:\s*(?:[-–—~～至到]|to|and)\s*\d+)*"
+SHOT_SEEN=r"\s*[〔\[(（【]\s*(?:见|不见|seen|unseen)\s*[〕\])）】]\s*"
+# with "shot" or "镜" in front the number may touch the state; a bare number needs a space or a seen mark after it, so "3 coins" is kept but "3枚" is not cut
+SHOT_LEAD=re.compile(rf"^(?:(?:shots?|镜)\s*{SHOT_NUMS}(?![A-Za-z0-9])\s*(?:{SHOT_SEEN})?|{SHOT_NUMS}(?:\s+(?=\D)|{SHOT_SEEN}|$))",re.I)
 
 def plain(s):
     return " ".join(s.split()).casefold()
 
 def state_names(cell):
-    """State names a State changes cell lists. Entries are split at commas, semicolons, slashes and arrows;
-    in "scene 3: lost" or "lost=in scene 3", each side of the sign counts, with and without its scene mark."""
+    """State names a State changes cell lists. Entries are split at commas, semicolons, full stops, slashes
+    and arrows, and once more at full stops and semicolons only, so a state with a comma of its own is found;
+    in "scene 3: lost", "lost=in scene 3" or "shots 1-4, 10 [seen] coiled", each side of the sign counts,
+    with and without the scene or shot mark in front of it."""
     got=set()
-    for item in re.split(r"[；;，,、/／→\n]|->",cell):
+    fine=re.split(r"[；;，,、。/／→\n]|->|\.(?=\s|$)",cell)
+    whole=re.split(r"[；;。\n]|\.(?=\s|$)",cell)   # a state may have a comma of its own
+    for item in fine+whole:
         for part in [item]+re.split(r"[=＝:：]",item):
             part=plain(part);got.add(part)
             while True:
-                bare=SCENE_EDGE.sub("",part).strip(" .。:：=＝")
+                bare=SHOT_LEAD.sub("",SCENE_EDGE.sub("",part).strip(" .。:：=＝·")).strip(" .。:：=＝·")
                 if bare==part:break
                 part=bare
             got.add(part)

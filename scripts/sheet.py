@@ -31,12 +31,17 @@ def size(text):
 
 def pick(shots,expr):
     if not expr:return shots
-    want=set();ids={s["id"] for s in shots if type(s["id"])==int}
+    def lead(i):
+        """The number a shot id starts with: 75 for 75 and for "75-listen", None for an id with no number in front."""
+        m=re.match(r"\d+",str(i));return int(m[0]) if m else None
+    want=set()
     for part in re.split(r"[,，]",expr):
+        named={s["id"] for s in shots if type(s["id"])==str and s["id"]==part.strip()}
+        if named:want|=named;continue
         m=re.fullmatch(r"\s*(\d+)(?:\s*-\s*(\d+))?\s*",part)
-        check(m,"Write --shots as 1-20,35")
+        check(m,"Write --shots as 1-20,35, or give a shot id exactly as the timeline writes it")
         a,b=int(m[1]),int(m[2] or m[1])
-        hit={i for i in ids if a<=i<=b}
+        hit={s["id"] for s in shots if lead(s["id"]) is not None and a<=lead(s["id"])<=b}
         check(hit,f"The timeline has no shot {part.strip()}")
         want|=hit
     return [s for s in shots if s["id"] in want]

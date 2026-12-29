@@ -24,8 +24,10 @@ Galleries of generated images published with their prompts fall into three kinds
 
 | Kind | Sites | What it is for | Tested or not |
 | --- | --- | --- | --- |
-| Same family as the image tool used here | | Wording can be borrowed most directly. Still generate the same shot with and without it and compare. | |
+| Same family as the image tool used here | | Prompts here are written in the way closest to this tool, but borrowed words do not work any better for that. Still generate the same shot with and without it and compare. | |
 | Style dictionary of another tool (style codes, style names sorted by technique or school) | | Browse when settling the base style, to see which directions exist and what each is called. The user takes style codes from here when generating in that tool. Do not carry the wording over as it is. | |
 | Large galleries of mixed models | | See whether anyone has made this look at all. The wording usually has to be rewritten. | |
+
+Being close to the image tool used here does not make a gallery's words work better. Which sentence to use is settled by the same-shot comparison and the user's eye, not by which kind it came from.
 
 Material is not looked for in prompt galleries. A prompt seldom describes a surface clearly. To know what the real thing looks like up close, go to people who work in the medium: a maker's process posts, a paint or paper manufacturer's technique pages, a museum's notes on conservation and craft.
