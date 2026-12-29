@@ -1,0 +1,4 @@
+interface:
+  display_name: "故事成片 · story-to-screen"
+  short_description: "把一个故事做成一遍看得懂的有声短片：读懂来料、写声音稿、分镜、定画风、多人配音、出画、合成、核验，可断点续做"
+  default_prompt: "用 $story-to-screen 把我提供的故事做成一部有声插画短片。先看我的个人设置，没有就带我走一遍首次使用。"
