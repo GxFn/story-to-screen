@@ -1,6 +1,6 @@
 # Cases collected by medium
 
-Shared by all your films. One file per medium, with an English file name such as `watercolor.md` or `paper-relief.md`. Images worth keeping go in `img/`, with the medium and the source in the file name.
+Shared by all your films. Read a file here only after a film's medium has been chosen, to start from what earlier films learned about that medium. This is not a list of media to choose from, and it is not opened before a film's first round of style comparison. One file per medium, with an English file name such as `watercolor.md` or `paper-relief.md`. Images worth keeping go in `img/`, with the medium and the source in the file name.
 
 Each film still keeps its own `work/design/cases.md`. Whatever in it will be useful for the next film gets one line copied here. The method is in the skill, under "Research this medium first" in `references/picture-stills.md`.
 
@@ -25,7 +25,7 @@ Galleries of generated images published with their prompts fall into three kinds
 | Kind | Sites | What it is for | Tested or not |
 | --- | --- | --- | --- |
 | Same family as the image tool used here | | Prompts here are written in the way closest to this tool, but borrowed words do not work any better for that. Still generate the same shot with and without it and compare. | |
-| Style dictionary of another tool (style codes, style names sorted by technique or school) | | Browse when settling the base style, to see which directions exist and what each is called. The user takes style codes from here when generating in that tool. Do not carry the wording over as it is. | |
+| Style dictionary of another tool (style codes, style names sorted by technique or school) | | Go through it from end to end before searching for any work, as a map of which directions exist and what each is called; the names are search terms for work by people. The user takes style codes from here when generating in that tool. Do not carry the wording over as it is. | |
 | Large galleries of mixed models | | See whether anyone has made this look at all. The wording usually has to be rewritten. | |
 
 Being close to the image tool used here does not make a gallery's words work better. Which sentence to use is settled by the same-shot comparison and the user's eye, not by which kind it came from.

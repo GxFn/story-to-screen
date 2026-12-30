@@ -10,7 +10,7 @@ What ships today is one complete path: **a book or manuscript → a film of stil
 
 | Step | What happens | Who decides |
 | --- | --- | --- |
-| 1 | Read the source, write the adaptation plan | **You approve it** |
+| 1 | Read the source, write the adaptation plan | **You approve it**, including how much the narrator says and how much the picture moves |
 | 2 | Lay out the scenes, write and revise the voice script | |
 | 3 | Design each scene, build the storyboard | |
 | 4 | Find a style, build the design tables, make one sample scene; check motion and on-screen text in the sample | **You pick the style**, approve the sample, then **give the go-ahead for full production** |
@@ -54,8 +54,8 @@ The skill was first written in Chinese. That version is the first commit of this
 
 - **Done end to end:** book or manuscript in; still illustrations out; Chinese voices and subtitles. Several films were delivered this way.
 - **Partly supported, never finished:** your own outline as the source has a short note on how to adapt the event table, but no film has been made from one. English-language films have starting numbers in the scripts, but nothing has been read aloud or recorded in English. For another voice engine there are rules for wiring it in yourself, no ready-made wiring.
-- **Not written:** generated video for the picture.
-- **Not verified:** a batch of rules was distilled from those films and has not yet been followed on a new one from start to finish. Checking each kind of fault at its earliest step is one of them: on the films made so far these faults were looked for in the finished film, and no film has yet been made in the new order. Tried on one older film, the cut strips showed fewer than half of the places that had later been changed, so they do not replace watching. The English text is a translation that no film has been made from yet. The list is at the end of [Basis for the method](references/basis.md).
+- **Not written:** generated video for the picture; a method for sound effects.
+- **Not verified:** a batch of rules was distilled from those films. One film has since been made with this skill from start to finish, and what its user found changed the rules on narration, on finding a style, on motion and on voice direction; those rules as they now stand have not been used on a film. Checking each kind of fault at its earliest step is one of them: on the films made so far these faults were looked for in the finished film, and one film has been made in the new order. Tried on one older film, the cut strips showed fewer than half of the places that had later been changed, so they do not replace watching. The English text is a translation; one film has been made from it, with Chinese as the working language, and none in English. The list is at the end of [Basis for the method](references/basis.md).
 
 ## Requirements
 
@@ -82,7 +82,7 @@ Your settings, what you said while looking at images, and how the tools on your 
 | Core | [SKILL.md](SKILL.md), [First use](references/setup.md), [Independent audit](references/audit.md), [Basis for the method](references/basis.md) |
 | Source material | [Book or manuscript](references/source-book.md) |
 | Middle | [Voice script](references/script.md), [Scene design and storyboard](references/storyboard.md), [Recording and assembling the voice master](references/voice.md), [Re-listening without burning context](references/review.md) |
-| Picture | [Still illustration](references/picture-stills.md), [Timeline and delivery](references/finish.md) |
+| Picture | [Still illustration](references/picture-stills.md), [Motion](references/picture-motion.md), [Timeline and delivery](references/finish.md) |
 | Language | [Chinese](references/lang-zh.md), [English](references/lang-en.md), [Chinese names for tables, keys and values](references/names-zh.md) |
 | Engine | [Qwen3-TTS](references/engine-qwen-mlx.md) |
 | Scripts | `scripts/`: first use, project state, pre-production checks, recording, voice master, re-listening, contact sheets and cut strips, mux, overview |

@@ -5,7 +5,7 @@ This folder is yours and lives only on this machine. The story-to-screen skill h
 | What | File | When to read it |
 | --- | --- | --- |
 | What you have decided | [settings.md](settings.md) | Every time work starts |
-| Your eye | [eye.md](eye.md) | Every time work starts; again before making comparison drafts |
+| Your eye | [eye.md](eye.md) | Once, in step 4: after the round-one options and their sources are settled, before any image is made |
 | How the tools behave | [tools.md](tools.md) | Every time work starts; before the first image and the first recording |
 | Cases collected by medium | [cases/](cases/readme.md) | After a style is chosen, before writing the technique block |
 | What went wrong before | [lessons.md](lessons.md) | Before handing over at each gate: scan the rows about that step |

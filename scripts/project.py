@@ -58,8 +58,8 @@ def lock(base):
 STEPS={"en":{1:"Adaptation plan",2:"Voice script",3:"Storyboard",4:"Style and sample scene",
              5:"Casting and recording",6:"Picture lock and remaining images",7:"Assembly and delivery"},
        "zh":{1:"改编方案",2:"声音稿",3:"分镜",4:"画风和小样",5:"选声和录音",6:"锁镜和补画",7:"合成和交付"}}
-STATES={"en":{"doing":"in progress","audit":"waiting for audit","owner":"waiting for the user","done":"passed"},
-        "zh":{"doing":"在做","audit":"等复核","owner":"等用户定","done":"过了"}}
+STATES={"en":{"doing":"in progress","audit":"waiting for audit","ask":"waiting for the user's answers","owner":"waiting for the user's decision","done":"passed"},
+        "zh":{"doing":"在做","audit":"等复核","ask":"等用户回话","owner":"等用户定","done":"过了"}}
 
 # Shared settings: the row names of the "Answer before starting" table, English and Chinese.
 SETTINGS={"Release scope":"去处","Film language":"成片语言","Working language":"工作语言",
@@ -246,7 +246,7 @@ def main():
     for k in ("decision","open","resolve"):
         note.add_argument("--"+k, action="append",default=[])
     note.add_argument("--step",type=int,choices=sorted(STEPS["en"]),help="which of the seven steps")
-    note.add_argument("--state",choices=sorted(STATES["en"]),help="doing: in progress; audit: waiting for audit; owner: waiting for the user; done: passed")
+    note.add_argument("--state",choices=sorted(STATES["en"]),help="doing: in progress; audit: waiting for audit; ask: questions put to the user, nothing handed over yet; owner: something handed over, waiting for the user to decide; done: passed")
     sub.add_parser("resume")
     args=p.parse_args()
     root=args.project.expanduser().resolve()

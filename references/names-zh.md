@@ -2,7 +2,7 @@
 
 Read this when the working language is Chinese (setting: Working language). The references give every header line in English. The scripts read the Chinese names below as the same columns, so a project can use either set. Use one set within a project: if a table has the same column under both names, or a line in `script.json` has the same key under both names with different values, the scripts report an error instead of choosing one.
 
-Both languages are read in four places: the seven pre-production CSV files, six keys of `script.json`, the older cue table for re-listening, and the must-answer table in `settings.md`. Everything else, in `jobs.json`, `picks.json`, `timeline.json` and `state.json`, uses the English keys shown in the references.
+Both languages are read in four places: the seven pre-production CSV files, seven keys of `script.json`, the older cue table for re-listening, and the must-answer table in `settings.md`. Everything else, in `jobs.json`, `picks.json`, `timeline.json` and `state.json`, uses the English keys shown in the references.
 
 Do not mix this up with the film language. This file is about the language of the working tables; [Chinese](lang-zh.md) is about films whose voices and subtitles are Chinese.
 
@@ -61,6 +61,7 @@ Each English header line is followed by its Chinese equivalent, column for colum
 | `scene` | `场次` |
 | `to` | `说给谁` |
 | `intent` | `当下意图` |
+| `job` | `作用` |
 | `level` | `强弱` |
 | `pause` | `停顿` |
 | `source` | `出处` |
@@ -71,13 +72,16 @@ Each English header line is followed by its Chinese equivalent, column for colum
 | --- | --- | --- |
 | Main chain | `yes` / `no` | `是` / `否` |
 | Category | `core` / `filler` | `核心` / `填充` |
+| Cause, only when the source gives no reason | `not given` | `原作未交代` |
 | Handling | `keep` / `merge` / `summarize` / `cut` | `留` / `并` / `概述` / `删` |
 | Picture vs words | `same` / `adds` / `counter` | `同` / `补` / `对` |
 | Object states, whether it can be seen | `seen` / `unseen` | `见` / `不见` |
 | Motion, when nothing moves | `static` | `静` |
+| Motion, the means before the colon | `frame` / `effect` / `overlay` / `scroll` / `layers` / `frames` / `video` | `取景` / `程序` / `加层` / `长卷` / `分层` / `逐帧` / `生成` |
 | Framing, for an establishing shot | `establishing` / `wide shot` / `full shot` / `long shot` | `定场` / `全景` / `大全` / `远景` / `大远` |
 | Result | `pass` / `fail` / `unchecked` | `通过` / `不过` / `未检查` |
 | `role` | `narration` / `dialogue` | `自述` / `对白` |
+| `job`, on narration lines | `time` / `thought` / `unseen` / `judgment` / `link` / `voice` | `时间` / `心思` / `不在眼前` / `评断` / `转场` / `讲述人` |
 | `who`, for a third-person narrator | `narrator` | `旁白`, `叙述者` |
 
 Object states are written as name, state, a vertical bar, then whether it can be seen. Separate several entries with semicolons. The half-width and the full-width bar are both read:

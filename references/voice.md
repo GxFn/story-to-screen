@@ -1,6 +1,6 @@
 # Recording and assembling the voice master
 
-- **Facts it rests on**: every piece of sound is generated independently, and without constraints it sounds like a different person (Fact 5), so each person has one card and one voice carries them to the end; later recordings are compared against a stable reference take, and once the first take is confirmed you can record on from it. Without a concrete anchor the voice reads flat (Fact 6), so for every segment write where it happens, who is being addressed and what the speaker wants them to do. The length of the picture is set by the sound (Fact 7), so once the whole script is recorded it is assembled into one voice master, and the cue sheet is the clock for every step after it. The later a change, the more it costs (Fact 8), so whatever is wrong in the sound is found here and not in the finished film.
+- **Facts it rests on**: every piece of sound is generated independently, and without constraints it sounds like a different person (Fact 5), so each person has one card and one voice carries them to the end; later recordings are compared against a stable reference take, and once the first take is confirmed you can record on from it. Without a concrete anchor the voice reads flat (Fact 6), so for every segment write where it happens, who is being addressed and what the speaker wants them to do. Those notes are for the maker; the engine is given a short direction drawn from them that names only what can be heard. The length of the picture is set by the sound (Fact 7), so once the whole script is recorded it is assembled into one voice master, and the cue sheet is the clock for every step after it. The later a change, the more it costs (Fact 8), so whatever is wrong in the sound is found here and not in the finished film.
 - **What it makes**: the locked voice script, voice cards, takes, the picks file `picks.json`, the voice master and the cue sheet.
 - **What counts as done**: the voice audition has been audited, the user has approved it, and the script is locked; after the whole script is assembled, every item is cleared as described in [Re-listening without burning context](review.md), and the voice master has been listened to once from start to end in playback order. Do not lock the picture before that.
 
@@ -10,11 +10,40 @@ Engine paths and preset names depend on the machine and the engine; see the file
 
 The audition needs only a **revised** script, one that has been through its four passes; see "Script lock" in [Voice script](script.md). Before it, write one sentence for each main character on what kind of person they are, and have the user read it before you record (the Premise). If the user already gave these sentences before the visual thesis was written, use those in `work/design/look.md`. Only the user can decide what kind of person this is. If the direction turns out wrong after recording, a whole audition round is wasted (observed: an old fisherman was first recorded with a frail, aged voice, and the user said he is a brave man).
 
-Write a short card for each person. Record the character, the sense of age, the distance from the listener, speaking rate, pauses and links, the most common sentence ending, the manner never to be used, the actor preset, a stable audition take and an audition take at an emotional extreme. For each segment also write "where it happens, who is being addressed, what the speaker wants them to do, which word has to be held back". Force 1–5 is compared only within the scene; do not convert it mechanically into volume.
+Write a short card for each person. Record the character, the sense of age, the distance from the listener, speaking rate, pauses and links, the most common sentence ending, the manner never to be used, the actor preset, a stable audition take and an audition take at an emotional extreme. For each segment also write "where it happens, who is being addressed, what the speaker wants them to do, which word has to be held back". These are the maker's notes; what goes to the engine is written from them, see "What the engine is told" below. Force 1–5 is compared only within the scene; do not convert it mechanically into volume.
 
 Try three relationships first. A private question and answer, to hear the subtext. Narration running into a public reply, to hear the voice itself. A conflict dying down, to hear whether the actor can return to the original way of speaking. Use the same lines and the same picture, and listen to the candidates blind with perceived loudness close to equal. For a first-person film, once the protagonist is chosen, their narration and their own dialogue share one character name, one preset and one reference take. A third-person narrator gets a separate voice, shared with no character. Lines spoken on the spot change the person addressed, the breath and the force. Design each supporting role separately, and avoid giving everyone the same announcer's delivery.
 
 Choose voices afresh for each book, according to its people. For an existing film, its special mixing, directing instructions and chosen takes follow the original project.
+
+## What the engine is told
+
+**A voice engine hears a description as a list of things to sound like. Whatever in it cannot be heard gives the engine nothing to do, and it falls back on the most common reading (Fact 6) or speaks some of the description aloud.** So a segment has two sets of notes, written for two readers:
+
+| | Written for | What it holds | Where it lives |
+| --- | --- | --- | --- |
+| The maker's notes | Whoever writes the direction and judges the take | Where it happens, who is addressed, what the speaker wants, which word carries the line | `to`, `intent` and `level` in the voice script; the person's card |
+| The performance direction | The engine | How this segment should sound | The job sent to the engine |
+
+The maker's notes are the anchor: without them the direction is a guess, and nobody can say whether a take is right. They are not sent. On one film the two were sent as one, seventy to eighty characters a segment, of which half described the picture and the motive, such as a bottle put back and a hand at the nose; on the films before it, wrong tone was the commonest recorded reason for dropping a take (observed). The engine's own documentation gives directions of a few words.
+
+Write the performance direction by these rules. They are drawn from the published guidance for several engines and from what makers report, not from listening tests on this skill's films (convention):
+
+- **Only what can be heard.** Emotion, force, pace, breath, distance from the listener, how the sentence ends. Not what is in the picture, and not what the speaker wants: turn "is waiting for him to explain" into "low, puzzled, a little put out".
+- **Short.** One or two phrases for a segment, plus any fixed phrase this film's language file asks for, such as naming the variety of the language. Several adjectives that mean the same, or two that pull apart, blur the reading.
+- **The person's voice is not described here.** Age, register and texture belong to the voice that was chosen. With a preset or a cloned voice, describing them changes nothing or pulls against the voice; if the voice is wrong, choose another. With an engine that designs a voice from a description, or generates speakers from one, write those traits once, per person, and keep them out of the segment's direction.
+- **Timing goes into the text.** A pause, a word drawn out, a line broken off are written with a comma, a dash or an ellipsis in the text that is sent, which may differ from the subtitle; the subtitle keeps the script's wording.
+- **Do not quote the line inside the direction.** A quoted word may be spoken twice or taken as text. For the word that carries the line, try punctuation or different wording first; on one trial, naming the stressed word in the direction moved almost nothing.
+- **Say what is wanted, not what is not.** "Clear and warm", not "no nasal tone"; naming a fault can call it up.
+- **Marks inside the text are the engine's own.** Bracketed tags for laughter, sighs or whispers are sounds in some engines and are read out as words in others. Use them only if this engine's file or the tools page says they work.
+
+When one engine generates several speakers in one pass, three more things hold (convention, from the same kind of source):
+
+- Give each speaker's voice in three or four audible traits, once, before the lines, and make two speakers differ in more than one trait.
+- Name the speaker on every line and write each line once. Where the engine also makes the picture, name the speaker by something that can be seen.
+- Count the words against the time. An engine that generates to a fixed length hurries or drops what does not fit; the rate it can carry is a number for the tools page.
+
+**Check**: cover the lines and read only the direction. Could a listener tell, by ear alone, whether a take followed it? If not, it is still a note for the maker. The audition is where this is tried for a new engine or a new film: record the same lines with a direction written this way and with the maker's notes sent whole, and have the user listen blind. What the user keeps goes on the tools page.
 
 ## Recording
 
@@ -24,7 +53,7 @@ Record the whole script only after the user has approved the audition and the sc
 
 - One person, one card, and every recording of that person follows it.
 - Record one person's continuous meaning segment by segment; a segment can contain several lines. The number carries the line numbers it covers and which attempt it is, such as `s001-002a`. Cut the segment where a question and its answer change speakers, where the listener changes, or at a large action. A question and answer spoken by one person stay together. How many lines fit in a segment, and the length at which the ending gets cut off, depend on the engine; the figures are on the tools page in personal settings. Make a trial recording first, then schedule batches by chapter.
-- For every segment write where it happens, who is being addressed and what the speaker wants them to do, and put it in the performance direction. The performance direction is not read aloud; only the lines are.
+- For every segment write the maker's notes, then the performance direction drawn from them, as described in "What the engine is told" above. The performance direction is not meant to be read aloud; only the lines are.
 - Keep the files already chosen, and use a new number for re-recordings. When you change parameters or the seed, or take another candidate, keep the old one for comparison.
 - After recording, listen to every take. Hold the same person's basic tone and volume distance steady. Listen first to the first line, the last line, easily misread names, numbers, and switches between characters. For a problem with pronunciation, stress, pauses or a changed voice, first adjust the spoken wording, the punctuation or the performance direction, then try it and re-record it together with the neighbouring lines of the same meaning. For misreadings peculiar to one language, see the file for this film's language.
 

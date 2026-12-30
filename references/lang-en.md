@@ -8,7 +8,7 @@ The film language is a setting (setting: Film language). Read this file when the
 
 - When the film language is `en`, `prep.py` measures line length in words. By default `budget` suggests 10–18 words per line, the limit is 24 words, and time is estimated at 2.5 words per second. These three figures are starting points (convention) and have not been tested by reading aloud, which `budget` also says; after a test recording, change them with `check --max-chars` and `--chars-per-sec`.
 - Words are counted by spaces and punctuation: contractions and hyphenated words count as one, and so do words with accented letters, such as `Naïve` or `café`.
-- The lines-per-minute and shots-per-minute defaults, and the 70/30 split between narration and dialogue, come from one first-person film in Chinese. They are not English figures either.
+- The lines-per-minute and shots-per-minute defaults, and the one measured split between narration and dialogue, 70/30, come from one first-person film in Chinese; `budget` applies no split unless one is given. They are not English figures either.
 - `record.py` passes the language name to the engine as `english`. This has not been tested with an actual recording.
 - Column names, JSON keys and fixed values are accepted in English, and the scripts print in English. The English forms were checked against test tables only; no film has been planned with them.
 

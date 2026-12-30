@@ -14,21 +14,21 @@ Fill `voice` with a preset voice name, such as `Ryan`. If you give a name that d
 
 ## Write jobs, record
 
-Put one person's continuous meaning into `work/voice/jobs.json` segment by segment; for how to divide and number segments, see the "Recording" section of [Recording and assembling the voice master](voice.md). When one job in a batch fails, the ones after it stop; first find out which one it stopped at, then continue recording from there. Put the description of the character in `direction`; only `text` is read aloud.
+Put one person's continuous meaning into `work/voice/jobs.json` segment by segment; for how to divide and number segments, see the "Recording" section of [Recording and assembling the voice master](voice.md). When one job in a batch fails, the ones after it stop; first find out which one it stopped at, then continue recording from there. Put the performance direction in `direction`, a phrase or two on how this segment should sound; only `text` is read aloud. How to write it is in "What the engine is told" in [Recording and assembling the voice master](voice.md). Three things are particular to this engine. The voice is the preset: describing age or register in `direction` does not change it. The engine's own examples are as short as "用特别愤怒的语气说" and "Very happy.", and write the direction in the language of the text. The open models are not documented as taking bracketed tags, and a line that is only laughter has come out with words in it (observed).
 
 The example is a Chinese film told in the first person, so the speaker is the character's own name, `Lin An`. The same two takes, lines and speaker carry on through [Recording and assembling the voice master](voice.md), [Re-listening without burning context](review.md) and [Timeline and delivery](finish.md).
 
 ```json
 [
   {"id":"s001-002a","who":"Lin An","voice":"Ryan","text":"那天，雨刚停。车站里，只剩下我们两个人。","direction":"用普通话安静地回忆，简短自然。把最后几个字说轻。","seed":21},
-  {"id":"s003a","who":"Lin An","voice":"Ryan","text":"末班车还要等四十分钟。","direction":"延续原来的近讲距离，平平地报出时间。","seed":21}
+  {"id":"s003a","who":"Lin An","voice":"Ryan","text":"末班车还要等四十分钟。","direction":"用普通话，平平地报出时间，近而轻。","seed":21}
 ]
 ```
 
 `text` is what the model reads aloud, so it stays in the film language. In English the two jobs say:
 
 - `s001-002a`, text: "That day, the rain had just stopped. In the station, only the two of us were left." Direction: "Recall quietly in Mandarin, brief and natural. Say the last few words lightly."
-- `s003a`, text: "The last bus was still forty minutes away." Direction: "Keep the same close-to-the-microphone distance and state the time flatly."
+- `s003a`, text: "The last bus was still forty minutes away." Direction: "In Mandarin, state the time flatly, close and quiet."
 
 The commands name the language, because these lines are Chinese and an unanswered setting would record them as English:
 
