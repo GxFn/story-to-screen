@@ -39,7 +39,7 @@ J="$P/work/voice/jobs.json"
 "$E/venv/bin/python3" -B "$S/scripts/record.py" -p "$P" --lang zh --engine "$E" --jobs "$J"
 ```
 
-The first command only lists what would be recorded, the second records one take to listen to, and the third records everything still missing.
+The first command only counts, how many takes would be reused and how many recorded, and names none of them; the second records one take to listen to, and the third records everything still missing.
 
 - Recordings go into `work/voice/takes/`. A JSON file of the same name records the generation conditions and the audio digest. To re-record, first add a job with a new number, such as `s003b` with a changed performance direction, then run `--only s003b`; naming a number that is not in the jobs file gets the whole batch refused. Without `--only`, it records every missing segment in order. Before reusing a recording, it checks the input, the language, the model, the script version and the integrity of the WAV. For the detailed process, look only at the last few lines of `work/voice/record.log`.
 - Once you have confirmed the words and the performance of the first sample, you can add `anchor` to later jobs of the same actor; its value is the actual file name of that take in this project, without `.wav`. It is limited to self-made audition takes of 0.2–10 seconds, by the same person with the same preset, and the old file is kept as it was. The script gives the model the audio together with its text and exports the part that continues from it. Check whether the previous line has leaked in, whether the silence at the start is too long, and whether words are missing at the tail. This method only helps to steady the performance; you still have to listen.

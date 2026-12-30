@@ -14,8 +14,8 @@ What ships today is one complete path: **a book or manuscript → a film of stil
 | --- | --- | --- |
 | 1 | Read the source, write the adaptation plan | **You approve it**, including how much the narrator says and how much the picture moves |
 | 2 | Lay out the scenes, write and revise the voice script | |
-| 3 | Design each scene, build the storyboard | |
-| 4 | Find a style, build the design tables, make one sample scene; check motion and on-screen text in the sample | **You pick the style**, approve the sample, then **give the go-ahead for full production** |
+| 3 | Design each scene and its shots: what is looked at, how large, from where; build the storyboard | |
+| 4 | Find references, show you at least five style options before any is corrected, check the ones you keep, build the design tables, make one sample scene; check motion and on-screen text in the sample | **You pick the style**, approve the sample, then **give the go-ahead for full production** |
 | 5 | Cast voices, lock the script, record all of it; listen to the assembled voice from start to end | **You approve the voice audition** |
 | 6 | Lock picture to the recorded voice, make the remaining images; go through every cut with the words spoken there | |
 | 7 | Assemble, subtitle, verify, make the cover, deliver; three checks are left for the finished film | You watch it on a phone and **pick the cover** |

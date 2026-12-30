@@ -1,6 +1,6 @@
 # Cases collected by medium
 
-Shared by all your films. Read a file here only after a film's medium has been chosen, to start from what earlier films learned about that medium. This is not a list of media to choose from, and it is not opened before a film's first round of style comparison. One file per medium, with an English file name such as `watercolor.md` or `paper-relief.md`. Images worth keeping go in `img/`, with the medium and the source in the file name.
+Shared by all your films. Read a file here only after a film's medium has been chosen, to start from what earlier films learned about that medium. This is not a list of media to choose from, and the medium files are not opened before a film's first round of style comparison; this page itself is, for the list of sites under "Where to look". One file per medium, with an English file name such as `watercolor.md` or `paper-relief.md`. Images worth keeping go in `img/`, with the medium and the source in the file name.
 
 Each film still keeps its own `work/design/cases.md`. Whatever in it will be useful for the next film gets one line copied here. The method is in the skill, under "Research this medium first" in `references/picture-stills.md`.
 

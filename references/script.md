@@ -4,7 +4,7 @@
 - **What it makes**: the scene list and the line-by-line voice script.
 - **What counts as done**: it has been through the four passes below, and someone who hears it once can answer the five retelling questions. The script is then **revised**, which is all that the rough board in step 3 and the voice audition in step 5 need. It becomes **locked** only in step 5, once the user has approved the audition, and the whole script is recorded only from a locked script.
 
-Write only after the adaptation plan is approved. A short film of three minutes or less, with about ten beats or fewer and one person voicing it, needs only the beat sheet, see [Book or manuscript](source-book.md). The two sections "Write for the ear" and "Opening and ending" below still apply to it.
+Write only after the adaptation plan is approved. A short film of three minutes or less, with about ten beats or fewer and one person voicing it, needs only the beat sheet, see [Book or manuscript](source-book.md). Three sections below still apply to it: "What narration does and what dialogue does", "Write for the ear" and "Opening and ending".
 
 ## Lay out the scenes first
 
@@ -56,7 +56,7 @@ So what narration is for is a short list. Every narration line names one of thes
 | --- | --- |
 | `time` | Compresses or skips time, or says how long something took |
 | `thought` | Says what someone thinks, wants or gets wrong, where a face could not say it exactly |
-| `unseen` | Says what is not in front of us: someone absent, something earlier or elsewhere, a smell, a temperature, a price |
+| `unseen` | Says what is not in front of us: someone absent, something earlier or elsewhere, a smell, a temperature, a price, and a sound this film has no way to make |
 | `judgment` | Passes the narrator's judgment or irony on what we are looking at |
 | `link` | Carries us from one scene to the next |
 | `voice` | Is the teller's own voice, where the source has one: a direct address to the audience, a refrain. Only for lines the core card names under tone or motifs |
@@ -130,7 +130,7 @@ Because the source text is the only origin (Fact 4), `source` records the locati
 
 `check` reads these fields as follows:
 
-- **Errors**: `i` that is not a positive integer (text such as `"3"` does not count) or is repeated; `who`, `role` or `line` that is empty, null, an object or an array; a `role` other than the two values; a `scene` that is not a positive integer, does not exist or goes backwards; a `ch` that is not a positive integer; a `pause` that is not a number of seconds; an English key and its Chinese twin that are both filled in with different values.
+- **Errors**: `i` that is not a positive integer (text such as `"3"` does not count) or is repeated; `who`, `role` or `line` that is empty, null, a number, an object or an array; a `role` other than the two values; a `scene` that is not a positive integer, does not exist or goes backwards; a `ch` that is not a positive integer; a `pause` that is not a number of seconds; an English key and its Chinese twin that are both filled in with different values.
 - **Warnings**: `ch` or `source` left empty; dialogue with no `intent`; narration with no `job`, given as one warning that lists the line numbers; a `job` that is not one of the six; a `level` outside 1 to 5; a `who` that is neither in the people table nor the narrator, once that table exists.
 - **Not reported**: an empty `pause`, which is estimated as 0, and an empty `level`. `to` and `tag` are never checked, and neither is whether an `intent` is any good or whether the `job` a line claims is true. A person has to look at those; for `job`, the cover test at the rough board and the independent audit do.
 

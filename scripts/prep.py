@@ -326,10 +326,10 @@ def check_voice(r,data,scenes,scene_ids,people,args):
         if not isinstance(x,dict):
             r.err(F,f"entry {k}","Wrong structure: it must be an object");continue
         x,clash=voice_row(x)
-        wrong={}        # text fields that hold null, an object or an array; they are not turned into text
+        wrong={}        # text fields that hold null, a number, an object or an array; they are not turned into text
         for key in ("who","role","line"):
-            if key in x and (x[key] is None or isinstance(x[key],(dict,list))):
-                wrong[key]="null" if x[key] is None else "an object" if isinstance(x[key],dict) else "an array";x[key]=None
+            if key in x and (x[key] is None or isinstance(x[key],(dict,list,int,float))):
+                wrong[key]="null" if x[key] is None else "an object" if isinstance(x[key],dict) else "an array" if isinstance(x[key],list) else "a number or true/false: put it in quotes";x[key]=None
         get=lambda key:"" if x.get(key) is None else str(x[key]).strip()
         i=x.get("i");good=type(i)==int and i>0
         at=f"line {i}" if good else f"entry {k}"
@@ -376,7 +376,7 @@ def check_voice(r,data,scenes,scene_ids,people,args):
     est=total/args.chars_per_sec*MARGIN+sum(c["pause"] for c in cues)      # the allowance applies to reading time only; written pauses are added as they are
     own=sum(c["role"]=="narration" for c in cues);talk=sum(c["role"]=="dialogue" for c in cues)
     told=[c for c in cues if c["role"]=="narration"];blank=[c["at"].split()[-1] for c in told if not c["job"]]
-    if blank:r.warn(F,"narration",f"{many(len(blank),'narration line')} with no job: write one of {', '.join(JOBS.values())}. A line that fits none describes the picture: give it to a shot and cut it. Line {', '.join(blank[:40])}{' …' if len(blank)>40 else ''}")
+    if blank:r.warn(F,"narration",f"{many(len(blank),'narration line')} with no job: write one of {', '.join(JOBS.values())}. A line that fits none describes the picture: give it to a shot and cut it. Line {', '.join(blank)}")
     jobs={j:sum(c["job"]==j for c in told) for j in JOBS.values()}
     r.stats[F]={"lines":len(cues),"narration":own,"dialogue":talk,"narration share":round(own/len(cues),3),
                 "narration share by length":round(sum(c["n"] for c in told)/total,3) if total else 0,
@@ -510,7 +510,7 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
         felt=[cues[c]["at"] for c in x["_c"] if SUBJECTIVE.search(cues[c]["line"])]
         if felt and not x["Exclusions"]:r.warn(F,at,f"Shot of a subjective line has no Exclusions: {listing(felt)}")
         for col in ("Change","Picture adds","Picture vs words","Action moment","Framing","Location"):      # columns due at the rough pass
-            if not x[col]:r.warn(F,at,f"{col} is empty")
+            if not x[col] and not (col=="Picture vs words" and not x["Lines"]):r.warn(F,at,f"{col} is empty")      # a shot with no lines has no words to compare with
         if not rough and x["Lines"] and not x["Text space"]:r.warn(F,at,"Shot has lines but Text space is empty")
         if x["Picture vs words"] and x["Picture vs words"] not in VALUES["Picture vs words"].values():r.warn(F,at,f"Picture vs words has an unknown value: {x['Picture vs words']}")
         if x["Narrative layer"] and not x["Exclusions"]:r.warn(F,at,"Narrative layer is set but Exclusions is empty: write what this layer must not be taken for")
@@ -531,8 +531,8 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
     for scene,views in opening.items():
         if scene and not any(ESTABLISHING.search(v) for v in views[:2]):
             r.warn(F,f"scene {scene}","No establishing shot in this scene: Framing of its first two shots does not say establishing, wide shot, full shot or long shot, nor just wide")
-    same=sum(x["Picture vs words"]=="same" for x in rows)
-    if rows and same/len(rows)>.3:r.warn(F,"whole file",f"Too many shots with Picture vs words = same: {same} of {len(rows)}, keep it to 30% or less")
+    voiced=[x for x in rows if x["Lines"]];same=sum(x["Picture vs words"]=="same" for x in voiced)
+    if voiced and same/len(voiced)>.3:r.warn(F,"whole file",f"Too many shots with Picture vs words = same: {same} of the {len(voiced)} that have lines, keep it to 30% or less")
     for p in people or []:
         if not p["First shot"] or not p["Name"]:continue
         real=first.get(label(p))
@@ -540,10 +540,12 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
             r.warn("People",label(p),f"First shot does not match: the table says {p['First shot']}, the shot list {f'says {real}' if real else 'never shows them'}")
     total=sum(secs)
     bare=[str(x["_shot"]) if x.get("_shot") else x["Shot"] for x in rows if x.get("_means")=="no means"]
-    if bare:r.warn(F,"motion",f"{many(len(bare),'moving shot')} with no means: write one of {', '.join(MEANS.values())} before a colon, then start→end. Shot {', '.join(bare[:40])}{' …' if len(bare)>40 else ''}")
+    if bare:r.warn(F,"motion",f"{many(len(bare),'moving shot')} with no means: write one of {', '.join(MEANS.values())} before a colon, then start→end. Shot {', '.join(bare)}")
+    unset=[str(x["_shot"]) if x.get("_shot") else x["Shot"] for x in rows if x.get("_means")=="not set"]
+    if unset:r.warn(F,"motion",f"{many(len(unset),'shot')} with nothing in Motion: write static, or the means, a colon, start→end and the reason. A camera that holds is written too. Shot {', '.join(unset)}")
     moves={m:sum(x.get("_means")==m for x in rows) for m in ("static",*MEANS.values(),"no means","not set")}
     inner=[str(x["_shot"]) if x.get("_shot") else x["Shot"] for x in rows if x.get("_means") in INNER]
-    if len(inner)>3:r.warn(F,"motion",f"{many(len(inner),'shot')} move inside the picture ({', '.join(INNER)}). The default is none and at most three places, each kept only after the user has watched it beside the same shot in stills. One place may run over several shots, so count the places. Shot {', '.join(inner[:40])}{' …' if len(inner)>40 else ''}")
+    if inner:r.warn(F,"motion",f"{many(len(inner),'shot')} move inside the picture ({', '.join(INNER)}). Put each to the three questions in references/picture-motion.md: a thing that moves on its own may move; an action a body performs, a hand, an arm or a mouth, is animated only at a place the user named, at most three, each kept after the user has watched it beside the same shot in stills. Shot {', '.join(inner)}")
     r.stats[F]={"shots":len(rows),"estimated seconds":round(total,1),"shots per minute":round(len(rows)/total*60,1) if total else 0,
                 "median seconds":statistics.median(secs) if secs else 0,"motion":{m:n for m,n in moves.items() if n}}
 

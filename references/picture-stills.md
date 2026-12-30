@@ -8,6 +8,19 @@ Shots decide the assets, and assets decide the images (Fact 8), so start this st
 
 This step has things to hold and things to let go. People, spaces, object states and facts from the source text must be held; not one image may drift from them (Facts 5 and 4). The style, the way each layer is drawn, the hardest shot and the free shots should be let go: produce several widely different options at a time for the user to choose from (Fact 6). Do not mix the two. Do not diverge where you should hold, and do not play safe where you should let go.
 
+The sections below are grouped by subject. The order of work is this, and two sections are needed earlier than where they stand:
+
+1. Read "Release scope" and "Browsing with the user's account", both under "What the user decides": they set which channels are searched and whether a source may go into an image.
+2. Ask the user what they see in their head, then write the thesis sentence and the eye-height line. "Write one sentence of visual thesis first".
+3. Go through a style dictionary, search every permitted channel until a changed search brings nothing new, and sort what was found into base styles. "Finding references". Period research may run alongside; it must be done before the design tables.
+4. Plan at least five options and write what each bets on. Then read the eye page, this once, and strike the known faults. "The user's eye".
+5. Make round one and show it as it came out. Check and correct only what the user kept, and send the round to the style audit. "Comparison drafts, round one".
+6. Round two on what is left; the user picks the style. Casting can start in the same turn; see the main skill file.
+7. Research the chosen medium, write the technique block, fix the style sources. "Once chosen, hold it".
+8. Build the three design tables and get each design image approved. Draw and show the options for the hardest shot, the free shots, the opening and the ending; see "The hardest shot" in [Scene design and storyboard](storyboard.md). "Keep every image the same person, the same room".
+9. Pixel arithmetic, fit tests, then the sample scene, which uses the takes from the voice audition and is put together as "Compositing the picture with text" in [Timeline and delivery](finish.md) describes. It is audited; the user approves it, sets the finished film's parameters, and then gives the go-ahead. "Test before batching".
+10. In step 6, the remaining images, each from its own brief and checked before it enters the tables. "Making each image".
+
 ## Move away from the most common look
 
 Without a specific anchor, the result lands on the most common look (Fact 6). The visual thesis and the references are the anchors; the comparison drafts test whether they worked.
@@ -64,7 +77,7 @@ There are three kinds of source. Each answers a different question, so record th
 
 | Source | What it answers | Where to look | Where to record it |
 | --- | --- | --- | --- |
-| Contemporary work drawn by people | What this book should look like | Illustrators' own sites, publishers, exhibitions, platforms the user has permitted | `refs.md` |
+| Contemporary work drawn by people | What this book should look like | Illustrators' own sites, publishers, exhibitions, and every platform the user has permitted | `refs.md` |
 | Finished images published with their prompts | Which words call up this look | Galleries that carry prompts, in three kinds; see below the table | `cases.md`, with prompts and style codes recorded verbatim |
 | Photographs and tutorials of the medium | What each surface looks like up close | Written and photographed by people who work in the medium: makers' process posts, technique pages of paint and material makers, museum notes on conservation and craft. Prompts seldom describe a surface clearly, so do not look for materials in prompt galleries | `cases.md` |
 
@@ -80,17 +93,19 @@ Which sites belong to each kind is recorded on the cases page in personal settin
 
 **1. You are trying to leave the most common look, so the anchors must be many enough and different enough (Fact 6).**
 
-- Start from the map. Before searching for any single work, go through a style dictionary from end to end, technique by technique and school by school, and list in `refs.md` every strand you considered: one line each on what it is called, whether it was kept or dropped and why, and whether an earlier film of this user has used it. Learn that from the file names under `cases/`, which are named by medium, or by asking the user; read the names and do not open the files. The dictionary shows which strands exist and what they are called, and those names are search terms for work by people. An entry in it is not a source, and its wording is not carried into the prompt. Putting this off until the style is chosen leaves round one with only the strands you already knew (observed).
+- Start from the map. Before searching for any single work, go through a style dictionary from end to end, technique by technique and school by school, and list in `refs.md` every strand you considered: one line each on what it is called, whether it was kept or dropped and why, and whether an earlier film of this user has used it. Learn that from the file names under `cases/`, which are named by medium, or by asking the user; read the names and do not open the files. The one page to open there now is `readme.md`, for its list of sites. The dictionary shows which strands exist and what they are called, and those names are search terms for work by people. An entry in it is not a source, and its wording is not carried into the prompt. Putting this off until the style is chosen leaves round one with only the strands you already knew (observed).
 - Go wide first, then narrow. For the base style, look at no fewer than five different contemporary ways of drawing, spread across regions and media: picture books, book covers, editorial illustration, posters, animation art, comics and printmaking all count. At least half of them must be ones you did not think of at the start (both numbers are convention). Details are researched separately and do not count towards the five.
+- Five is the least, not the amount. A minimum is easily read as the amount: on one film nine works were looked at and the search stopped, with a permitted platform never opened (observed). Stop when a changed search brings nothing new: another channel, another language, another two steps outward, and still no way of drawing that is not already on your list. Say in `refs.md` which searches came back with nothing new; that line is what shows the search reached its edge and did not just stop.
 - Vary the way you search. Change the keywords; search once each in the language of the source text, in English and in Chinese; from something you found, follow the artist, the same school or the same collection two steps outward (convention). Every step must answer a question about this film. If it answers none, do not keep it, and do not count it as one of the five.
 - Search separately for each specific problem: how to set a dream apart from what is happening in front of us, how others have looked at the hardest shot.
 - Prefer references that would change the space, the figure design or the colour. If they change only the surface texture, the options will end up colliding with each other.
-- Sort what you found into two or three widely different base styles yourself, and take those into round one. At most one of them may be a medium or a base style that an earlier film of this user used (convention), and you say which one it is. A round built on the earlier films shows the user nothing they have not seen.
+- Sort what you found into three or more widely different base styles yourself, and take those into round one. At most one of them may be a medium or a base style that an earlier film of this user used (convention), and you say which one it is. A round built on the earlier films shows the user nothing they have not seen.
 
 **2. You are not the one to say whether it is enough, so write it down and report the numbers (Fact 9).** Attaching one source to each option does not count as having searched.
 
-- Before searching, write down the few pieces that came to mind at the start. Write pieces only, not a medium and not a style. "Half were found later" is counted against this list.
+- Before searching, write down the few pieces that came to mind at the start. Write pieces only, not a medium and not a style for this film. Once the dictionary has been gone through, note beside each which of its strands the piece belongs to: those strands are the ones you already knew, and both "half" rules in this section are counted in strands against them.
 - Record what you find in `work/design/refs.md`, period research included, one entry per line. Where you are not sure of a field, write "to be verified"; do not leave it blank. Record what you did not use as well, with a sentence on why not.
+- Above the entries, keep one line for each channel: the public ones you used, and every platform the shared settings record as permitted. On each line write the search terms, how many works you looked at there and how many you kept. A permitted platform with nothing on its line is a channel you skipped, and you cannot see that from the entries alone (Fact 9): go and search it. Only two things may stand on the line in place of a search: the user's own word to leave it out, quoted with its date, or the login page or warning that stopped you.
 
 ```text
 Source link | What it is, whose, which year | Rights statement on the page | Artist living or not | Used as: base style, detail or solution | What makes it recognisable | Which of those is taken | How it was used: as a reference image, by naming the artist, or only learned and put into words | Used in which option and which shot | Date accessed
@@ -103,14 +118,15 @@ Source link | What it is, whose, which year | Rights statement on the page | Art
 
 **3. The user decides the channels and the release scope (the Premise).**
 
-- Use every channel the user has permitted. Do not skip one on the grounds that "the public-domain ones are enough". If you think a place is not worth looking at, give the reason and let the user decide; do not skip it on your own.
+- Use every channel the user has permitted. A platform recorded as permitted is one to search, not one you may search: where artists post their own work, strands turn up that no publisher's page and no dictionary lists. Do not skip one on the grounds that "the public-domain ones are enough". If you think a place is not worth looking at, give the reason and let the user decide; do not skip it on your own.
+- What the shared settings record stands until the user changes it. If a request for this film seems to narrow a recorded permission, in general words such as "ask before using platforms", ask once which of the two holds. Do not stay out silently: a channel left out without a word looks, in the result, exactly like a search that found nothing.
 - Whether a piece may be used as a reference image, or its artist named, depends on the table in "Release scope: how much of a reference may go in". Store the ones that will be used as reference images separately and record their links.
 - Do not ask the user to pick sources for you. If the user says they want to see the reference table before any image is made, do as they say.
 - Search terms contain only what you are looking for, never the user's name or anything from the project.
 
 ### Comparison drafts, round one: spread apart
 
-Because the more wording the options share, the more alike they come out, this round aims only at real difference: make three to five options from two or three base styles, with at least one option per base style (convention). All draw the same moment, the most important or the hardest one in the film.
+Because the more wording the options share, the more alike they come out, this round aims only at real difference: make at least five options from at least three base styles, with at least one option per base style (convention; the five is the user's). All draw the same moment, the most important or the hardest one in the film.
 
 - One option, one single image. Do not let the model draw several panels in one image; once the panels are small, the differences between media are worn away.
 - The options share one sentence only: what happens at this moment. Composition, camera position, figure design, colour and space are decided by each option for itself. The framing already written in the shot list is not used in this round.
@@ -121,18 +137,24 @@ Because the more wording the options share, the more alike they come out, this r
 
 Example: in the earliest round for one film, the four options shared a scene description of more than five hundred words, while each option's own style wording was only a little over a hundred, and each option was one image with four panels. Only the surface changed.
 
-**Check**: before giving them to the user, check four things; the third needs someone who took no part. If any one fails, remake the image; do not hand it over.
+**The user sees the options before they are checked or corrected.** Which option the user will keep cannot be known in advance (the Premise: taste is the user's), so every correction made before they look is spent on options most of which will be dropped. On one film three options went through blind matching and two rounds of fixes, to a thumb and to a stray ink line, before the user had seen any of them (observed). So the round has two showings:
 
-1. With the images shrunk to postage-stamp size and the labels removed, can you still tell them apart at a glance?
-2. Did each option deliver the bet it stated? If it said no eyes would be drawn, there can be no eyes in the image.
-3. Blind matching. Give someone who took no part, normally the independent audit, the option images and every source image in the reference table, unlabelled and shuffled, and ask which pieces each option learned from. An option passes when they pick out at least two of its sources (convention). The maker pointing to where a source shows does not count: with the table open, a door frame can be traced to anything. Ask also whether the option resembles one artist only.
-4. Cut the faces and hands out of each option and put them side by side. Are the figures drawn in different ways, or is it one figure in three surfaces?
+1. **First showing, as the images came out.** Do two things only, and correct nothing for finish. Look at the sheet at postage-stamp size with the labels removed, and say which options, if any, read alike. Remake an image only if it is not the moment asked for, or came out as several panels. Then hand the sheet over, say that nothing on it has been checked or corrected yet, and ask which options to keep. The user may keep any number, or none; with none, go back to the references and make a new round.
+2. **Then check and correct only what was kept.** Faults the user named at the first showing are corrected first.
+
+**Check**, on each option the user kept; the second needs someone who took no part:
+
+1. Did the option deliver the bet it stated? If it said no eyes would be drawn, there can be no eyes in the image.
+2. Blind matching. Give someone who took no part, normally the independent audit, the option images and every source image in the reference table, unlabelled and shuffled and without the sentences on what each bets on, and ask which pieces each option learned from. Give them all the options of the round, kept or not, so that there is something to tell apart. An option passes when they pick out at least two of its sources (convention). The maker pointing to where a source shows does not count: with the table open, a door frame can be traced to anything. Ask also whether the option resembles one artist only.
+3. Cut the faces and hands out of the kept options and put them side by side, together with those of the dropped options if only one was kept. Are the figures drawn in different ways, or is it one figure in several surfaces?
+
+An option that fails is remade, and the user is told why: an option they liked that cannot be matched to its sources is nearer the average than it looked, and what they liked in it may not survive being held to those sources. Show the remade image beside the one they chose and let them say which to carry on with.
 
 Diverge with images, not words: images are cheap to make, and the user's time for looking at them is expensive. This holds for every set of divergent images the user chooses from, in this round and later for the hardest shot, the free shots, the opening and the ending: assemble the single images into one contact sheet, write under each one sentence on what it bets on, and look at it yourself at phone size before handing it over.
 
 ### Comparison drafts, round two: stress test
 
-Because a fault that shows up only after batching is expensive (Fact 8), once the user has picked one or two options, put them up against several difficulties: an emotion that is hard to express, a space in strong light, a scene with several people in relation to each other, and a dark scene. These may be combined. Only in this round do you use the camera positions from the shot list.
+Because a fault that shows up only after batching is expensive (Fact 8), once the options the user kept have been checked and corrected, put them up against several difficulties: an emotion that is hard to express, a space in strong light, a scene with several people in relation to each other, and a dark scene. These may be combined. Only in this round do you use the camera positions from the shot list.
 
 ## Once chosen, hold it
 
@@ -160,7 +182,7 @@ Source link | Date accessed | What it is, whose | Which question it answers | Wh
 
 - A case is not a style source. From images other people generated, learn only the wording; do not use them as reference images, and do not check the style against them. The ruler is still the style sources. Images the user ran and picked themselves are not included here; see "Making images together with the user".
 - Most claims in these cases were never tested side by side. Before using a sentence from one, make the same shot once with the old wording and once with the new, compare, and only then write it into the technique block. Learn how prompts are written; do not copy them.
-- The shared cases are read here and nowhere earlier. Once the user has chosen, open the file for that medium, if an earlier film left one, and start from what it found. The files are what earlier films learned about media already chosen; they are not a list of media to choose from, and they are not opened before round one.
+- The medium files among the shared cases are read here and nowhere earlier; only the list of sites in `readme.md` beside them is read before the search. Once the user has chosen, open the file for that medium, if an earlier film left one, and start from what it found. The files are what earlier films learned about media already chosen; they are not a list of media to choose from, and they are not opened before round one.
 - The next film in the same medium can use this too: keep a separate shared copy organised by medium. It is `_shared/cases/` in personal settings, one file per medium, unless the shared settings name another place. If the folder is not there, the personal settings were not fully created: run `setup.py init --lang` again with the working language, which adds what is missing, and do not ask the user for a path.
 
 Write it as one fixed passage, the technique block, and put it in `look.md`: one short paragraph per surface, written while looking at the originals among the style sources, noting for each surface which image it was learned from. Do not copy the original prompt. From then on, paste it verbatim for every final image and do not reword it on the spot. To change a word, first make the same shot once with the old wording and once with the new, and compare. The technique block describes only the medium and the surfaces; anything that belongs to one scene goes in the Scene part of the image brief. If a location slips in, it follows the technique block into every scene (observed).
@@ -239,7 +261,7 @@ The headers of the three tables are fixed. In `Approved image`, enter the path r
 
 ### Save in layers
 
-Because redrawing causes drift, save the background, the foreground, the key poses of characters, the lighting changes and the text layer separately. Split people from scenery only when something really has to move or be occluded independently. When people need to move through the scene, add key poses, contact and occlusion according to the real action, and connect them with switches inside the shot or frame-by-frame animation. Avoid warping limbs on a whole still image. By default no shot is split: nothing moves inside the picture unless the user has allowed the place. For those places, which layers, and how they are numbered, briefed and staged, is in [Motion](picture-motion.md); decide it from the shot list before drawing, since an image drawn whole is drawn again to split it.
+Because redrawing causes drift, save the background, the foreground, the key poses of characters, the lighting changes and the text layer separately. Split people from scenery only when something really has to move or be occluded independently. When people need to move through the scene, add key poses, contact and occlusion according to the real action, and connect them with switches inside the shot or frame-by-frame animation. Avoid warping limbs on a whole still image. By default few shots are split: a thing that moves on its own is one layer or a program effect, and an action a body performs is not animated unless the user has named the place. Which layers, and how they are numbered, briefed and staged, is in [Motion](picture-motion.md); decide it from the shot list before drawing, since an image drawn whole is drawn again to split it.
 
 ## Making each image
 
@@ -290,7 +312,7 @@ The later a change, the more it costs (Fact 8), so test before generating images
 
 **Fit test.** Each fit test answers one question only. Before starting, write down three things: what it is to answer, what counts as passing, and what to do if it fails. For example: "Can the hand in the mirror and the hand outside it stay in sync? It passes if, stepping frame by frame, the contact point never floats; if it fails, take the mirror out of frame." Test first with colour blocks, silhouettes and temporary subtitles, and make only the looks and states these few shots need.
 
-**Sample scene.** Pick one relationship between people, one handover of action and one emotional turn, and take lines, picture, sound and subtitles all the way through into a sample that plays. Of the two types, two-person dialogue and continuous action, run an extra test of whichever the sample scene did not cover; only then can you estimate how much rework the whole film will need. If the film has free shots, include one layer switch in the sample. If the plan allows any place to move inside the picture, bring each one in twice, as the clip and as the same shot in stills, for the user to choose between; see [Motion](picture-motion.md). Run a fit test for every means this film has not used before. Also bring in the fastest motion in the film, whether a push in, a pull out or a pan, and the transition at the ending: faults in these two places show only when you watch it through (observed).
+**Sample scene.** Pick one relationship between people, one handover of action and one emotional turn, and take lines, picture, sound and subtitles all the way through into a sample that plays. Of the two types, two-person dialogue and continuous action, run an extra test of whichever the sample scene did not cover; only then can you estimate how much rework the whole film will need. If the film has free shots, include one layer switch in the sample. Bring in one shot for each kind of thing that moves on its own in this film, so that the user sees it before the batch. If the plan names a place where an action is animated, bring each one in twice, as the clip and as the same shot in stills, for the user to choose between; see [Motion](picture-motion.md). Run a fit test for every means this film has not used before. Also bring in the fastest motion in the film, whether a push in, a pull out or a pan, and the transition at the ending: faults in these two places show only when you watch it through (observed).
 
 **The finished film's parameters are fixed here.** Fixing them late means rendering the whole film again (Fact 8), so when you hand over the sample scene, state four things and ask the user to decide: the size of the finished film; the frame rate; whether writing on paper inside the picture is kept, and how it is made; and whether the ending has subtitles. A size or frame rate used in a fit test for some other purpose, such as shrinking the image to leave room for a push-in, does not carry over automatically into the sample scene or the finished film; if you do carry it over, say so and ask the user to decide (observed).
 

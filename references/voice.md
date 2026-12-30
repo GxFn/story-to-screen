@@ -6,13 +6,22 @@
 
 Engine paths and preset names depend on the machine and the engine; see the file for the engine you use. The assembly script's hard requirements and defaults are given below.
 
+The order of work in this step:
+
+1. One sentence on each main character, read by the user; then a card for each person. "First decide which voice can carry the whole piece".
+2. The audition, on a revised script. For a new engine or a new film it includes the trial of the performance direction in "What the engine is told". It is audited, and the user approves it.
+3. Lock the script and cut the recording jobs: "Script lock" in [Voice script](script.md).
+4. Record the whole script, listen to every take, and record a reason for each one dropped. "Recording".
+5. Pick the takes, assemble the voice master and index it. "Assemble a voice master you can re-listen to".
+6. Clear the re-listening items, then listen to the voice master once from start to end. Only then is the picture locked.
+
 ## First decide which voice can carry the whole piece
 
 The audition needs only a **revised** script, one that has been through its four passes; see "Script lock" in [Voice script](script.md). Before it, write one sentence for each main character on what kind of person they are, and have the user read it before you record (the Premise). If the user already gave these sentences before the visual thesis was written, use those in `work/design/look.md`. Only the user can decide what kind of person this is. If the direction turns out wrong after recording, a whole audition round is wasted (observed: an old fisherman was first recorded with a frail, aged voice, and the user said he is a brave man).
 
 Write a short card for each person. Record the character, the sense of age, the distance from the listener, speaking rate, pauses and links, the most common sentence ending, the manner never to be used, the actor preset, a stable audition take and an audition take at an emotional extreme. For each segment also write "where it happens, who is being addressed, what the speaker wants them to do, which word has to be held back". These are the maker's notes; what goes to the engine is written from them, see "What the engine is told" below. Force 1–5 is compared only within the scene; do not convert it mechanically into volume.
 
-Try three relationships first. A private question and answer, to hear the subtext. Narration running into a public reply, to hear the voice itself. A conflict dying down, to hear whether the actor can return to the original way of speaking. Use the same lines and the same picture, and listen to the candidates blind with perceived loudness close to equal. For a first-person film, once the protagonist is chosen, their narration and their own dialogue share one character name, one preset and one reference take. A third-person narrator gets a separate voice, shared with no character. Lines spoken on the spot change the person addressed, the breath and the force. Design each supporting role separately, and avoid giving everyone the same announcer's delivery.
+Try three relationships first, and record the lines of the sample scene with them, since the sample scene's sound is made from audition takes. A private question and answer, to hear the subtext. Narration running into a public reply, to hear the voice itself. A conflict dying down, to hear whether the actor can return to the original way of speaking. Use the same lines and the same picture, and listen to the candidates blind with perceived loudness close to equal. For a first-person film, once the protagonist is chosen, their narration and their own dialogue share one character name, one preset and one reference take. A third-person narrator gets a separate voice, shared with no character. Lines spoken on the spot change the person addressed, the breath and the force. Design each supporting role separately, and avoid giving everyone the same announcer's delivery.
 
 Choose voices afresh for each book, according to its people. For an existing film, its special mixing, directing instructions and chosen takes follow the original project.
 
@@ -43,7 +52,7 @@ When one engine generates several speakers in one pass, three more things hold (
 - Name the speaker on every line and write each line once. Where the engine also makes the picture, name the speaker by something that can be seen.
 - Count the words against the time. An engine that generates to a fixed length hurries or drops what does not fit; the rate it can carry is a number for the tools page.
 
-**Check**: cover the lines and read only the direction. Could a listener tell, by ear alone, whether a take followed it? If not, it is still a note for the maker. The audition is where this is tried for a new engine or a new film: record the same lines with a direction written this way and with the maker's notes sent whole, and have the user listen blind. What the user keeps goes on the tools page.
+**Check**: cover the lines and read only the direction. Could a listener tell, by ear alone, whether a take followed it? If not, it is still a note for the maker. The audition is where this is tried for a new engine or a new film: record the same lines with a direction written this way and with the maker's notes sent whole, and have the user listen blind. Mark the second set as the control in its job numbers; it exists for this comparison only and is never a candidate for the film. What the user keeps goes on the tools page.
 
 ## Recording
 
