@@ -1,5 +1,7 @@
 # story-to-screen
 
+English | [简体中文](README.zh-CN.md)
+
 An agent skill that turns a story into a narrated short film a first-time viewer can follow in one watch.
 
 It walks an AI coding agent through seven steps and stops at four forks for your decision: the adaptation plan, the style, the voice audition, and the go-ahead for full production. At six points, before work is handed to you, a second session that took no part in making it looks for faults; if your agent cannot open one, it says so instead of checking its own work. It never spends money, sends your manuscript, images or audio to an outside service, creates a persistent voice or pushes code without asking.
