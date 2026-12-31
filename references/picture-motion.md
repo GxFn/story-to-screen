@@ -26,9 +26,12 @@ Once the camera moves, the audience waits for where it stops, and reads the kind
 | Pull out | This is the situation the person was in all along | `frame`, from a closer start | A move inside the clip |
 | Pan, or travel sideways | From this to that; the two are connected | `frame` across one image; `scroll` when the place goes by | A move inside the clip |
 | Follow | We stay with this person | Not possible on one still; cut to the next still | A move inside the clip |
+| Shift of focus | Now look at that one; we have not moved | One image drawn sharp throughout, with a program loosening one part and then the other (`effect`); or two stills from one camera, joined by a cut | A move inside the clip |
 
 - **Choose the move from what it says, and not from wanting the shot to move.** A push on a shot where nothing is becoming more important promises something that does not arrive.
 - **A pull out ends on the situation.** It needs a wider image than the start shows, so decide it at the rough board and paint for the widest frame.
+- **A shift of focus says what a pan says and stays where it is.** It suits two people held in one frame when the turn passes from one to the other. As two stills it is a pair from one camera and counts as one shot. Neither way of doing it has been tried on a film here.
+- **A zoom is not listed apart from a push.** On one still both enlarge the same image and cannot be told apart. They part only where things at different distances shift against each other, which takes `layers` or generated video, and nothing here has tried that.
 - **Fixed is a choice, and it is written.** The quietest place in the film is fixed, and so is a shot where the action itself must be watched: a camera that moves while a hand does something small takes the eye off the hand.
 - Which size the move starts and ends on belongs to shot design; see "Shot design" in [Scene design and storyboard](storyboard.md).
 

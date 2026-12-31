@@ -525,7 +525,7 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
         else:
             secs.append(sec)
             need=sum((cues[c]["n"]/cps+cues[c]["pause"])/len(owners[c]) for c in x["_c"])     # a line that spans shots is split evenly
-            if sec<3:r.warn(F,at,f"Est seconds is too short: {sec:g} s, under 3 s")
+            if sec<.5:r.warn(F,at,f"Est seconds is too short: {sec:g} s, under 0.5 s")
             if sec<need-.05:r.warn(F,at,f"Est seconds cannot hold the lines: {sec:g} s, reading and pauses need about {need:.1f} s")
         opening.setdefault(scene,[]).append(x["Framing"])
     for scene,views in opening.items():
@@ -547,7 +547,8 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
     inner=[str(x["_shot"]) if x.get("_shot") else x["Shot"] for x in rows if x.get("_means") in INNER]
     if inner:r.warn(F,"motion",f"{many(len(inner),'shot')} move inside the picture ({', '.join(INNER)}). Put each to the three questions in references/picture-motion.md: a thing that moves on its own may move; an action a body performs, a hand, an arm or a mouth, is animated only at a place the user named, at most three, each kept after the user has watched it beside the same shot in stills. Shot {', '.join(inner)}")
     r.stats[F]={"shots":len(rows),"estimated seconds":round(total,1),"shots per minute":round(len(rows)/total*60,1) if total else 0,
-                "median seconds":statistics.median(secs) if secs else 0,"motion":{m:n for m,n in moves.items() if n}}
+                "median seconds":statistics.median(secs) if secs else 0,"past 4 seconds":sum(s>4 for s in secs),
+                "motion":{m:n for m,n in moves.items() if n}}
 
 def show(title,rows,limit):
     """Print one of each kind first, then fill up in order, so that one kind does not flood the screen."""
@@ -600,7 +601,8 @@ def check(root,args):
         gap=f", {v['seconds off target']:+.0f} s against the target" if "seconds off target" in v else ""
         print(f"Voice script: {many(v['lines'],'line')} (narration {v['narration']}, dialogue {v['dialogue']}), {v['length']} {v['length unit']}, estimated {mmss(v['estimated seconds'])}{gap}")
         if v["narration"]:print(f"Narration: {v['narration share by length']:.0%} of the script by length"+("; by job: "+", ".join(f"{j} {n}" for j,n in v["narration by job"].items()) if v["narration by job"] else ""))
-    if s:print(f"Shot list: {many(s['shots'],'shot')}, estimated {mmss(s['estimated seconds'])}, {s['shots per minute']} shots per minute, median {s['median seconds']:g} s")
+    if s:print(f"Shot list: {many(s['shots'],'shot')}, estimated {mmss(s['estimated seconds'])}, {s['shots per minute']} shots per minute, median {s['median seconds']:g} s"
+                  +(f"; {many(s['past 4 seconds'],'row')} past 4 s, for the pacing pass" if "past 4 seconds" in s else ""))
     if s and set(s["motion"])-{"not set"}:print("Motion: "+", ".join(f"{m} {n}" for m,n in s["motion"].items()))
     if a:print(f"Acceptance checklist: {many(a['total'],'item')}, pass {a['pass']}, fail {a['fail']}, unchecked {a['unchecked']}")
     show("Error",r.errors,8);show("Warning",r.warnings,6)
@@ -687,6 +689,7 @@ def budget(args):
         own=round(lines*share);print(f"Narration about {many(own,'line')}, dialogue about {many(lines-own,'line')} (a {share:.0%}/{1-share:.0%} split, as given)")
     print(f"Usual line length {L['usual']} {L['unit']}, limit {L['top']} {L['unit']}"+(" (English figures not yet tested by reading aloud)" if lang=="en" else ""))
     print(f"Based on {args.lines_per_min:g} lines and {args.shots_per_min:g} shots per minute (the defaults come from one film of 9 min 20 s, 181 lines, 77 shots); go by what the voice audition measures")
+    print(f"A shot here is a row of the shot list. Paced as Pace in references/storyboard.md says, allow for up to twice as many stills, about {round(m*args.shots_per_min)*2}; one film was counted")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

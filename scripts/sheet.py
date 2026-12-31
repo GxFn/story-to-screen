@@ -320,6 +320,9 @@ def strip(root,args):
     for p in pages[:12]:print(rel(out/p["file"],root))
     if len(pages)>12:print(f"… {len(pages)} sheets in all, the rest are in the same folder")
     print(f"{many(len(rows),'cut')}, {many(len(pages),'sheet')}; left is the last frame of the shot before, right the first frame of the shot after, below are the words at that moment. Line numbers and seconds are in index.json")
+    held=[((s["b"]-s["a"])/rate,str(s["id"])) for s in shots];slow=[i for t,i in held if t>4];top=max(held)
+    print(f"Holds in the whole timeline: {len(shots)}, {sum(t for t,_ in held)/len(held):.2f} s on average, the longest {top[0]:.2f} s (shot {top[1]}); past 4 s: {len(slow)}"
+          +(" ("+", ".join(slow[:30])+("…" if len(slow)>30 else "")+")" if slow else ""))
     print(f"Cuts inside a line: {len(inside)}"+(" (shot after the cut: "+", ".join(map(str,inside[:30]))+("…" if len(inside)>30 else "")+")" if inside else ""))
     print("It only puts picture and words side by side. Whether the people and things named in the words are in the picture has to be read line by line.")
 

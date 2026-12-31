@@ -48,13 +48,13 @@ Then answer one question: why must the pictures for this book be drawn this way 
 Thesis: (one sentence)
 So the medium and brushwork:
 So how colour moves through the film:
-So whose eye height the camera takes, and how far away it stands:
+So whose eye height the camera takes, how far away it stands, and how much is sharp:
 How each layer is drawn: first split into two, what is in front of us and what is not; give a layer its own entry only when it cannot do without one. What each uses, and what lets the viewer see at a glance that the layer has switched
 Base style: which strands of contemporary illustration it learns from, which qualities it takes, which material it lands on
 Details: where the period, objects and patterns are researched
 ```
 
-- Fix the thesis sentence and the line "whose eye height the camera takes" first. What is fixed here is whose eyes we see through; the exact camera position of each option in round one is still tried separately. Leave the medium line, the colour line and the base style line empty until the references are found. Do not write a medium even as a hypothesis: a medium written before looking is one you already know. After the survey each option fills them in from its own sources, and the options may bet on different ones. Fill in the film's own after the user has chosen, and make the final images from the filled-in version.
+- Fix the thesis sentence and the line "whose eye height the camera takes" first. What is fixed here is whose eyes we see through; the exact camera position of each option in round one is still tried separately. How much is sharp belongs to the medium, so it is filled in with the medium line and not before: it is the base that rule 4 of "Shot design" in [Scene design and storyboard](storyboard.md) asks for. Leave the medium line, the colour line and the base style line empty until the references are found. Do not write a medium even as a hypothesis: a medium written before looking is one you already know. After the survey each option fills them in from its own sources, and the options may bet on different ones. Fill in the film's own after the user has chosen, and make the final images from the filled-in version.
 - For a new book you may propose any style that suits the story. Do not carry over the previous film's style unless this book, on its own, leads to the same thesis.
 
 **Check**: if the sentence still holds for a different book, it says nothing. "A warm, healing hand-drawn style" fits any book at all.
@@ -273,7 +273,7 @@ Because the model makes up whatever the brief does not say, every image gets its
 2. **Scene.** Period and place; camera position, the feel of the focal length, and what stands in the foreground, middle ground and background.
 3. **People.** Who the main figure is, with the fixed description from the design tables pasted verbatim. State the number of people and give each one's position.
 4. **Action in this shot.** The instant the shutter is pressed; what the character's gaze and each hand are doing. A hand does one simple thing only, or it is in a sleeve or out of frame.
-5. **Distance and focus.** How far away we look from, what is sharp and what is loose. Write the lens and the distance, or how much of the picture the subject fills; then write what can be seen of each surface at this distance, for example "the face fills half the picture; at this distance no single fibre is visible, and the face is one flat warm colour". Focus falls on what this shot is about, and the rest is looser (Fact 1). Whenever the distance changes, rewrite this sentence: the coarseness of a pattern follows the pixels, not the object, and a grain that looks like fine cloth in a wide shot becomes worm tracks on the face in a close-up.
+5. **Distance and focus.** How far away we look from, what is sharp and what is loose. Write the lens and the distance, or how much of the picture the subject fills; then write what can be seen of each surface at this distance, for example "the face fills half the picture; at this distance no single fibre is visible, and the face is one flat warm colour". Focus falls on what this shot is about, and the rest is looser (Fact 1); how wide the sharp zone is comes from Framing in the shot list, or from the film's base where Framing says nothing. The words that tell an image tool about a lens are in "Lens words" below. Whenever the distance changes, rewrite this sentence: the coarseness of a pattern follows the pixels, not the object, and a grain that looks like fine cloth in a wide shot becomes worm tracks on the face in a close-up.
 6. **Light and colour.** Direction of light, time of day, main colours.
 7. **Placement and empty space.** Give the positions of the key things as percentages of the picture: where the eyes are, where the hands are, where the empty space is. Space kept for character introduction cards and dialogue is also written as a position: "the figure is in the right third; the left side is a low-contrast dark wall". To get empty space, write what is there, how dark and how flat it is. Do not write "leave so many percent plain"; that grows a band of colour (observed).
 8. **Constraints.** What must be exactly the same as in the previous shot. Write what you want and little of what you do not want; keep the exclusions to a short list: no text, no watermark, no modern objects. The errors each surface tends to produce are in the technique block; do not repeat them here.
@@ -286,6 +286,23 @@ Because the model makes up whatever the brief does not say, every image gets its
 Example: the revision brief for one shot, a hand stopping at a coffin lid.
 
 > Shot 06. Use the existing coffin-lid image as the reference for camera position; a separate landscape image with no text. The hand reaches in from the left; the coarse wool cuff, the dark wood grain and the brass screws stay where they are. The four fingers point right, the thumb is spread apart on its own along the side of the palm, and the fingers stop beside a screw. Leave the upper right clear for the caretaker's character introduction card, and the lower edge of the picture for the narration. Keep the texture on the back of the hand and the brown printed grain. Change only the hand; when checking, look at three shots in a row: the mother, the brass fastener, the caretaker's reaction.
+
+### Lens words
+
+The shot list says why a shot is wide or close, deep or shallow; that is written for the maker. An image tool is told in the words of a camera, because it learned from pictures whose captions carried them. The two are kept apart, as the two sets of notes for a voice are: the reason stays in Framing, and the lens goes in "Distance and focus" of the brief.
+
+| What the shot design says | Words for the image tool |
+| --- | --- |
+| Establishing; a person small in a place; all of it sharp | Wide-angle lens, 24 to 35 mm, f/8, deep focus |
+| People talking, seen as the eye sees them | 50 mm lens |
+| One among many; a face | 85 mm lens, f/2, shallow depth of field, the background soft |
+| Seen from far off, near and far pressed together | Long lens, 135 to 200 mm |
+| Small things that should look like a set that was photographed | Macro lens, 100 mm, shallow depth of field |
+
+- **Write the band, and stop there.** A tool answers to a few bands of lens, wide, normal, portrait, long, macro, and to shallow against deep. It does not work out the optics: a focus distance in metres or a fine step of aperture changes nothing that can be relied on (general knowledge, not tested here).
+- **The lens agrees with the size.** A close-up written with a wide-angle lens asks for two things at once. Take the size from Framing and choose the band that goes with it.
+- **Lens words belong to a look that imitates a camera**: a photograph, a model, a render. In a drawn look they can pull the image toward a photograph. There, say how much of the picture the subject fills, what is drawn in detail and what is left loose.
+- **Try the words once on the tool in use.** One shot, three lens phrases, three images side by side. Write the words that made a difference on the tools page of the personal settings (`tools.md`) and drop the rest. Until that has been done the table above is untested on the tool.
 
 ### Before an image enters the tables
 
