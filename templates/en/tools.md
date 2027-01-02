@@ -39,4 +39,6 @@ Words that were misread, and how that was fixed:
 
 ## Review
 
+How long a piece of audio the model at hand takes in at once (the scripts start from 20 seconds; raise it with `--max-seconds` once a longer piece has been heard whole):
+
 Which measurements were used to watch and listen through a film, and which of them have been tested:

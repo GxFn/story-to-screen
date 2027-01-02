@@ -409,13 +409,13 @@ def compare(base,idx,args):
     rows=[r for r in idx["rows"] if norm_who(r["who"])==norm_who(args.who) and
           (not role or role==role_name(r))]
     if args.ids:
-        if not 2<=len(set(args.ids))==len(args.ids)<=4:raise ValueError("Give 2–4 different line numbers")
+        if not 2<=len(set(args.ids))==len(args.ids)<=args.max_items:raise ValueError(f"Give 2–{args.max_items} different line numbers, or raise the limit with --max-items (the default is 4)")
         by_id={r["i"]:r for r in rows}
         if not all(i in by_id for i in args.ids):raise ValueError("Check the speaker, type and line numbers. This command compares lines of one speaker only.")
         rows=[by_id[i] for i in args.ids]
     else:
         if len(rows)<2:raise ValueError("At least two recorded lines by the same speaker are needed")
-        rows=[rows[i] for i in sorted({0,(len(rows)-1)//2,len(rows)-1})]
+        rows=[rows[i] for i in sorted({0,(len(rows)-1)//2,len(rows)-1} if args.max_items>2 else {0,len(rows)-1})]
     hz=idx["hz"];ch=idx["channels"];pad=round(.38*hz)
     def bounds(r):
         j,_=pick(idx,r["i"])
@@ -424,7 +424,7 @@ def compare(base,idx,args):
         return max(lo,r["left"]-round(.07*hz)),min(hi,r["right"]+round(.12*hz))
     tail=round(.32*hz)
     n=sum(b-a for a,b in map(bounds,rows))+pad*(len(rows)-1)+tail
-    if n>20*hz:raise ValueError("Longer than 20 seconds. Use --ids to pick two or three shorter lines.")
+    if n>args.max_seconds*hz:raise ValueError(f"{n/hz:.1f} seconds, over the limit of {args.max_seconds} (the default is 20). Use --ids to pick two or three shorter lines, or raise the limit with --max-seconds.")
     pieces=[]
     with wave.open(str(paths(base,idx)[0]),"rb") as f:
         for r in rows:
@@ -450,23 +450,30 @@ def main():
     n=sub.add_parser("next")
     n.add_argument("--state",choices=LABEL)
     for key in ("who","chapter","role"):n.add_argument("--"+key)
-    n.add_argument("--limit",type=int,choices=range(1,6),default=3)
-    c=sub.add_parser("compare")
+    n.add_argument("--limit",type=int,choices=range(1,6),default=3,help="how many lines to show at a time, default 3")
+    c=sub.add_parser("compare",help="put a few lines of one speaker back to back in one clip")
     c.add_argument("--who",required=True)
-    c.add_argument("--ids",nargs="+",type=int)
+    c.add_argument("--ids",nargs="+",type=int,help="line numbers of this speaker, from 2 to --max-items; if not given, the first, the middle and the last line")
     c.add_argument("--role")
-    l=sub.add_parser("listen")
+    c.add_argument("--max-items",type=int,default=4,help="most lines in one clip, default 4; raise it when more have to be heard side by side")
+    l=sub.add_parser("listen",help="cut a clip around one line, or the next stretch of the full listen-through")
     group=l.add_mutually_exclusive_group(required=True)
     group.add_argument("id",type=int,nargs="?")
     group.add_argument("--walk",action="store_true")
     l.add_argument("--offset",type=seconds,default=0)
-    l.add_argument("--seconds",type=int,choices=range(1,21),default=16)
+    l.add_argument("--seconds",type=int,help="length of the clip in whole seconds, default 16; not more than --max-seconds")
     l.add_argument("--ab",action="store_true")
+    for s in (c,l):s.add_argument("--max-seconds",type=int,default=20,help="longest clip allowed, in whole seconds, default 20; raise it when a longer stretch has to be heard in one piece")
     m=sub.add_parser("mark")
     m.add_argument("id",type=int);m.add_argument("state",choices=["ok","fix","hold"])
     m.add_argument("--note",default="")
     for s in (m,sub.add_parser("heard")):s.add_argument("--ticket",required=True)
     args=p.parse_args()
+    if args.action in ("compare","listen") and args.max_seconds<1:p.error("--max-seconds must be at least 1")
+    if args.action=="compare" and args.max_items<2:p.error("--max-items must be at least 2")
+    if args.action=="listen":
+        if args.seconds is None:args.seconds=min(16,args.max_seconds)
+        if not 1<=args.seconds<=args.max_seconds:p.error(f"--seconds must be from 1 to {args.max_seconds}; raise the default limit with --max-seconds")
     base=folder(args.project.expanduser().resolve())/"review"
     if args.action=="status":return brief(base.parent)
     with lock(base):

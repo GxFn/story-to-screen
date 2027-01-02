@@ -1,20 +1,20 @@
 # First use
 
-- **Facts it rests on**: only the user can decide taste and direction (the Premise), so before starting, ask about the few things only the user knows. Sessions break off (Fact 10), so the answers are written to a file and not left in the conversation; once asked, a question is not asked again.
+- **Facts it rests on**: only the user can decide taste and direction (the Premise), so before starting, ask about the few things only the user knows. Sessions break off (Fact 10), so the answers go into a file, and a question once asked is not asked again.
 - **What it produces**: the personal settings folder `H/_shared/`, with all six questions in the "Answer before starting" table of `settings.md` answered.
-- **Done when**: `setup.py check` exits 0. Only `check` tells you that; the pages existing is not enough, because they are created with the answers still open.
+- **Done when**: `setup.py check` exits 0. The pages existing is not enough: they are created with the answers still open.
 
-`H` is the folder that holds the project folders, and is itself one of the answers (Project root); `S` is the folder that holds this skill. The personal settings exist only on the user's own machine. They are not part of the skill and should not be committed to a public repository.
+`H` is the folder that holds the project folders, and is itself one of the answers (Project root); `S` is the folder that holds this skill. The personal settings stay on the user's own machine and should not be committed to a public repository.
 
 ## Explain first, then ask
 
-If `H/_shared/settings.md` does not exist, this is the first use. First tell the user, in the user's own language, what the passage below says. You need not recite it, but all five points must be covered:
+If `H/_shared/settings.md` does not exist, this is the first use. Tell the user, in the user's own language, what the passage below says. Cover all five points; the wording is yours:
 
 > This skill turns a story into a narrated short film that viewers can understand in a single viewing.
 >
 > **How it works.** There are seven steps: adaptation plan, voice script, storyboard, style and sample scene, casting and recording, picture lock and remaining images, assembly and delivery. We get the words clear before drawing, and finish recording the voices before deciding how long each shot lasts, because the later a change comes, the more it costs.
 >
-> **Where it stops and waits for you.** Four places: the adaptation plan, the style, the voice audition, and the full production go-ahead, which I ask for after you have approved the sample scene. You decide these four, and I do not go past them until I hear from you. Questions you have not answered are kept on record; they do not count as your agreement.
+> **Where it stops and waits for you.** Four places: the adaptation plan, the style, the voice audition, and the full production go-ahead, which I ask for after you have approved the sample scene. You decide these four, and I wait for you at each unless you tell me to go straight to the finished film. Questions you have not answered stay open; they do not count as agreement.
 >
 > **What it never does without asking.** Spending money; sending the manuscript, images or audio to an outside service; creating a voice that stays on after use; pushing to a code repository. I ask you in person every time for these four, and do not accept "it's always fine from now on". For platforms that need a login, I use your account only after you have said I may, and then only to search and browse.
 >
@@ -22,7 +22,7 @@ If `H/_shared/settings.md` does not exist, this is the first use. First tell the
 >
 > **Where your settings are kept.** I will now ask you a few questions. The answers are saved in `_shared/settings.md` on this machine. To change something later, edit that page directly or tell me.
 
-This passage only tells the user what to expect. The host's permission prompts are the user's to answer, and the skill sets no rules for the host. For each thing asked for, know what refusing it costs, so you can say so when it happens:
+The host's permission prompts are the user's to answer; the skill sets no rules for the host. Know what refusing each one costs, so you can say so when it happens:
 
 | What is asked | When | If refused |
 | --- | --- | --- |
@@ -31,11 +31,11 @@ This passage only tells the user what to expect. The host's permission prompts a
 | Network access | Finding references, period research, looking up a medium | Only the material the user provides is used |
 | The browser the user is logged in to | Platforms recorded as allowed, to search and browse only | Public pages only |
 
-When one is refused, stop the step that needs it and say which it is. Work that does not need it goes on. Do not reach the same end another way.
+When one is refused, stop the step that needs it, say which it is, go on with the rest, and do not reach the same end another way.
 
 ## Answer before starting
 
-Without these answers the very first step would go in the wrong direction, so ask them all before starting. Ask them in one go, before creating any page, because two of the answers decide where the pages go and which language they are in. Give the default for each. If the user says "use the defaults for everything", record the defaults, and note in the column for exact words and date that the user said to use the defaults.
+Without these answers the first step would go in the wrong direction. Ask them all in one go, before creating any page, because two of them decide where the pages go and in which language. Give the default for each. If the user says "use the defaults for everything", record the defaults, with those words and the date.
 
 | Setting | What to ask | Default | Why it is needed at the start |
 | --- | --- | --- | --- |
@@ -52,9 +52,9 @@ Once the project root and the working language are known, create the pages in th
 python3 -B "$S/scripts/setup.py" --root "$H" init --lang "$WORK_LANG"    # en or zh
 ```
 
-It creates `H` if it does not exist and copies the template pages from `S/templates/en/` or `S/templates/zh/` into `H/_shared/`. It adds only what is missing and does not change an answer that is already there. Always give `--lang`: until Working language is answered, leaving it out means the English pages. The command exits 0 once the pages are in place and says how many questions are still open; that is not yet a finished first use.
+It creates `H` if needed, copies the template pages from `S/templates/` into `H/_shared/`, adds only what is missing and changes no answer. Always give `--lang`: until Working language is answered, leaving it out means the English pages. It exits 0 once the pages are in place, with questions still open; that is not yet a finished first use.
 
-Write the answers into the "Answer before starting" table in `settings.md`: the answer in the second column, the user's exact words and the date in the third. A question that has not been answered keeps `(unanswered)` in its cell. Do not add anything on the user's behalf, and do not stretch what the user said. Then check:
+Write the answers into the "Answer before starting" table in `settings.md`: the answer in the second column, the user's exact words and the date in the third. An unanswered question keeps `(unanswered)`. Add nothing on the user's behalf, and do not stretch what the user said. Then check:
 
 ```sh
 python3 -B "$S/scripts/setup.py" --root "$H" check
@@ -69,7 +69,7 @@ python3 -B "$S/scripts/setup.py" --root "$H" check
 
 ### What the scripts accept as an answer
 
-The scripts find a setting by its row name, so keep the names exactly as the template writes them, capitals included; a row under any other name is not read. Matching backquotes and brackets around an answer are ignored, so `` `zh` `` and `(zh)` both read as `zh`.
+The scripts find a setting by its row name, so keep the names exactly as in the template, capitals included. Matching backquotes and brackets around an answer are ignored, so `` `zh` `` and `(zh)` both read as `zh`.
 
 | Setting | Accepted | Not accepted |
 | --- | --- | --- |
@@ -82,14 +82,16 @@ On the command line, `--lang` takes only `en` or `zh`.
 
 ### A first use that broke off, or an older page
 
-- **Broken off halfway.** The pages are there but some answers are not. Run `check` and ask only what it lists. Starting or resuming a project prints them in a line that begins `Open settings:` but does not stop you, so do not take a project that opens as proof that first use is finished.
-- **A settings page with no table at all.** A page written before this skill has the user's decisions in prose and no "Answer before starting" table, so every question reads as open, and an open Film language is treated as `en`: a Chinese film would be timed and recorded as English. Run `init --lang` with the language the page is in. It adds the table at the end of the page, unanswered, prints that it did, and changes nothing else. Fill it in from what the page already records in the user's own words, ask for what it does not record, then `check`.
-- **An older table with five rows.** It has no Working language. Run `init --lang` again with the language the pages are in: it adds the missing row, prints `Added row: Working language`, and leaves the existing answers, exact words and dates as they were. Ask that one question, fill it in, then `check`.
-- **Pages in the wrong language.** Run `init --lang` with the right one. Pages nobody has touched are replaced with that language's templates; pages with anything written in them stay as they are and are listed.
+- **Broken off halfway.** The pages are there but some answers are not. Run `check` and ask only what it lists. Starting or resuming a project prints them after `Open settings:` but does not stop you.
+- **A settings page with no table at all.** A page written before this skill has the user's decisions in prose and no "Answer before starting" table, so every question reads as open, and an open Film language is treated as `en`: a Chinese film would be timed and recorded as English. Run `init --lang` with the language the page is in. It adds the unanswered table at the end of the page and changes nothing else. Fill it in from what the page already records in the user's own words, ask for the rest, then `check`.
+- **An older table with five rows.** It has no Working language. Run `init --lang` again with the language the pages are in: it adds the missing row and leaves the rest as it was. Ask that one question, fill it in, then `check`.
+- **Pages in the wrong language.** Run `init --lang` with the right one. Untouched pages are replaced with that language's templates; pages with anything written in them stay and are listed.
 
 ## Ask when needed
 
-Ask these only at the step that needs them. Ask once and record the answer in the matching section of `settings.md`. Until then, follow the default.
+Ask these only at the step that needs them, once, and record the answer in the matching section of `settings.md` when it is meant for every film. Until then, follow the default.
+
+Personal settings are the starting point: what the user says when a film starts holds for that film, what they say mid-step holds for that step, and the nearest wins. Listen, do not ask, and do not infer a habit from past films. A change for one film is recorded there with `--decision`, not written back here. See "A setting has three layers" in [SKILL.md](../SKILL.md).
 
 | Setting | When to ask | Default |
 | --- | --- | --- |
@@ -100,22 +102,26 @@ Ask these only at the step that needs them. Ask once and record the answer in th
 | File naming | When the user wants a different naming rule | Lowercase English letters, digits, hyphens. If changed, the scripts may not recognize the names |
 | Finished film copy | At the first delivery | None; the finished film stays only in `release/` |
 | Cover format | When the first cover is made | Portrait 3:4, 1080×1440; no landscape cover |
-| Size and frame rate of the finished film | When the sample scene of each film is handed over | 1920×1080, 24 fps; this one is recorded per film in that film's state file, not in the personal settings |
+| Size and frame rate of the finished film | Not asked; stated when the sample scene is handed over, and the user may change it | 1920×1080, 24 fps; recorded per film in that film's state file, not in the personal settings |
+| Gates | Not asked; the user says it when a film starts or in the middle | Stop at the four gates: adaptation plan, style, voice audition, full production go-ahead |
+| Action animation | At the sample scene, when an action a body performs could be animated | Shown by a cut between two stills; animated where the user names the place, or where the maker proposes one and the user keeps it; at most three in a film |
+| Open style options | When the user finds the first round too many or too few | At least five options from at least three base styles |
+| Release scope levels | When the user wants a level between private and public, or different terms for one of them | Two levels, `private` and `public`; what each allows is the table in "Release scope: how much of a reference may go in" in [Still illustration](picture-stills.md) |
 
 ## Never stored
 
-Spending money; sending the manuscript, images or audio to an outside service; creating a persistent voice; pushing. These four never go into the personal settings. Ask in person every time, and each answer covers that one time only. A platform permission covers searching and browsing in a browser the user is already logged in to. It does not cover logging in for them or uploading; at a login page, a captcha or a warning, stop and tell the user.
+Spending money; sending the manuscript, images or audio to an outside service; creating a persistent voice; pushing. These four never go into the personal settings. Ask in person every time; each answer covers that one time only. A platform permission covers searching and browsing where the user is already logged in, not logging in for them or uploading; at a login page, a captcha or a warning, stop and tell the user.
 
 ## What the personal settings folder holds
 
 | Page | What it records | Who writes it |
 | --- | --- | --- |
-| `settings.md` | What the user has decided | Written each time a question is asked; only the user's exact words |
+| `settings.md` | What the user has decided for every film | Written when a question this page asks is answered, or when the user says "from now on"; only the user's exact words |
 | `eye.md` | What the user has said they like and dislike when looking at images | A line or two added each time the user has picked images |
 | `tools.md` | The limits of the image, voice and film-checking tools on this machine, and the numbers found by trying them | Whichever film finds one adds a row |
 | `lessons.md` | What went wrong | Looking back after delivery |
 | `cases/` | Cases collected by medium, and which sites to look on | Researched after each film's style is chosen; copy over the ones the next film can still use |
-| `in-use.md` | Who is using a shared account right now, when several sessions share it | The session using the account logs itself |
+| `in-use.md` | Who is using a shared account right now | The session using the account logs itself |
 | `status.md` | Where each film is | Generated by `status.py`; do not edit by hand |
 
-These pages are empty when first created. The rules in the skill come from the films made so far, but every machine's tools and every user's eye are different, so on the first film test more and record more: each time you find a limit in making images or recording, write it down.
+These pages are empty when first created. Every machine's tools and every user's eye are different, so on the first film test more, and write down each limit you find in making images or recording.

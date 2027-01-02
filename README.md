@@ -4,7 +4,7 @@ English | [简体中文](README.zh-CN.md)
 
 An agent skill that turns a story into a narrated short film a first-time viewer can follow in one watch.
 
-It walks an AI coding agent through seven steps and stops at four forks for your decision: the adaptation plan, the style, the voice audition, and the go-ahead for full production. At six points, before work is handed to you, a second session that took no part in making it looks for faults; if your agent cannot open one, it says so instead of checking its own work. It never spends money, sends your manuscript, images or audio to an outside service, creates a persistent voice or pushes code without asking.
+It walks an AI coding agent through seven steps and, by default, stops at four forks for your decision: the adaptation plan, the style, the voice audition, and the go-ahead for full production. At six points, before work is handed to you, a second session that took no part in making it looks for faults; if your agent cannot open one, it says so instead of checking its own work. It never spends money, sends your manuscript, images or audio to an outside service, creates a persistent voice or pushes code without asking.
 
 What ships today is one complete path: **a book or manuscript → a film of still illustrations with limited motion, several voices and subtitles.**
 
@@ -21,6 +21,22 @@ What ships today is one complete path: **a book or manuscript → a film of stil
 | 7 | Assemble, subtitle, verify, make the cover, deliver; three checks are left for the finished film | You watch it on a phone and **pick the cover** |
 
 Faults are looked for at the earliest step where they exist, because a late change costs more. The check on cuts has its own command, `sheet.py cuts`: for every cut it puts the last frame before and the first frame after side by side, with the words spoken at that moment underneath. It only lays them out; someone still has to look.
+
+## Bring what you already have
+
+The table above is the long way round, for when all you have is a title. Whatever you bring is a decision already made, and it stands in for the work that would have made it:
+
+| You bring | What is skipped |
+| --- | --- |
+| The text | Looking for it; it is only checked for completeness and edition |
+| How you want it told | The questions about the telling |
+| A style: images, a style code, a named work | Finding references and the round of open options; one image is made and put beside yours |
+| Finished images | They go straight into the shot list |
+| "Go straight to the finished film" | Every stop where you would choose or approve; the maker chooses, marks each choice as unseen by you, and hands them over with the film |
+
+Going straight through never covers spending money, uploading, creating a lasting voice or pushing; those are asked each time.
+
+A setting has three layers, and the nearest one wins: your personal settings are where a film starts, what you say when a film begins holds for that film, and what you say in the middle holds for that step. Nothing is inferred from past films.
 
 ## What it never does without asking
 
@@ -57,7 +73,7 @@ The skill was first written in Chinese. That version is the first commit of this
 - **Done end to end:** book or manuscript in; still illustrations out; Chinese voices and subtitles. Several films were delivered this way.
 - **Partly supported, never finished:** your own outline as the source has a short note on how to adapt the event table, but no film has been made from one. English-language films have starting numbers in the scripts, but nothing has been read aloud or recorded in English. For another voice engine there are rules for wiring it in yourself, no ready-made wiring.
 - **Not written:** generated video for the picture; a method for sound effects.
-- **Not verified:** a batch of rules was distilled from those films. One film has since been made with this skill from start to finish, and what its user found changed the rules on narration, on finding a style, on motion and on voice direction; those rules as they now stand have not been used on a film. Checking each kind of fault at its earliest step is one of them: on the films made so far these faults were looked for in the finished film, and one film has been made in the new order. Tried on one older film, the cut strips showed fewer than half of the places that had later been changed, so they do not replace watching. The English text is a translation; one film has been made from it, with Chinese as the working language, and none in English. The list is at the end of [Basis for the method](references/basis.md).
+- **Not verified:** a batch of rules was distilled from those films. One film has since been made with this skill from start to finish, and what its user found changed the rules on narration, on finding a style, on motion and on voice direction; those rules as they now stand have not been used on a film. On 2027-01-01 the skill was reviewed for rules that held the model back: rules were sorted into hard constraints, defaults and settings, and what the user brings was made to stand in for the work that would have produced it. No film has been made under that revision yet. Checking each kind of fault at its earliest step is one of them: on the films made so far these faults were looked for in the finished film, and one film has been made in the new order. Tried on one older film, the cut strips showed fewer than half of the places that had later been changed, so they do not replace watching. The English text is a translation; one film has been made from it, with Chinese as the working language, and none in English. The list is at the end of [Basis for the method](references/basis.md).
 
 ## Requirements
 

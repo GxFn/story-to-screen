@@ -114,6 +114,8 @@ The row names in the "Answer before starting" table of `settings.md`:
 | Image tool | 绘图工具 |
 | Voice engine | 配音引擎 |
 
+The scripts do not read the other settings. In “改过的默认” copy their English names; when talking with the user, call `Gates` 关卡, `Action animation` 动作动画, `Open style options` 画风备选数.
+
 ## Files the scripts write
 
 The scripts used to write Chinese names into some files. They now write English ones whatever the working language is. A program of your own that reads these files by their Chinese names has to be changed; the skill's own scripts still read old projects. One thing changes for them: takes recorded before the language was stored in the take's JSON stay on disk but are not reused by `record.py`.

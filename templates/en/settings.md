@@ -1,8 +1,8 @@
 # Shared settings
 
-Decisions shared by all your films. Read this page every time work starts. What is written here is followed without asking again. What is missing and needed now is asked once, and the answer goes back here with the user's own words and the date.
+Decisions shared by all your films. Read this page every time work starts. What is written here is followed without asking again. What is missing and needed now is asked once; when the answer is to a question this page asks, or the user says it is for every film, it goes back here with their own words and the date. What they say for one film is recorded in that film.
 
-This page records only what the user said. Nothing is added for them, and one remark is not stretched into a rule. Four things are never recorded here and are asked in person every time: spending money, sending a manuscript, images or audio to an outside service, creating a persistent voice, and pushing to a repository. Permission to log in and browse is not permission to upload.
+This page records only what the user said. Nothing is added for them, and one remark is not stretched into a rule. Four things are never recorded here and are asked in person every time: spending money, sending a manuscript, images or audio to an outside service, creating a persistent voice, and pushing to a repository. Permission to search and browse in a browser the user is already logged in to is not permission to log in for them, nor to upload.
 
 ## Answer before starting
 
@@ -38,7 +38,7 @@ Image tools the user has on hand. By default the program does not operate them; 
 
 ## Changed defaults
 
-Wherever the skill says "By default … (setting: Name)", change it here, copying the name in the parentheses into the first column. Anything not listed follows the default.
+Wherever the skill says "By default … (setting: Name)", change it here, copying the name in the parentheses into the first column. Anything not listed follows the default. This page is the starting point for every film: what the user says for one film or one step is followed there, recorded in that film, and not written back here unless they say "from now on".
 
 | Setting | Changed to | User's words and date |
 | --- | --- | --- |

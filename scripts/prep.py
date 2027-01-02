@@ -23,6 +23,8 @@ FILES={"Event table":("work/adapt/events.csv",EVENTS),"Scene list":("work/adapt/
        "Places":("work/design/places.csv",PLACES),"Props":("work/design/props.csv",PROPS),
        "Shot list":("work/board/shots.csv",SHOTS),"Acceptance checklist":("work/accept.csv",ACCEPT)}
 
+TIMELINE="work/timeline.json"
+
 HEADERS={}      # any accepted header, lower case → English column name
 CHINESE={}      # English column name → Chinese one, for error messages
 for en,zh in ((EVENTS,EVENTS_ZH),(SCENES,SCENES_ZH),(PEOPLE,PEOPLE_ZH),(PLACES,PLACES_ZH),(PROPS,PROPS_ZH),(SHOTS,SHOTS_ZH),(ACCEPT,ACCEPT_ZH)):
@@ -191,7 +193,10 @@ def mmss(s):
 class Report:
     def __init__(self):self.errors=[];self.warnings=[];self.stats={}
     def err(self,file,where,msg):self.errors.append(dict(file=file,where=where,msg=msg))
-    def warn(self,file,where,msg):self.warnings.append(dict(file=file,where=where,msg=msg))
+    def warn(self,file,where,msg):
+        """A message that starts with "Default: " is a departure from a default, cleared by a recorded reason.
+        Any other is a doubt the script cannot settle: the table is fixed or the place is explained."""
+        self.warnings.append(dict(file=file,where=where,msg=msg,sort="default" if msg.startswith("Default: ") else "check"))
 
 def unique(r,file,lead,rows,key):
     seen=set()
@@ -284,7 +289,7 @@ def check_scenes(r,rows,events,places):
         if places is not None and x["Location"] not in places:r.err(F,at,f"Location not in the places table: {x['Location'] or 'empty'}")
         gone=[k for k in ("Story day","Time","Key light","Value in","Value out","Key image") if not x[k]]
         if gone:r.warn(F,at,f"Empty cells: {listing(gone)}")
-        if x["Value in"] and x["Value in"]==x["Value out"]:r.warn(F,at,"Nothing changes in this scene: Value in and Value out are the same")
+        if x["Value in"] and x["Value in"]==x["Value out"]:r.warn(F,at,"Default: a scene changes something: here Value in and Value out are the same. If this film means it, record why with --decision")
         if x["Intensity"] and whole(x["Intensity"]) not in range(1,6):r.warn(F,at,f"Intensity is not a whole number from 1 to 5: {x['Intensity']}")
         if x["Line budget"] and number(x["Line budget"]) is None:r.warn(F,at,f"Line budget is not a number: {x['Line budget']}")
     for e in events or []:
@@ -314,13 +319,61 @@ def voice_row(x):
     if isinstance(x.get("job"),str):x["job"]=fixed(x["job"].strip(),JOBS)
     return x,clash
 
-def check_voice(r,data,scenes,scene_ids,people,args):
+def recorded(root):
+    """What has been recorded, one entry for each file: name, lines in order, running time. The timeline comes first,
+    because its voiceA and voiceB are what the film uses; then the cue sheets mix.py writes, newest first.
+    A line whose times cannot be read is kept without them, so that it still counts as a line of that recording."""
+    got=[]
+    sheets=[p for p in (root/"work/voice/mix").glob("*/cues.json") if p.is_file()]
+    good=lambda v:type(v) in (int,float) and math.isfinite(v) and v>=0
+    for path in [root/TIMELINE]+sorted(sheets,key=lambda p:p.stat().st_mtime,reverse=True):
+        try:doc=load(path)
+        except (ValueError,OSError):continue
+        final=path==root/TIMELINE
+        rows=doc.get("subs" if final else "rows") if isinstance(doc,dict) else None
+        if not isinstance(rows,list) or not rows:continue
+        lines=[]
+        for x in rows:
+            x=x if isinstance(x,dict) else {}
+            a,b=(x.get(k) for k in (("voiceA","voiceB") if final else ("a","b")))
+            lines.append(dict(i=x.get("i"),line=str(x.get("line") or "").strip(),who=voice_name(x.get("who")),span=(a,b) if good(a) and good(b) and a<b else None))
+        top,rate=(doc.get("frames"),doc.get("fps")) if final else (doc.get("dur"),1)
+        got.append(dict(name=rel(path,root),lines=lines,at=path.stat().st_mtime,run=top/rate if good(top) and good(rate) and top and rate else None))
+    return got
+
+def voice_name(who):
+    """One name for a speaker: the narrator's names all mean one voice."""
+    who=str(who or "").strip()
+    return "narrator" if who.lower() in NARRATORS else who
+
+def same_line(c,x):
+    """Whether a recorded line is this line of the script: number, words, and speaker where the recording names one."""
+    return type(x["i"])==int and x["i"]==c["i"] and x["line"]==c["line"] and x["who"] in ("",c["who"])
+
+def match_recording(cues,sources):
+    """Give each line of the script its recorded time in c["said"], always from one recording only. Returns that recording and
+    whether it is the whole script as it stands: the same lines in the same order, none missing and none left over."""
+    def whole(s):
+        xs=s["lines"];at=[x["span"] for x in xs]
+        return s["run"] and len(xs)==len(cues) and all(at) and all(map(same_line,cues,xs)) and all(p[0]<=q[0] for p,q in zip(at,at[1:])) and at[-1][1]<=s["run"]+.05
+    def found(s):
+        by={}
+        for x in s["lines"]:
+            if x["span"] and type(x["i"])==int:by.setdefault(x["i"],x)
+        return [by[c["i"]]["span"] if c["i"] in by and same_line(c,by[c["i"]]) else None for c in cues]
+    s=max(filter(whole,sources),key=lambda s:s["at"],default=None);full=s is not None      # of two recordings of this script, the newer file is the one in use
+    if not full:s=max(sources,key=lambda s:sum(map(bool,found(s))),default=None)
+    spans_=found(s) if s else [None]*len(cues)
+    for c,span in zip(cues,spans_):c["said"]=span
+    return (s,full) if any(spans_) else (None,False)
+
+def check_voice(r,data,scenes,scene_ids,people,args,sources):
     F="Voice script"
     if not isinstance(data,list):
         r.err(F,"whole file","Wrong structure: it must be an array");return None
     seen=set();last=None;cues=[];streak=[];voice=[None]
     def close():
-        if len(streak)>8:r.warn(F,f"line {streak[0]}–{streak[-1]}",f"One speaker for too long: {len(streak)} lines without a change of speaker or a pause of 2 seconds or more")
+        if len(streak)>8:r.warn(F,f"line {streak[0]}–{streak[-1]}",f"Default: one speaker runs at most 8 lines without a change of speaker or a pause of 2 seconds or more: {len(streak)} here. If this film means it, record why with --decision")
         streak.clear()
     for k,x in enumerate(data,1):
         if not isinstance(x,dict):
@@ -347,8 +400,8 @@ def check_voice(r,data,scenes,scene_ids,people,args):
             if last and scene<last:r.err(F,at,f"scene goes backwards: {last} → {scene}")
             last=scene
         n=chars(line);pause=number(x.get("pause")) or 0
-        if n>args.max_chars:r.warn(F,at,f"Line too long: {n} {LANG[lang]['unit']}, limit {args.max_chars}")
-        who=get("who");person="narrator" if who.lower() in NARRATORS else who       # the narrator's names all mean one voice
+        if n>args.max_chars:r.warn(F,at,f"Default: a line holds at most {args.max_chars} {LANG[lang]['unit']}: {n} here. If this film means it, record why with --decision")
+        who=get("who");person=voice_name(who)
         if person!=voice[0]:close()      # count by person only: narration turning into dialogue is still the same voice
         voice[0]=person
         streak.append(i if good else f"entry {k}")
@@ -365,9 +418,11 @@ def check_voice(r,data,scenes,scene_ids,people,args):
             if "who" not in wrong:r.err(F,at,"who is empty")
         elif people is not None and who not in people and who.lower() not in NARRATORS:
             r.warn(F,at,f"who is not in the people table: {who}")
-        cues.append(dict(i=i if good else None,at=at,role=role,scene=scene,n=n,line=line,
+        cues.append(dict(i=i if good else None,at=at,role=role,scene=scene,n=n,line=line,who=person,
                          pause=pause,job=job))
     close()
+    source,full=match_recording(cues,sources)
+    for c in cues:c["locked"]=full and source["name"]==TIMELINE;c["whole"]=full
     if not cues:
         r.warn(F,"whole file","No lines yet");return cues
     total=sum(c["n"] for c in cues)
@@ -376,21 +431,29 @@ def check_voice(r,data,scenes,scene_ids,people,args):
     est=total/args.chars_per_sec*MARGIN+sum(c["pause"] for c in cues)      # the allowance applies to reading time only; written pauses are added as they are
     own=sum(c["role"]=="narration" for c in cues);talk=sum(c["role"]=="dialogue" for c in cues)
     told=[c for c in cues if c["role"]=="narration"];blank=[c["at"].split()[-1] for c in told if not c["job"]]
-    if blank:r.warn(F,"narration",f"{many(len(blank),'narration line')} with no job: write one of {', '.join(JOBS.values())}. A line that fits none describes the picture: give it to a shot and cut it. Line {', '.join(blank)}")
+    if blank:r.warn(F,"narration",f"{many(len(blank),'narration line')} with no job: name its main job, one of {', '.join(JOBS.values())}; or, if the whole sentence is already told by the picture, cut the sentence. Line {', '.join(blank)}")
     jobs={j:sum(c["job"]==j for c in told) for j in JOBS.values()}
     r.stats[F]={"lines":len(cues),"narration":own,"dialogue":talk,"narration share":round(own/len(cues),3),
                 "narration share by length":round(sum(c["n"] for c in told)/total,3) if total else 0,
                 "narration by job":{**{j:n for j,n in jobs.items() if n},**({"none":len(blank)} if blank else {})},
                 "length":total,"length unit":LANG[lang]["unit"],"estimated seconds":round(est,1)}
+    length,how=est,"estimated"
+    if full:
+        length,how=source["run"],"measured"
+        r.stats[F]["measured"]={"lines":len(cues),"running seconds":round(length,1),"from":source["name"]}
+    elif source:
+        length,how=sum(c["said"][1]-c["said"][0] if c["said"] else c["n"]/args.chars_per_sec*MARGIN for c in cues)+sum(c["pause"] for c in cues),"estimated, partly from recorded lines,"
+        n=sum(bool(c["said"]) for c in cues)
+        r.stats[F]["partly measured"]={"lines":n,"estimated running seconds":round(length,1),"from":source["name"],"recorded but not in the script as it stands":len(source["lines"])-n}
     if args.target_minutes:
-        gap=est/(args.target_minutes*60)-1
-        r.stats[F]["seconds off target"]=round(est-args.target_minutes*60,1)
-        if abs(gap)>.1:r.warn(F,"whole file",f"Running time is off target: estimated {mmss(est)}, target {mmss(args.target_minutes*60)} ({gap:+.0%})")
+        gap=length/(args.target_minutes*60)-1
+        r.stats[F]["seconds off target"]=round(length-args.target_minutes*60,1)
+        if abs(gap)>.1:r.warn(F,"whole file",f"Running time is off target: {how} {mmss(length)}, target {mmss(args.target_minutes*60)} ({gap:+.0%})")
     for s in scenes or []:
         want=number(s["Line budget"])
         if want and s["_n"]:
             got=sum(c["scene"]==s["_n"] for c in cues)
-            if abs(got-want)/want>.3+1e-9:r.warn("Scene list",f'scene {s["_n"]}',f"Number of lines is off budget: {got} written, budget {want:g}")
+            if abs(got-want)/want>.3+1e-9:r.warn("Scene list",f'scene {s["_n"]}',f"Default: the number of lines stays within 30% of Line budget: {got} written, budget {want:g}. If this film means it, record why with --decision")
     return cues
 
 def check_assets(r,root,file,rows,required,hidden=()):
@@ -416,7 +479,7 @@ def check_motifs(r,props,shots):
     for p in props:
         if not p["Name"] or p["Motif"].lower() in NO_MOTIF:continue
         n=sum(p["Name"] in onstage(x) for x in shots)
-        if n<3:r.warn("Props",p["Name"],f"Motif prop appears in too few shots: {n}, while plant, change and payoff need three")
+        if n<3:r.warn("Props",p["Name"],f"Default: a motif appears, changes and returns: {many(n,'shot')} here, so see whether it does all three. If this film means it, record why with --decision")
 
 def check_accept(r,rows):
     F="Acceptance checklist";kinds=("pass","fail","unchecked")
@@ -467,11 +530,33 @@ def spans(r,rows,cues):
             run_=[]
     return owners
 
+def shared_lines(rows):
+    """Rows in groups: neighbouring shots that share a line stand together, every other shot alone."""
+    groups=[]
+    for x in rows:
+        if groups and set(groups[-1][-1]["_c"])&set(x["_c"]):groups[-1].append(x)
+        else:groups.append([x])
+    return groups
+
+def check_recorded(r,group,cues):
+    """Recorded lines against Est seconds, for one shot or for neighbouring shots a line runs across, taken together.
+    Once the whole script is in the timeline, that decides durations and Est seconds is only a record."""
+    lines=[cues[c] for c in sorted({c for x in group for c in x["_c"]})];secs=[number(x["Est seconds"]) for x in group]
+    if not group[0]["_recorded"] or lines[0]["locked"] or None in secs:return
+    # A recording of another version of the script may have had other lines in between, so there only the lines themselves count.
+    need=lines[-1]["said"][1]-lines[0]["said"][0] if lines[0]["whole"] else sum(c["said"][1]-c["said"][0] for c in lines)
+    if sum(secs)<need-.05:
+        at=f'shot {group[0]["Shot"] or "?"}'+(f'–{group[-1]["Shot"] or "?"}' if len(group)>1 else "")
+        r.warn("Shot list",at,f"Est seconds is shorter than the recorded lines: {sum(secs):g} s{' for these shots together' if len(group)>1 else ''}, the recording takes {need:.1f} s")
+
 def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
     F="Shot list"
     ordered(r,F,rows,"Shot")
     for x in rows:x["_scene"]=whole(x["Scene"])
     owners=spans(r,rows,cues)
+    groups=shared_lines(rows)
+    for g in groups:
+        for x in g:x["_recorded"]=bool(x["_c"]) and all(cues[c]["said"] for y in g for c in y["_c"])
     secs=[];opening={};first={}
     for k,x in enumerate(rows):
         at=f'shot {x["Shot"] or "?"}';scene=x["_scene"]
@@ -524,15 +609,17 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
         if sec is None:r.warn(F,at,f"Est seconds is not a number: {x['Est seconds'] or 'empty'}")
         else:
             secs.append(sec)
-            need=sum((cues[c]["n"]/cps+cues[c]["pause"])/len(owners[c]) for c in x["_c"])     # a line that spans shots is split evenly
-            if sec<.5:r.warn(F,at,f"Est seconds is too short: {sec:g} s, under 0.5 s")
-            if sec<need-.05:r.warn(F,at,f"Est seconds cannot hold the lines: {sec:g} s, reading and pauses need about {need:.1f} s")
+            if sec<.5:r.warn(F,at,f"Default: a shot lasts at least 0.5 s: Est seconds is {sec:g} s. If this film means it, record why with --decision")
+            need=sum((cues[c]["n"]/cps+cues[c]["pause"] if not cues[c]["said"] else cues[c]["said"][1]-cues[c]["said"][0]+cues[c]["pause"])/len(owners[c]) for c in x["_c"])     # a line that spans shots is split evenly
+            if not x["_recorded"] and sec<need-.05:r.warn(F,at,f"Est seconds cannot hold the lines, by an estimate that ends once they are recorded: {sec:g} s, reading and pauses need about {need:.1f} s")
         opening.setdefault(scene,[]).append(x["Framing"])
+    for g in groups:
+        check_recorded(r,g,cues)
     for scene,views in opening.items():
         if scene and not any(ESTABLISHING.search(v) for v in views[:2]):
-            r.warn(F,f"scene {scene}","No establishing shot in this scene: Framing of its first two shots does not say establishing, wide shot, full shot or long shot, nor just wide")
+            r.warn(F,f"scene {scene}","Default: one of the first two shots of a scene establishes the place, its Framing saying establishing, wide, full shot or long shot. If this film means it, record why with --decision")
     voiced=[x for x in rows if x["Lines"]];same=sum(x["Picture vs words"]=="same" for x in voiced)
-    if voiced and same/len(voiced)>.3:r.warn(F,"whole file",f"Too many shots with Picture vs words = same: {same} of the {len(voiced)} that have lines, keep it to 30% or less")
+    if voiced and same/len(voiced)>.3:r.warn(F,"whole file",f"Default: at most 30% of the shots that have lines say the same as the words: {same} of {len(voiced)} here. If this film means it, record why with --decision")
     for p in people or []:
         if not p["First shot"] or not p["Name"]:continue
         real=first.get(label(p))
@@ -545,15 +632,28 @@ def check_shots(r,rows,cues,scene_ids,sets,people,props,cps,rough):
     if unset:r.warn(F,"motion",f"{many(len(unset),'shot')} with nothing in Motion: write static, or the means, a colon, start→end and the reason. A camera that holds is written too. Shot {', '.join(unset)}")
     moves={m:sum(x.get("_means")==m for x in rows) for m in ("static",*MEANS.values(),"no means","not set")}
     inner=[str(x["_shot"]) if x.get("_shot") else x["Shot"] for x in rows if x.get("_means") in INNER]
-    if inner:r.warn(F,"motion",f"{many(len(inner),'shot')} move inside the picture ({', '.join(INNER)}). Put each to the three questions in references/picture-motion.md: a thing that moves on its own may move; an action a body performs, a hand, an arm or a mouth, is animated only at a place the user named, at most three, each kept after the user has watched it beside the same shot in stills. Shot {', '.join(inner)}")
+    if inner:r.warn(F,"motion",f"Default: an action a body performs is shown by a cut. It may be animated at a place the user named, or one the maker proposed and the user kept (told to go straight to the finished film: one the maker chose and recorded as chosen on their behalf), by default at most three in a film (setting: Action animation). A thing that moves on its own may move. {many(len(inner),'shot')} to look at, with motion inside the picture: {', '.join(inner)}")
     r.stats[F]={"shots":len(rows),"estimated seconds":round(total,1),"shots per minute":round(len(rows)/total*60,1) if total else 0,
                 "median seconds":statistics.median(secs) if secs else 0,"past 4 seconds":sum(s>4 for s in secs),
                 "motion":{m:n for m,n in moves.items() if n}}
 
+def kind(x):
+    """What an entry is about: its table, and its message up to the details, without the numbers."""
+    return x["file"],re.sub(r"\d+","",x["msg"].removeprefix("Default: ").split(": ")[0])
+
+def show_warnings(rows):
+    """One line for each kind: how many, the first few places, the message once. Doubts to check come before departures from a default."""
+    groups={}
+    for x in rows:groups.setdefault((x["sort"],*kind(x)),[]).append(x)
+    for (sort,file,_),xs in sorted(groups.items(),key=lambda g:g[0][0]!="check"):
+        at=list(dict.fromkeys(x["where"] for x in xs))
+        print(f"{sort.capitalize()}: {file}, "+(at[0] if len(xs)==1 else f"{len(xs)} of this kind ({listing(at[:4])}{', …' if len(at)>4 else ''})")
+              +f": {'for the first, ' if len({x['msg'] for x in xs})>1 else ''}{short(xs[0]['msg'].removeprefix('Default: '),700)}")
+    return len(groups)<len(rows)
+
 def show(title,rows,limit):
     """Print one of each kind first, then fill up in order, so that one kind does not flood the screen."""
     if not rows:return
-    kind=lambda x:(x["file"],re.sub(r"\d+","",x["msg"].split(": ")[0]))
     count={};lead=[];rest=[]
     for x in rows:
         count[kind(x)]=count.get(kind(x),0)+1
@@ -585,7 +685,7 @@ def check(root,args):
     events,scenes=got.get("Event table"),got.get("Scene list")
     if events is not None:check_events(r,events)
     scene_ids=check_scenes(r,scenes,events,sets["Places"]) if scenes is not None else None
-    cues=check_voice(r,got["Voice script"],scenes,scene_ids,sets["People"],args) if "Voice script" in got else None
+    cues=check_voice(r,got["Voice script"],scenes,scene_ids,sets["People"],args,recorded(root)) if "Voice script" in got else None
     if "Shot list" in got:check_shots(r,got["Shot list"],cues,scene_ids,sets,got.get("People"),got.get("Props"),args.chars_per_sec,args.rough)
     if "Places" in got and scenes is not None:check_light(r,got["Places"],scenes)
     if "Props" in got and "Shot list" in got:check_motifs(r,got["Props"],got["Shot list"])
@@ -595,18 +695,24 @@ def check(root,args):
     print(f"{'(rough) ' if args.rough else ''}Checked: {listing(status['checked']) or 'nothing'}"
           +(" | Empty: "+listing(f"{f} (0 rows)" for f in status["empty"]) if status["empty"] else "")
           +"".join(f" | {k.capitalize()}: {listing(status[k])}" for k in ("unreadable","not created") if status[k])
-          +f" | {many(len(r.errors),'error')}, {many(len(r.warnings),'warning')}")
+          +f" | {many(len(r.errors),'error')}, {many(len(r.warnings),'warning')}"
+          +(f" ({sum(x['sort']=='check' for x in r.warnings)} to check, {sum(x['sort']=='default' for x in r.warnings)} against a default)" if r.warnings else ""))
     v,s,a=(r.stats.get(k) for k in ("Voice script","Shot list","Acceptance checklist"))
     if v:
         gap=f", {v['seconds off target']:+.0f} s against the target" if "seconds off target" in v else ""
-        print(f"Voice script: {many(v['lines'],'line')} (narration {v['narration']}, dialogue {v['dialogue']}), {v['length']} {v['length unit']}, estimated {mmss(v['estimated seconds'])}{gap}")
+        print(f"Voice script: {many(v['lines'],'line')} (narration {v['narration']}, dialogue {v['dialogue']}), {v['length']} {v['length unit']}, estimated {mmss(v['estimated seconds'])}{'' if 'measured' in v or 'partly measured' in v else gap}")
+        if "measured" in v:print(f"Recorded: all {many(v['lines'],'line')}, in {v['measured']['from']}; running time measured {mmss(v['measured']['running seconds'])}{gap}")
+        if "partly measured" in v:
+            m=v["partly measured"];more=m["recorded but not in the script as it stands"]
+            print(f"Recorded: {m['lines']} of {many(v['lines'],'line')}, in {m['from']}"+(f", which also holds {many(more,'line')} not in the script as it stands" if more else "")
+                  +f"; not a recording of this whole script, so running time is an estimate, partly from recorded lines: {mmss(m['estimated running seconds'])}{gap}")
         if v["narration"]:print(f"Narration: {v['narration share by length']:.0%} of the script by length"+("; by job: "+", ".join(f"{j} {n}" for j,n in v["narration by job"].items()) if v["narration by job"] else ""))
     if s:print(f"Shot list: {many(s['shots'],'shot')}, estimated {mmss(s['estimated seconds'])}, {s['shots per minute']} shots per minute, median {s['median seconds']:g} s"
-                  +(f"; {many(s['past 4 seconds'],'row')} past 4 s, for the pacing pass" if "past 4 seconds" in s else ""))
+                  +(f"; {many(s['past 4 seconds'],'row')} past 4 s, a default to look at in the pacing pass" if "past 4 seconds" in s else ""))
     if s and set(s["motion"])-{"not set"}:print("Motion: "+", ".join(f"{m} {n}" for m,n in s["motion"].items()))
     if a:print(f"Acceptance checklist: {many(a['total'],'item')}, pass {a['pass']}, fail {a['fail']}, unchecked {a['unchecked']}")
-    show("Error",r.errors,8);show("Warning",r.warnings,6)
-    print("The rest is in" if len(r.errors)>8 or len(r.warnings)>6 else "Full result in",rel(out,root))
+    show("Error",r.errors,8);more=show_warnings(r.warnings)
+    print("The rest is in" if len(r.errors)>8 or more else "Full result in",rel(out,root))
     if r.errors:sys.exit(1)
 
 def listed(ns,limit=12):
@@ -682,7 +788,7 @@ def need(root,only):
 
 def budget(args):
     m=args.minutes;lines=round(m*args.lines_per_min);L=LANG[lang];share=args.narration_share
-    if share is not None and not share<1:raise ValueError("--narration-share must be between 0 and 1")
+    if share is not None and not 0<=share<=1:raise ValueError("--narration-share must be from 0 to 1")
     print(f"{m:g} min: about {many(lines,'line')}, {many(round(m*args.shots_per_min),'shot')}, {max(3,round(m/1.3))} scenes")
     if share is None:print("Narration and dialogue: not split. The one measured split, 70/30, comes from one first-person film in Chinese; for a third-person narrator, much talk, letters or diaries, time a read-through of each kind of text, then give --narration-share")
     else:
@@ -701,9 +807,9 @@ def main():
     b.add_argument("--minutes",type=float,required=True,help="target running time in minutes")
     b.add_argument("--lines-per-min",type=float,default=19.5,help="lines per minute, default 19.5")
     b.add_argument("--shots-per-min",type=float,default=8.2,help="shots per minute, default 8.2")
-    b.add_argument("--narration-share",type=float,help="share of the lines that are narration, between 0 and 1; if not given, lines are not split. One first-person film in Chinese ran 0.7")
-    c=sub.add_parser("check",help="check the pre-production tables and write work/log/check.json; exit code 1 if there are errors")
-    c.add_argument("--max-chars",type=int,help="longest line allowed: characters in Chinese, default 16; words in English, default 24")
+    b.add_argument("--narration-share",type=float,help="share of the lines that are narration, from 0 (no narration) to 1 (nothing else); if not given, lines are not split. One first-person film in Chinese ran 0.7")
+    c=sub.add_parser("check",help="check the pre-production tables and write work/log/check.json. Errors are hard constraints and give exit code 1. Warnings are printed one line per kind: Check is a doubt the script cannot settle, so fix the table or explain the place; Default is a departure from a default, cleared by a reason recorded with --decision. Running time is measured only from a recording of the whole script as it stands (work/timeline.json or work/voice/mix/*/cues.json)")
+    c.add_argument("--max-chars",type=int,help="longest line before a warning: characters in Chinese, default 16; words in English, default 24")
     c.add_argument("--chars-per-sec",type=float,help="speaking rate: characters per second in Chinese, default 3.8; words per second in English, default 2.5")
     c.add_argument("--target-minutes",type=float,help="target running time in minutes; if given, the difference is reported")
     c.add_argument("--rough",action="store_true",help="for the rough board: skip Cut point, Link from previous and Text space")
@@ -712,7 +818,7 @@ def main():
     for q in (b,c,n):q.add_argument("--lang",choices=sorted(LANG),default=argparse.SUPPRESS,help=LANG_HELP)      # SUPPRESS: a value given before the subcommand stays
     args=p.parse_args()
     for k,v in vars(args).items():
-        if type(v) in (int,float) and not (math.isfinite(v) and v>0):raise ValueError(f"--{k.replace('_','-')} must be a positive number")
+        if k!="narration_share" and type(v) in (int,float) and not (math.isfinite(v) and v>0):raise ValueError(f"--{k.replace('_','-')} must be a positive number")
     root=args.project.expanduser().resolve()
     global lang
     lang=args.lang or code(setting(root,"Film language"))
